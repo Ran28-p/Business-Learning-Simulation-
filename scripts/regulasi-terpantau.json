@@ -140,6 +140,7 @@
       "status": "berlaku",
       "verifikasi": "sumber-sekunder",
       "terakhirDicek": "2026-10",
+      "siklusCekBulan": 1,
       "topik": [
         "SPT"
       ],
@@ -197,6 +198,7 @@
       "status": "berlaku",
       "verifikasi": "sumber-sekunder",
       "terakhirDicek": "2026-10",
+      "siklusCekBulan": 1,
       "topik": [
         "SPT",
         "Excel"
@@ -262,12 +264,13 @@
       "id": "PMK 131/2024",
       "judul": "Perhitungan PPN dengan DPP nilai lain (11/12)",
       "status": "berlaku",
-      "verifikasi": "sumber-sekunder",
-      "terakhirDicek": "2026-10",
+      "verifikasi": "teks-resmi",
+      "terakhirDicek": "2026-11",
+      "siklusCekBulan": 1,
       "topik": [
         "SPT"
       ],
-      "catatan": "Pasal 2, 3, 5 dirujuk; berlaku 1 Januari 2025.",
+      "catatan": "Dibaca dari naskah resmi (docs/sumber/pmk131-2024.pdf, 6 pasal, ditetapkan 31 Des 2024, berlaku 1 Jan 2025). Dicocokkan: Pasal 2(2)-(3) barang mewah = 12% x harga jual/nilai impor; Pasal 3(2)-(3) selain mewah = 12% x 11/12; Pasal 4 pengecualian bila sudah ada nilai lain/besaran tertentu di aturan lain; Pasal 5 transisi 1-31 Jan 2025 hanya untuk pembeli konsumen akhir; Pasal 6 berlaku 1 Jan 2025. Judul resmi: Perlakuan PPN atas Impor BKP, Penyerahan BKP/JKP, Pemanfaatan BKP Tidak Berwujud dan JKP dari Luar Daerah Pabean. Contoh hitung (Rp10 jt -> PPN Rp1,1 jt; jasa Rp12 jt -> DPP Rp11 jt, PPN Rp1,32 jt) cocok. PMK ini TIDAK mengatur PPh (11/12 hanya untuk PPN).",
       "url": "https://jdih.kemenkeu.go.id/api/download/ad276b82-94bd-4197-b409-af33e2842cd6/2024pmkeuangan131.pdf"
     },
     {
@@ -276,6 +279,7 @@
       "status": "berlaku",
       "verifikasi": "sumber-sekunder",
       "terakhirDicek": "2026-10",
+      "siklusCekBulan": 1,
       "topik": [
         "SPT",
         "Excel"
@@ -288,6 +292,7 @@
       "status": "berlaku",
       "verifikasi": "sumber-sekunder",
       "terakhirDicek": "2026-10",
+      "siklusCekBulan": 1,
       "topik": [
         "SPT"
       ],
@@ -299,6 +304,7 @@
       "status": "berlaku",
       "verifikasi": "sumber-sekunder",
       "terakhirDicek": "2026-10",
+      "siklusCekBulan": 1,
       "topik": [
         "SPT"
       ],
@@ -310,6 +316,7 @@
       "status": "berlaku",
       "verifikasi": "sumber-sekunder",
       "terakhirDicek": "2026-10",
+      "siklusCekBulan": 1,
       "topik": [
         "SPT"
       ],
@@ -388,13 +395,14 @@
     {
       "id": "PMK 242/PMK.03/2014",
       "judul": "Tata cara pembayaran dan penyetoran pajak (setor tgl 10, lapor tgl 20)",
-      "status": "berlaku",
-      "verifikasi": "pengetahuan-umum",
-      "terakhirDicek": "2026-10",
+      "status": "dicabut",
+      "verifikasi": "sumber-sekunder",
+      "terakhirDicek": "2026-11",
       "topik": [
         "SPT"
       ],
-      "catatan": "Mungkin sudah dipindah ke PMK 81/2024; verifikasi."
+      "catatan": "Dicabut seluruhnya oleh PMK 81/2024 Pasal 483, berlaku 1 Jan 2025 (daftar pencabutan di abstrak JDIH Kemenkeu; status \"Tidak Berlaku\" di peraturan.bpk.go.id). Batas setor PPh Pasal 21 kini mengikuti PMK 81/2024 (tanggal 15 bulan berikutnya), bukan tanggal 10. Materi sudah memakai PMK 81/2024.",
+      "digantiOleh": "PMK 81/2024"
     },
     {
       "id": "PMK 02/PMK.03/2010",

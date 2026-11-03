@@ -11,7 +11,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import vm from 'node:vm';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -21,9 +21,9 @@ const check = (c, l) => { if (c) passed++; else { failed++; console.log('  ✗ G
 const eq = (a, b, l) => { const ok = JSON.stringify(a) === JSON.stringify(b); if (!ok) console.log(`   diharapkan ${JSON.stringify(b)} · didapat ${JSON.stringify(a)}`); check(ok, l); };
 const section = (t) => console.log('\n=== ' + t + ' ===');
 
-const data = await import(join(ROOT, 'apps/excel/data/payroll-ter.js'));
-const gen = await import(join(ROOT, 'apps/excel/js/exercise-generator.js'));
-const dgen = await import(join(ROOT, 'apps/excel/js/dataset-generator.js'));
+const data = await import(pathToFileURL(join(ROOT, 'apps/excel/data/payroll-ter.js')).href);
+const gen = await import(pathToFileURL(join(ROOT, 'apps/excel/js/exercise-generator.js')).href);
+const dgen = await import(pathToFileURL(join(ROOT, 'apps/excel/js/dataset-generator.js')).href);
 const { HyperFormula } = require(join(ROOT, 'vendor/hyperformula/hyperformula.full.js'));
 
 const ctx = { console, document: {}, localStorage: { getItem() { return null; } } }; ctx.window = ctx; vm.createContext(ctx);

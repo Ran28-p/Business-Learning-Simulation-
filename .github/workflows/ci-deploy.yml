@@ -136,7 +136,7 @@ jobs:
         run: npm install --no-save jsdom && node tests/test-livequiz-ui.mjs
 
       - name: Run test suite (inti sinkron cloud — merge tiga arah, dua perangkat, data cloud tak tepercaya)
-        run: node tests/test-cloudsync.mjs
+        run: node tests/test-cloudsync.mjs && node tests/test-cloudsync-queue.mjs
 
       - name: Run test suite (analitik belajar & Ruang Pengajar — topik lemah, rekap, validasi berkas tak tepercaya, CSV aman)
         run: node tests/test-analytics.mjs
@@ -222,10 +222,23 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # Hanya yang dipakai browser yang dipublikasikan: tanpa kode uji (tests/, e2e/), skrip CI (scripts/),
+      # naskah sumber internal (docs/), dan HyperFormula (2,1 MB; hanya dipakai tests/test-payroll-ter.mjs).
+      # Memakai daftar KECUALI (bukan daftar putih) supaya berkas baru tetap ikut terbit tanpa mengubah workflow ini.
+      - name: Susun folder situs (_site)
+        run: |
+          mkdir _site
+          rsync -a \
+            --exclude='/_site/' --exclude='/.git/' --exclude='.github/' --exclude='node_modules/' \
+            --exclude='tests/' --exclude='/e2e/' --exclude='/scripts/' --exclude='/docs/' \
+            --exclude='test-results/' --exclude='/vendor/hyperformula/' \
+            ./ _site/
+          echo "Ukuran situs:"; du -sh _site
+
       - name: Upload site sebagai artifact Pages
         uses: actions/upload-pages-artifact@v5
         with:
-          path: '.'
+          path: '_site'
 
       - name: Deploy ke GitHub Pages
         id: deployment

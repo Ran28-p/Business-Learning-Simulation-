@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const source = fs.readFileSync(path.join(__dirname, '../js/app-simulation.js'), 'utf-8');
+const mergeSource = fs.readFileSync(path.join(__dirname, '../js/shared/progress-merge.js'), 'utf-8'); // SptProgress.pushHistory dipakai submitSimulation
 
 function submitWithAnswer(answer) {
   const elements = new Map();
@@ -41,6 +42,8 @@ function submitWithAnswer(answer) {
   };
 
   vm.createContext(context);
+  vm.runInContext(mergeSource, context);
+  context.SptProgress = context.window.SptProgress; // di browser window.X = global X
   vm.runInContext(source, context);
   context.submitSimulation();
   return element('result-score').innerText;

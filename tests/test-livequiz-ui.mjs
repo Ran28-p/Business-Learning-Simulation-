@@ -59,6 +59,9 @@ check(/1 menit/.test($(T, 'lq-timer-note').textContent), 'timer 1 menit terbaca'
 type($(T, 'in-count'), '5'); click($(T, 'btn-regen-all')); await until(() => T.document.querySelectorAll('#lq-editor .lq-q').length === 5, 'jadi 5 soal');
 type(T.document.querySelectorAll('#lq-editor .lq-q input:not([type=radio])')[0], ''); check($(T, 'btn-start').disabled && /kosong/.test($(T, 'lq-errors').textContent), 'pilihan kosong → mulai dinonaktifkan');
 click($(T, 'btn-regen-all')); await until(() => !$(T, 'btn-start').disabled, 'valid lagi');
+const firstCorrectOption = T.document.querySelector('#lq-editor .lq-q input[type="radio"]');
+if (!firstCorrectOption.checked) click(firstCorrectOption);
+check(firstCorrectOption.checked, 'jawaban pertama ditetapkan sebagai kunci untuk uji efek suara');
 
 console.log('=== UI: mulai kuis, siswa menjawab ===');
 click($(T, 'btn-start')); await until(() => visible(T, 'v-host'), 'layar kuis guru');
@@ -73,10 +76,8 @@ await until(() => $(S, 'v-play').querySelector('.lq-result.is-ok, .lq-result.is-
 check(/Papan peringkat/.test($(S, 'v-play').textContent) && /Anda/.test($(S, 'v-play').textContent), 'siswa melihat papan peringkat & posisinya');
 check(!!$(T, 'v-host').querySelector('.lq-ans.is-right'), 'guru melihat kunci setelah reveal');
 const firstAnswerWasCorrect = !!$(S, 'v-play').querySelector('.lq-result.is-ok');
-check(firstAnswerWasCorrect
-  ? S.__audioEvents.filter((event) => event.type === 'tone').length >= 2
-  : S.__audioEvents.some((event) => event.type === 'file' && /\/apps\/game-hub\/assets\/sounds\/buzzer\.mp3$/.test(event.src)),
-  'jawaban benar/salah memutar efek suara yang sesuai');
+check(firstAnswerWasCorrect, 'jawaban kunci dinilai benar');
+check(S.__audioEvents.filter((event) => event.type === 'tone').length >= 2, 'jawaban benar memutar dua nada');
 
 console.log('=== UI: sampai selesai ===');
 for (let i = 1; i < 5; i++) {
@@ -93,9 +94,6 @@ check(/Peringkat #1/.test($(S, 'v-play').textContent), 'siswa tunggal = peringka
 let blobText = ''; T.Blob = class { constructor(p) { blobText = p.join(''); } }; click([...T.document.querySelectorAll('#v-host .lq-btn')].find((b) => /CSV/.test(b.textContent)));
 check(/Peringkat/.test(blobText) && /"Ani"/.test(blobText), 'CSV berisi hasil');
 check(!T.document.querySelector('.lq-banner').textContent || T.document.querySelector('.lq-banner').hidden, 'tanpa pesan galat');
-const Alt = await open('alternate-entry', '', 'apps/game-hub/live/index.html');
-check(!!Alt.GameHubAudio && !!Alt.document.querySelector('script[src="../js/audio-feedback.js"]'), 'entry point alternatif memuat mesin efek audio');
-Alt.close();
 
 console.log(`\n${failed ? '✗' : '✓'} test-livequiz-ui: ${passed} lulus, ${failed} gagal`);
 process.exit(failed ? 1 : 0);

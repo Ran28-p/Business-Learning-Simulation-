@@ -6,6 +6,12 @@ const HUB = '/apps/game-hub/index.html';
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 const noOverflow = async (page, label) => expect(await overflow(page), 'scroll horizontal di ' + label).toBeLessThanOrEqual(1);
 
+test('Alamat Kuis Langsung lama mengalihkan dan mempertahankan kode ruang', async ({ page }) => {
+  await page.goto('/apps/game-hub/live/?room=ABC234#join');
+  await expect(page).toHaveURL(/\/apps\/game-hub\/index\.html\?room=ABC234#join$/);
+  await expect(page.locator('#btn-role-student')).toBeVisible();
+});
+
 for (const [vpName, vp] of [['mobile', { width: 390, height: 844 }], ['mobile-kecil', { width: 320, height: 700 }], ['desktop', { width: 1280, height: 800 }]]) {
   test(`Kuis Langsung: alur guru + siswa utuh tanpa overflow · ${vpName}`, async ({ browser }) => {
     const ctx = await browser.newContext({ viewport: vp, serviceWorkers: 'block' });

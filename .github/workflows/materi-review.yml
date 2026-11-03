@@ -1,6 +1,10 @@
 # Pengingat tinjau materi (Fase 5).
-# Tiap tanggal 1 pukul 02:00 UTC menjalankan pemeriksa kedaluwarsa. Bila ada regulasi atau subbab
-# yang terakhir diverifikasi > 6 bulan lalu, job GAGAL sehingga GitHub mengirim notifikasi ke pemilik repo.
+# Tiap tanggal 1 pukul 02:00 UTC menjalankan pemeriksa kedaluwarsa. Regulasi yang terakhir diverifikasi melewati
+# siklusnya (UU/PSAK 12 bln, PMK/PP/SE 3 bln, entri kritis 1 bln; lihat docs/PEMELIHARAAN-MATERI.md) atau subbab
+# yang `reviewed`-nya > 6 bulan membuat job:
+#   1. membuka (atau memperbarui) SATU GitHub Issue berlabel `tinjau-materi` berisi daftar centang + tautan sumber resmi,
+#   2. lalu menggagalkan job supaya GitHub juga mengirim notifikasi ke pemilik repo.
+# Bila pemeriksaan lolos, Issue terbuka berlabel itu ditutup otomatis.
 # Tidak ada biaya: repo publik gratis; repo privat memakai kuota menit bulanan (job ini < 1 menit).
 # Bisa dijalankan manual dari tab Actions (workflow_dispatch).
 name: Tinjau Materi Berkala
@@ -10,10 +14,17 @@ on:
     - cron: '0 2 1 * *'
   workflow_dispatch:
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   cek-kedaluwarsa:
     name: Cek umur verifikasi materi
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v5
 
@@ -21,5 +32,40 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Siapkan lokasi laporan
+        # konteks `runner` tidak tersedia di env tingkat job, jadi path disusun di sini
+        run: echo "LAPORAN=$RUNNER_TEMP/laporan-tinjau.md" >> "$GITHUB_ENV"
+
       - name: Cek regulasi & materi kedaluwarsa
-        run: node scripts/check-staleness.mjs --fail-on-stale
+        id: cek
+        continue-on-error: true
+        run: node scripts/check-staleness.mjs --fail-on-stale --markdown "$LAPORAN"
+
+      - name: Buka atau perbarui Issue tinjau-materi
+        if: steps.cek.outcome == 'failure'
+        run: |
+          # Issue hanya dibuat bila ada yang jatuh tempo (berkas laporan ada); kegagalan lain (mis. rujukan belum
+          # terdaftar) cukup menggagalkan job dan terlihat di log.
+          if [ ! -s "$LAPORAN" ]; then echo "Tidak ada laporan jatuh tempo; lewati Issue."; exit 0; fi
+          gh label create tinjau-materi --color FBCA04 --description "Regulasi/materi jatuh tempo ditinjau" 2>/dev/null || true
+          JUDUL="Tinjau materi: regulasi jatuh tempo ($(date -u +%Y-%m))"
+          NUM=$(gh issue list --label tinjau-materi --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -n "$NUM" ]; then
+            gh issue edit "$NUM" --title "$JUDUL" --body-file "$LAPORAN"
+            echo "Issue #$NUM diperbarui."
+          else
+            gh issue create --title "$JUDUL" --label tinjau-materi --body-file "$LAPORAN"
+          fi
+
+      - name: Tutup Issue tinjau-materi bila sudah beres
+        if: steps.cek.outcome == 'success'
+        run: |
+          for NUM in $(gh issue list --label tinjau-materi --state open --json number --jq '.[].number'); do
+            gh issue close "$NUM" --comment "Pemeriksaan bulanan lolos: tidak ada regulasi atau subbab jatuh tempo. Ditutup otomatis."
+          done
+
+      - name: Gagalkan job bila ada yang jatuh tempo
+        if: steps.cek.outcome == 'failure'
+        run: |
+          echo "::error::Ada regulasi/materi jatuh tempo atau rujukan bermasalah. Lihat Issue berlabel tinjau-materi dan log langkah 'Cek regulasi'."
+          exit 1

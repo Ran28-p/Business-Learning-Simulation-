@@ -8,60 +8,8 @@
   var HOST_KEY = 'livequiz_host_v1', NAME_KEY = 'livequiz_name_v1', LETTERS = ['A', 'B', 'C', 'D'];
   var $ = function (id) { return document.getElementById(id); };
   function h(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var questionNode = window.LiveQuestionRenderer.render;
   var fmt = function (n) { return Number(n).toLocaleString('id-ID'); };
-  function tableNode(name, columns, rows) {
-    var table = h('table', 'lq-table'), wrap = h('div', 'lq-table-wrap'), thead = h('thead'), header = h('tr'), tbody = h('tbody');
-    table.setAttribute('aria-label', 'Tabel ' + name);
-    table.appendChild(h('caption', '', 'Tabel ' + name));
-    columns.forEach(function (column) { header.appendChild(h('th', '', column)); });
-    thead.appendChild(header); table.appendChild(thead);
-    rows.forEach(function (row) {
-      var tr = h('tr');
-      row.forEach(function (cell) { tr.appendChild(h('td', '', cell)); });
-      tbody.appendChild(tr);
-    });
-    table.appendChild(tbody); wrap.appendChild(table);
-    return wrap;
-  }
-  function questionNode(text) {
-    var value = String(text == null ? '' : text);
-    var join = /^Tabel p\(id_pelanggan,\s*nama\):\s*((?:\([^()]*\)\s*)+)\.\s*Tabel o\(id_pelanggan,\s*nomor_pesanan\):\s*((?:\([^()]*\)\s*)+)\.\s*Catatan:\s*(.*?)\.\s*Hasil:\s*(.+?)\s*\?$/i.exec(value);
-    if (join) {
-      function readRows(text, columnCount) {
-        var out = [], pattern = /\(([^()]*)\)/g, row;
-        while ((row = pattern.exec(text))) out.push(row[1].split(',').map(function (cell) { return cell.trim(); }));
-        return out.length && out.every(function (cells) { return cells.length === columnCount && cells.every(Boolean); }) ? out : null;
-      }
-      var pRows = readRows(join[1], 2), oRows = readRows(join[2], 2);
-      if (pRows && oRows) {
-        var joinCard = h('div', 'lq-question');
-        joinCard.appendChild(tableNode('p', ['id_pelanggan', 'nama'], pRows));
-        joinCard.appendChild(tableNode('o', ['id_pelanggan', 'nomor_pesanan'], oRows));
-        joinCard.appendChild(h('p', 'lq-question__followup', 'Catatan: ' + join[3] + '. Hasil: ' + join[4] + ' ?'));
-        return joinCard;
-      }
-    }
-    var match = /Tabel\s+([A-Za-z_]\w*)\(([^)]+)\):\s*((?:\([^()]*\)\s*)+)/.exec(value);
-    if (!match) {
-      var list = /^Tabel\s+([A-Za-z_]\w*)\(([^)]+)\)\s+berisi:\s*((?:NULL|-?\d+)(?:\s*,\s*(?:NULL|-?\d+))*)\.\s*Hasil query:/i.exec(value);
-      if (!list) return h('p', 'lq-question', value);
-      var listCard = h('div', 'lq-question'), listValues = list[3].split(',').map(function (cell) { return [cell.trim()]; });
-      listCard.appendChild(tableNode(list[1], list[2].split(',').map(function (column) { return column.trim(); }), listValues));
-      listCard.appendChild(h('p', 'lq-question__followup', 'Hasil query: ' + value.slice(list.index + list[0].length).trim()));
-      return listCard;
-    }
-    var columns = match[2].split(',').map(function (column) { return column.trim(); });
-    var rows = [], tuplePattern = /\(([^()]*)\)/g, tuple;
-    while ((tuple = tuplePattern.exec(match[3]))) rows.push(tuple[1].split(',').map(function (cell) { return cell.trim(); }));
-    if (!columns.length || !rows.length || rows.some(function (row) { return row.length !== columns.length || row.some(function (cell) { return !cell; }); })) return h('p', 'lq-question', value);
-
-    var card = h('div', 'lq-question');
-    var before = value.slice(0, match.index).trim(), after = value.slice(match.index + match[0].length).trim().replace(/^\.\s*/, '');
-    if (before) card.appendChild(h('p', 'lq-question__text', before));
-    card.appendChild(tableNode(match[1], columns, rows));
-    if (after) card.appendChild(h('p', 'lq-question__followup', after));
-    return card;
-  }
 
   var VIEWS = ['v-start', 'v-join', 'v-play', 'v-setup', 'v-host'];
   function show(id) { VIEWS.forEach(function (v) { $(v).hidden = v !== id; }); $('lq-main').focus({ preventScroll: true }); window.scrollTo(0, 0); }
@@ -111,7 +59,7 @@
   function renderPlayer(v) {
     if (v.status === 'reveal') {
       var answered = v.mode === 'essay' ? v.myAnswer != null : v.myChoice != null;
-      GameAudio.answerResult((player.code || '') + ':' + v.qIndex, v.correct === true, answered);
+      if (typeof v.correct === 'boolean') GameAudio.answerResult((player.code || '') + ':' + v.qIndex, v.correct, answered);
     }
     var root = $('v-play'), uid = db.uid;
     var key = LR.Player.viewKey(v);

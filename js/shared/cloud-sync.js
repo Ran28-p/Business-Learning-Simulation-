@@ -31,7 +31,7 @@
   })();
 
   var S = { state: 'off', message: 'Masuk di Portal untuk menyimpan progres di cloud.', lastSyncAt: null, pending: null, pulled: [], conflicts: [], error: null };
-  var core = null, api = null, uid = null, readyEmail = null, bound = false, running = null, pendingChoice = null, timers = {};
+  var core = null, api = null, uid = null, readyEmail = null, bound = false, running = null, again = null, pendingChoice = null, timers = {};
 
   function emit() { try { window.dispatchEvent(new CustomEvent('portal-cloudsync', { detail: status() })); } catch (_) { /* browser lama */ } }
   function status() { return JSON.parse(JSON.stringify(S)); }
@@ -203,10 +203,19 @@
     });
   }
 
-  /** Satu sinkron pada satu waktu; permintaan yang datang saat berjalan digabung ke satu putaran lanjutan. */
+  /** Satu sinkron pada satu waktu; permintaan yang datang saat berjalan digabung ke SATU putaran lanjutan
+   *  (flag `again`, bukan rantai .then — rantai membuat `running` null saat sinkron antrean masih jalan,
+   *  sehingga panggilan ketiga memulai sinkron paralel yang saling menimpa state `cloudsync_v1`). */
   function syncNow(reason) {
-    if (running) { running = running.then(function () { return doSync(reason); }); return running; }
-    running = doSync(reason).then(function (r) { running = null; return r; }, function (e) { running = null; throw e; });
+    if (running) { again = reason || 'again'; return running; }
+    function finish() {
+      running = null;
+      if (again === null) return null;
+      var next = again; again = null;
+      return syncNow(next);
+    }
+    running = doSync(reason).then(function (r) { var next = finish(); return next || r; },
+      function (e) { var next = finish(); if (next) next.catch(function () {}); throw e; });
     return running;
   }
 

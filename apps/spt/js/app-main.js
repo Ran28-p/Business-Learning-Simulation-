@@ -711,12 +711,11 @@ function registerAuthListener() {
                 .then(snapshot => {
                     if (snapshot.exists()) {
                         const remote = { xp: 0, level: 1, history: [], email: '', displayName: '', updatedAt: 0, ...snapshot.val() };
-                        // PENTING: jangan asal timpa. Pakai data yang paling baru (updatedAt),
-                        // supaya progres yang dibuat offline tidak ketiban data lama dari cloud,
-                        // dan sebaliknya data cloud dari device lain tidak hilang begitu saja.
-                        if (remote.updatedAt > (appState.user.updatedAt || 0)) {
-                            appState.user = remote;
-                        }
+                        // PENTING: jangan pilih salah satu salinan utuh. Jam perangkat bisa salah, dan
+                        // salinan yang kalah akan terbuang (progres offline hilang diam-diam).
+                        // GABUNGKAN: XP tertinggi, riwayat digabung tanpa duplikat persis,
+                        // updatedAt terbesar, level dihitung ulang (js/shared/progress-merge.js).
+                        appState.user = SptProgress.mergeUser(appState.user, remote);
                     }
                     updateProfileUI();
                     saveData(); // simpan hasil "pemenang" merge ke localStorage + cloud, biar dua-duanya sinkron

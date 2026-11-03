@@ -38,7 +38,7 @@ BUSINESS LEARNING SIMULATION
 │
 ├── 02 Application Layer
 │   ├── Simulator Engines      → apps/spt, apps/accounting, apps/excel, apps/sql-pq
-│   ├── Live Quiz              → apps/game-hub + js/shared/livequiz-engine.js/livequiz-room.js
+│   ├── Live Quiz              → apps/game-hub (live-app.js, question-renderer.js) + js/shared/livequiz-engine.js/livequiz-room.js
 │   ├── Ruang Pengajar          → apps/pengajar + js/shared/cohort-engine.js
 │   ├── Knowledge & assessment → materi dan mesin penilaian di setiap simulator
 │   └── Learning analytics     → js/shared/learning-analytics.js

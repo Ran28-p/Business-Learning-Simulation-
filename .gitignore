@@ -20,3 +20,6 @@ dist/
 # E2E (Playwright)
 e2e/test-results/
 e2e/playwright-report/
+
+# Hasil jalan Playwright di root (e2e/test-results/ sudah di atas)
+test-results/

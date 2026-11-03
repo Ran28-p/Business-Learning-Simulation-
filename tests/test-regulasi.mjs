@@ -4,11 +4,14 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { extractRefs, normalize, validateRegistry, buildIndex, ageMonths, ymToMonths } from '../scripts/lib/regulasi.mjs';
+import { mkdtempSync, existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { extractRefs, normalize, validateRegistry, buildIndex, ageMonths, ymToMonths, siklusBulan, jenisRegulasi, tautanSumber, buatLaporanMarkdown } from '../scripts/lib/regulasi.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 let ok = 0, bad = 0; const t = (c, l) => { if (c) ok++; else { bad++; console.log('  ✗ GAGAL: ' + l); } };
 const NOW = new Date(Date.UTC(2026, 9, 15)); // Okt 2026
+const NOW_DAFTAR = new Date(Date.UTC(2026, 10, 15)); // Nov 2026 — tanggal terbaru yang dipakai entri daftar nyata (PMK 131/2024 dicek 2026-11); naikkan bila ada entri yang lebih baru
 
 // ekstraksi
 const refs = extractRefs('Sesuai PMK 131/2024, PMK-02/PMK.03/2010, PP 20/2026, UU 7/2021, SE-02/PJ/2024 dan PSAK 201 (dahulu PSAK 1).');
@@ -39,7 +42,7 @@ t(idx.has('PP 1/2020') && idx.has('PP 1/20'), 'indeks memuat alias');
 
 // daftar nyata
 const real = JSON.parse(readFileSync(join(ROOT, 'scripts/regulasi-terpantau.json'), 'utf8')).regulasi;
-const rv = validateRegistry(real, NOW);
+const rv = validateRegistry(real, NOW_DAFTAR);
 t(rv.errors.length === 0, 'daftar nyata valid: ' + rv.errors.slice(0, 2).join(' | '));
 t(real.length >= 45, 'daftar nyata ≥ 45 entri');
 for (const id of ['PP 20/2026', 'PMK 131/2024', 'PMK 111/2025', 'PMK 168/2023']) t(real.some((e) => e.id === id), 'terdaftar: ' + id);
@@ -50,7 +53,31 @@ const run = (...a) => spawnSync('node', [join(ROOT, 'scripts/check-staleness.mjs
 const r0 = run(); t(r0.status === 0, 'check-staleness lolos pada kondisi sekarang');
 const r1 = run('--now', '2027-06', '--fail-on-stale'); t(r1.status === 1 && /terakhir dicek/.test(r1.stdout), 'kedaluwarsa terdeteksi (+8 bulan) dengan --fail-on-stale');
 const r2 = run('--now', '2027-06'); t(r2.status === 0 && /terakhir dicek/.test(r2.stdout), 'tanpa --fail-on-stale hanya peringatan');
-const r3 = run('--now', '2027-06', '--max-age-months', '24', '--fail-on-stale'); t(r3.status === 0, 'batas umur dapat diatur');
+const r3 = run('--now', '2026-12', '--max-age-months', '24', '--fail-on-stale'); t(r3.status === 1 && /PMK 168\/2023.*siklus 1 bulan/.test(r3.stdout), '--max-age-months hanya untuk subbab materi; entri kritis (siklus 1 bulan) tetap kedaluwarsa pada Des 2026');
+const r4 = run('--now', '2026-11', '--fail-on-stale'); t(r4.status === 0, 'tidak ada yang kedaluwarsa pada Nov 2026');
+
+// siklus per jenis
+t(jenisRegulasi('UU 7/2021') === 'stabil' && jenisRegulasi('PSAK 201') === 'stabil' && jenisRegulasi('PMK 131/2024') === 'turunan' && jenisRegulasi('SE-02/PJ/2024') === 'turunan' && jenisRegulasi('PP 20/2026') === 'turunan', 'jenis regulasi: UU/PSAK stabil, PMK/PP/SE turunan');
+t(siklusBulan({ id: 'UU 7/2021' }) === 12 && siklusBulan({ id: 'PMK 1/2026' }) === 3 && siklusBulan({ id: 'PMK 1/2026', siklusCekBulan: 1 }) === 1, 'siklusBulan: bawaan jenis, entri boleh menimpa');
+const rs = (f) => { const r = base(); f(r[0]); return validateRegistry(r, NOW).errors; };
+t(rs((e) => { e.siklusCekBulan = 0; }).length === 1 && rs((e) => { e.siklusCekBulan = 1.5; }).length === 1 && rs((e) => { e.siklusCekBulan = 25; }).length === 1 && rs((e) => { e.siklusCekBulan = 2; }).length === 0, 'siklusCekBulan harus bilangan bulat 1–24');
+t(real.filter((e) => e.siklusCekBulan === 1).map((e) => e.id).sort().join() === ['PMK 1/2026', 'PMK 111/2025', 'PMK 131/2024', 'PMK 168/2023', 'PMK 81/2024', 'PP 20/2026', 'PP 58/2023'].sort().join(), 'entri kritis (angka dipakai mesin/soal) bersiklus 1 bulan');
+const p242 = real.find((e) => e.id === 'PMK 242/PMK.03/2014'); t(p242 && p242.status === 'dicabut' && p242.digantiOleh === 'PMK 81/2024', 'PMK 242/2014 dicabut PMK 81/2024');
+t(real.filter((e) => e.status === 'dicabut' || e.status === 'historis').every((e) => e.digantiOleh), 'semua entri dicabut/historis punya digantiOleh');
+
+// laporan Issue (workflow materi-review)
+const lnk = (id, extra) => tautanSumber({ id, ...(extra || {}) }).map((x) => x.url);
+t(lnk('PMK 81/2024').includes('https://jdih.kemenkeu.go.id/dok/pmk-81-tahun-2024/evaluasi'), 'tautan JDIH untuk PMK n/tahun');
+t(lnk('PMK 242/PMK.03/2014').includes('https://jdih.kemenkeu.go.id/dok/242-pmk-03-2014/evaluasi'), 'tautan JDIH untuk PMK n/PMK.03/tahun');
+t(lnk('PMK 34/PMK.010/2017').includes('https://jdih.kemenkeu.go.id/dok/34-pmk-010-2017/evaluasi'), 'tautan JDIH untuk PMK.010');
+t(lnk('PSAK 201').length === 0 && lnk('PSAK 201', { url: 'https://x.id/a' })[0] === 'https://x.id/a', 'PSAK tanpa tautan tebakan; url entri didahulukan');
+t(lnk('PP 58/2023').includes('https://peraturan.bpk.go.id/'), 'PP/UU diarahkan ke database BPK');
+const dueContoh = [{ e: { id: 'PMK 168/2023', judul: 'Pelaksanaan PP 58/2023', status: 'berlaku', verifikasi: 'sumber-sekunder', terakhirDicek: '2026-10', topik: ['SPT', 'Excel'], catatan: 'cek TER' }, umur: 2, siklus: 1 }];
+const md = buatLaporanMarkdown(dueContoh, ['KNOWLEDGE_CONTENT_SPT: 2 subbab (a, b)'], NOW_DAFTAR);
+t(/^# Tinjau materi — 1 regulasi jatuh tempo \(2026-11\)/.test(md) && md.includes('- [ ] **PMK 168/2023**') && md.includes('siklus 1 bulan') && md.includes('KNOWLEDGE_CONTENT_SPT') && md.includes('## Cara menutup') && md.includes('/evaluasi)'), 'laporan Markdown: judul, daftar centang, tautan, subbab, cara menutup');
+const dir = mkdtempSync(join(tmpdir(), 'lap-')), f1 = join(dir, 'a.md'), f2 = join(dir, 'b.md');
+const rm1 = run('--now', '2026-12', '--fail-on-stale', '--markdown', f1); t(rm1.status === 1 && existsSync(f1) && /PP 20\/2026/.test(readFileSync(f1, 'utf8')), '--markdown menulis berkas saat ada yang jatuh tempo');
+const rm2 = run('--now', '2026-11', '--fail-on-stale', '--markdown', f2); t(rm2.status === 0 && !existsSync(f2), '--markdown tidak menulis berkas bila tidak ada yang jatuh tempo (job tak membuat Issue)');
 
 console.log(`\ntest-regulasi: ${ok} lolos, ${bad} gagal`);
 process.exit(bad ? 1 : 0);

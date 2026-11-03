@@ -50,7 +50,7 @@
     "portalSync": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
-        ".write": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider != 'anonymous'",
         "$unit": {
           ".validate": "$unit.matches(/^(accounting|excel|sqlpq)$/) && newData.hasChildren(['rev', 'updatedAt', 'hash'])",
           "rev": {

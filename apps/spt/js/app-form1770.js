@@ -461,7 +461,7 @@
             document.getElementById('result-explanation').innerHTML = FormPembahasan.render(checks);
 
             appState.user.xp += xpGain;
-            appState.user.history.push({
+            SptProgress.pushHistory(appState.user, {
                 date: new Date().toLocaleDateString('id-ID'),
                 module: moduleLabel,
                 mode: mode,

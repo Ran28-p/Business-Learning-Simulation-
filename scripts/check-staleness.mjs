@@ -4,18 +4,19 @@
 //  1. DAFTAR   — scripts/regulasi-terpantau.json valid (status, verifikasi, terakhirDicek, digantiOleh).
 //  2. RUJUKAN  — setiap regulasi yang disebut di materi/soal/pembahasan WAJIB terdaftar. Regulasi baru
 //                tanpa entri = GAGAL, sehingga tidak ada rujukan "liar".
-//  3. UMUR     — entri daftar dan tanggal `reviewed` materi yang lebih tua dari batas (bawaan 6 bulan)
+//  3. UMUR     — entri daftar dan tanggal `reviewed` materi yang lebih tua dari batas (siklus per jenis regulasi, lihat scripts/lib/regulasi.mjs; subbab: bawaan 6 bulan)
 //                dilaporkan sebagai KEDALUWARSA. Gagal hanya dengan --fail-on-stale
 //                (dipakai workflow terjadwal bulanan .github/workflows/materi-review.yml).
+//     Opsi --markdown <berkas>: bila ada yang jatuh tempo, tulis badan Issue GitHub (daftar + tautan sumber resmi).
 //  4. LAPORAN  — ringkasan: berapa regulasi yang baru diverifikasi lewat sumber sekunder atau
 //                pengetahuan umum (belum dari teks resmi), dan modul mana yang paling banyak bergantung padanya.
 //
 // Opsi: --max-age-months N  (bawaan 6)   --fail-on-stale   --now YYYY-MM  (untuk uji)
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { validateRegistry, buildIndex, extractRefs, ageMonths, normalize } from './lib/regulasi.mjs';
+import { validateRegistry, buildIndex, extractRefs, ageMonths, normalize, siklusBulan, SIKLUS_BAWAAN, buatLaporanMarkdown } from './lib/regulasi.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
@@ -56,30 +57,34 @@ for (const f of SOURCES) {
 }
 console.log(`  ${used.size} regulasi dirujuk dari ${SOURCES.length} berkas; ${reg.length} terdaftar`);
 
-// ── umur entri daftar
-console.log(`\n== Umur verifikasi (batas ${MAX} bulan) ==`);
+// ── umur entri daftar (siklus per jenis; lihat scripts/lib/regulasi.mjs)
+console.log(`\n== Umur verifikasi (siklus: UU/PSAK ${SIKLUS_BAWAAN.stabil} bln, PMK/PP/SE/PER ${SIKLUS_BAWAAN.turunan} bln, entri kritis sesuai siklusCekBulan; subbab materi ${MAX} bln) ==`);
 let stale = 0;
+const due = [], subbabLama = [];
 for (const e of reg) {
-  const a = ageMonths(e.terakhirDicek, NOW);
-  if (a !== null && a > MAX && e.status !== 'historis') { stale++; (flag('--fail-on-stale') ? fail : warn)(`${e.id}: terakhir dicek ${e.terakhirDicek} (${a} bulan lalu) — verifikasi ulang`); }
+  const a = ageMonths(e.terakhirDicek, NOW), siklus = siklusBulan(e);
+  if (a !== null && a > siklus && e.status !== 'historis' && e.status !== 'dicabut') { stale++; due.push({ e, umur: a, siklus }); (flag('--fail-on-stale') ? fail : warn)(`${e.id}: terakhir dicek ${e.terakhirDicek} (${a} bulan lalu; siklus ${siklus} bulan) — verifikasi ulang ke teks resmi`); }
 }
 // ── umur tanggal reviewed pada materi
 for (const [f, g] of [['apps/spt/data/knowledge-spt.js', 'KNOWLEDGE_CONTENT_SPT'], ['apps/accounting/data/knowledge-accounting.js', 'KNOWLEDGE_CONTENT_ACCOUNTING'], ['apps/excel/data/knowledge-excel.js', 'KNOWLEDGE_CONTENT_EXCEL'], ['apps/sql-pq/data/knowledge-sqlpq.js', 'KNOWLEDGE_CONTENT_SQLPQ']]) {
   const sb = { window: {} }; vm.createContext(sb); vm.runInContext(readFileSync(join(ROOT, f), 'utf8'), sb);
   const old = [];
   sb.window[g].chapters.forEach((ch) => ch.sections.forEach((s) => { const a = ageMonths(s.reviewed, NOW); if (a !== null && a > MAX) old.push(s.id); }));
-  if (old.length) { stale += old.length; (flag('--fail-on-stale') ? fail : warn)(`${g}: ${old.length} subbab ditinjau > ${MAX} bulan lalu (${old.slice(0, 4).join(', ')}${old.length > 4 ? ', …' : ''})`); }
+  if (old.length) { stale += old.length; subbabLama.push(`${g}: ${old.length} subbab (${old.slice(0, 6).join(', ')}${old.length > 6 ? ', …' : ''})`); (flag('--fail-on-stale') ? fail : warn)(`${g}: ${old.length} subbab ditinjau > ${MAX} bulan lalu (${old.slice(0, 4).join(', ')}${old.length > 4 ? ', …' : ''})`); }
 }
 console.log(stale ? `  ${stale} item kedaluwarsa` : '  semua masih dalam batas');
+if (opt('--markdown') && stale) { writeFileSync(opt('--markdown'), buatLaporanMarkdown(due, subbabLama, NOW)); console.log(`  laporan Issue ditulis ke ${opt('--markdown')}`); }
 
 // ── laporan
 console.log('\n== Tingkat verifikasi regulasi yang dirujuk ==');
 const by = { 'teks-resmi': 0, 'sumber-sekunder': 0, 'pengetahuan-umum': 0 };
 for (const id of used.keys()) by[idx.get(normalize(id)).verifikasi]++;
 console.log(`  teks resmi: ${by['teks-resmi']}  |  sumber sekunder: ${by['sumber-sekunder']}  |  pengetahuan umum: ${by['pengetahuan-umum']}`);
-const todo = [...used.keys()].map((id) => idx.get(normalize(id))).filter((e) => e.verifikasi !== 'teks-resmi' && e.status !== 'historis');
+const todo = [...used.keys()].map((id) => idx.get(normalize(id))).filter((e) => e.verifikasi !== 'teks-resmi' && e.status !== 'historis' && e.status !== 'dicabut');
 console.log(`  ${todo.length} regulasi aktif belum diverifikasi dari teks resmi — prioritas: ${todo.filter((e) => /^(PP 20\/2026|PMK 131\/2024|PMK 111\/2025|PMK 168\/2023|PMK 81\/2024)$/.test(e.id)).map((e) => e.id).join(', ') || '-'}`);
-const unused = reg.filter((e) => !used.has(e.id) && !(e.alias || []).some((a) => used.has(a)) && e.status !== 'historis');
+// Regulasi yang sudah dicabut/historis tidak wajib dirujuk, tetapi bila materi MASIH merujuknya, pastikan konteksnya historis.
+for (const id of used.keys()) { const e = idx.get(normalize(id)); if (e.status === 'dicabut') warn(`${e.id} sudah DICABUT${e.digantiOleh ? ' (diganti ' + e.digantiOleh + ')' : ''} tetapi masih dirujuk di: ${[...used.get(id)].join(', ')} — pastikan hanya sebagai konteks historis`); }
+const unused = reg.filter((e) => !used.has(e.id) && !(e.alias || []).some((a) => used.has(a)) && e.status !== 'historis' && e.status !== 'dicabut');
 if (unused.length) warn(`${unused.length} entri daftar tidak dirujuk materi mana pun: ${unused.map((e) => e.id).join(', ')}`);
 
 if (failed) { console.log(`\n${failed} masalah — cek gagal.`); process.exit(1); }

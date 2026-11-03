@@ -409,13 +409,13 @@ Total termasuk PPN = Rp11.100.000
 <tr><td>Barang mewah (objek PPnBM)</td><td>Harga jual / nilai impor</td><td>12% × DPP</td><td><strong>12%</strong></td></tr>
 </tbody></table></div>
 <ul>
-  <li><strong>Masa transisi 1–31 Januari 2025:</strong> barang mewah pun memakai DPP nilai lain 11/12; mulai <strong>1 Februari 2025</strong> barang mewah memakai harga jual/nilai impor penuh.</li>
-  <li>Penyerahan yang <em>sudah</em> memakai DPP nilai lain dengan besaran tertentu menurut peraturan lain tetap memakai ketentuan masing-masing.</li>
+  <li><strong>Masa transisi 1–31 Januari 2025 (Pasal 5):</strong> hanya untuk penyerahan barang mewah <em>kepada pembeli konsumen akhir</em> — DPP nilai lain 11/12 masih boleh dipakai; mulai <strong>1 Februari 2025</strong> barang mewah memakai harga jual/nilai impor penuh.</li>
+  <li>Penyerahan yang <em>sudah</em> memakai DPP nilai lain atau besaran tertentu menurut peraturan lain tetap memakai ketentuan masing-masing (Pasal 4).</li>
 </ul>
 <div class="kb-warning"><span class="kb-callout-title">⚠️ Hanya untuk PPN</span>DPP nilai lain 11/12 tidak berlaku untuk PPh. Contoh: jasa Rp12.000.000 → PPN = 12% × Rp11.000.000 = Rp1.320.000, tetapi PPh 23 (2%) tetap dihitung dari bruto Rp12.000.000 = Rp240.000.</div>
 <div class="kb-tip"><span class="kb-callout-title">💡</span>Jangan mengarang DPP sendiri — hanya jenis yang ditunjuk peraturan yang boleh memakai DPP nilai lain.</div>`,
           sources: [
-            { type: 'pmk', ref: 'PMK 131/2024 Pasal 2 (barang mewah), Pasal 3 (selain barang mewah), Pasal 5 (transisi Januari 2025)', url: 'https://jdih.kemenkeu.go.id/api/download/ad276b82-94bd-4197-b409-af33e2842cd6/2024pmkeuangan131.pdf' },
+            { type: 'pmk', ref: 'PMK 131/2024 Pasal 2 (barang mewah), Pasal 3 (selain barang mewah), Pasal 4 (pengecualian), Pasal 5 (transisi Januari 2025)', url: 'https://jdih.kemenkeu.go.id/api/download/ad276b82-94bd-4197-b409-af33e2842cd6/2024pmkeuangan131.pdf' },
             { type: 'lain', ref: 'DJP — "PMK 131/2024: Tarif PPN Sebelas-Dua Belas" (pajak.go.id)', url: 'https://www.pajak.go.id/en/node/113453' },
             { type: 'lain', ref: 'Ortax — "PPN Pakai DPP Nilai Lain, Bagaimana DPP PPh?" (mengutip penjelasan DJP)', note: 'contoh PPh 23 tetap dari bruto', url: 'https://ortax.org/ppn-pakai-dpp-nilai-lain-bagaimana-dpp-pph' }
           ],

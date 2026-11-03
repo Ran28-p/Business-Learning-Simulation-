@@ -168,6 +168,12 @@ Progres **Accounting, Excel, dan SQL & Power Query** disinkronkan ke Firebase Re
 untuk pengguna yang login di Portal (`js/shared/cloud-sync*.js`). Simulator SPT **tidak** ikut: ia sudah
 punya sinkron sendiri ke `users/{uid}` dengan skema dan aturan berbeda.
 
+**Akun anonim ditolak menulis.** `.write` di `portalSync/$uid` mensyaratkan `auth.token.firebase.sign_in_provider != 'anonymous'`.
+Kuis Langsung dan SPT memang butuh login anonim, jadi tanpa syarat ini satu skrip yang membuat ~100 akun anonim
+(masing-masing sampai ~12 MB di `portalSync`) bisa memenuhi kuota gratis dan mematikan tulis untuk semua siswa.
+Aplikasi sudah menolak akun anonim untuk `portalSync` (`js/shared/cloud-sync.js`); kini rules ikut menolaknya.
+Diuji di `scripts/check-firebase-rules.mjs`. **Deploy ulang rules** (`firebase deploy --only database`) agar berlaku.
+
 **WAJIB: deploy rules baru sebelum sinkron bisa bekerja.** Cabang `portalSync` ada di `database.rules.json`
 tetapi baru berlaku setelah di-deploy (lihat langkah di atas). Sebelum itu, setiap tulis/baca ditolak
 (`PERMISSION_DENIED`): aplikasi menampilkan "Aturan Firebase belum diperbarui" di panel *Sinkron cloud* portal

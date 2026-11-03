@@ -3,6 +3,18 @@
 
 export const STATUS = ['berlaku', 'diubah', 'historis', 'dicabut'];
 export const VERIFIKASI = ['teks-resmi', 'sumber-sekunder', 'pengetahuan-umum'];
+
+// Siklus tinjau (bulan) menurut jenis regulasi. Batas satu angka untuk semua regulasi tidak masuk akal:
+// UU dan PSAK jarang berubah, sedangkan PMK/PP/SE/PER turunan bisa berubah beberapa kali sebulan.
+// Entri yang angkanya dipakai langsung oleh mesin hitung/soal dan sering berubah diberi `siklusCekBulan: 1`.
+// Aturan: entri dianggap KEDALUWARSA bila umur terakhirDicek-nya LEBIH dari siklus (jadi siklus 1 = jeda maksimal ~2 bulan
+// pada pemeriksaan tiap tanggal 1). `siklusCekBulan` di entri mengalahkan bawaan jenis.
+export const SIKLUS_BAWAAN = { stabil: 12, turunan: 3 };
+export function jenisRegulasi(id) { return /^(UU|PSAK)\b/.test(String(id)) ? 'stabil' : 'turunan'; }
+export function siklusBulan(e) {
+  if (e && Number.isInteger(e.siklusCekBulan)) return e.siklusCekBulan;
+  return SIKLUS_BAWAAN[jenisRegulasi(e && e.id)];
+}
 const YM = /^(\d{4})-(0[1-9]|1[0-2])$/;
 
 // Pola rujukan yang dikenali di teks materi/soal.
@@ -62,8 +74,52 @@ export function validateRegistry(registry, now = new Date()) {
     else if (age < 0) errors.push(`${w}: terakhirDicek di masa depan`);
     if ((e.status === 'historis' || e.status === 'dicabut') && !e.digantiOleh) warnings.push(`${w}: status ${e.status} sebaiknya punya digantiOleh`);
     if (e.url !== undefined && !/^https:\/\/[^\s"'<>]+$/i.test(e.url)) errors.push(`${w}: url harus https://`);
+    if (e.siklusCekBulan !== undefined && !(Number.isInteger(e.siklusCekBulan) && e.siklusCekBulan >= 1 && e.siklusCekBulan <= 24)) errors.push(`${w}: siklusCekBulan harus bilangan bulat 1–24`);
     if (e.alias !== undefined && !Array.isArray(e.alias)) errors.push(`${w}: alias harus array`);
   }
   for (const e of registry) if (e.digantiOleh && !ids.has(normalize(e.digantiOleh))) errors.push(`regulasi "${e.id}": digantiOleh "${e.digantiOleh}" tidak ada di daftar`);
   return { errors, warnings };
+}
+
+/**
+ * Tautan sumber resmi untuk meninjau satu entri. Urutan: `url` di entri (naskah), lalu halaman "evaluasi" JDIH Kemenkeu
+ * (memuat "Dokumen ini diubah oleh / dicabut oleh" — tempat terbaik melihat perubahan), lalu database peraturan BPK.
+ * Pola slug JDIH mengikuti tautan yang ada (pmk-81-tahun-2024, 242-pmk-03-2014); bila 404, cari nomornya manual.
+ */
+export function tautanSumber(e) {
+  const out = [];
+  if (e.url) out.push({ label: 'naskah/sumber di daftar', url: e.url });
+  const id = normalize(e.id);
+  let m = /^PMK (\d+)\/(\d{4})$/.exec(id), slug = null;
+  if (m) slug = `pmk-${m[1]}-tahun-${m[2]}`;
+  else if ((m = /^PMK (\d+)\/PMK\.(\d+)\/(\d{4})$/.exec(id))) slug = `${m[1]}-pmk-${m[2]}-${m[3]}`;
+  if (slug) out.push({ label: 'JDIH Kemenkeu: diubah/dicabut oleh', url: `https://jdih.kemenkeu.go.id/dok/${slug}/evaluasi` });
+  if (/^(UU|PP|PMK|SE-|PER-)/.test(id)) out.push({ label: 'database peraturan BPK (cari nomornya)', url: 'https://peraturan.bpk.go.id/' });
+  return out;
+}
+
+/** Badan Issue GitHub berisi daftar regulasi jatuh tempo (due: [{e, umur, siklus}]) dan subbab materi lama. */
+export function buatLaporanMarkdown(due, subbabLama, now = new Date()) {
+  const ym = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}`;
+  const L = [`# Tinjau materi — ${due.length} regulasi jatuh tempo (${ym})`, '',
+    'Dibuat otomatis oleh `.github/workflows/materi-review.yml`. Issue ini ditutup otomatis saat pemeriksaan bulanan lolos.', '',
+    '## Regulasi yang perlu diverifikasi ulang', ''];
+  if (!due.length) L.push('_Tidak ada._', '');
+  for (const { e, umur, siklus } of due) {
+    L.push(`- [ ] **${e.id}** — ${e.judul}`);
+    L.push(`  - terakhir dicek ${e.terakhirDicek} (${umur} bulan lalu; siklus ${siklus} bulan) · status \`${e.status}\` · verifikasi \`${e.verifikasi}\` · topik ${e.topik.join(', ')}`);
+    const t = tautanSumber(e);
+    if (t.length) L.push('  - sumber: ' + t.map((x) => `[${x.label}](${x.url})`).join(' · '));
+    if (e.catatan) L.push(`  - catatan: ${e.catatan}`);
+  }
+  if (subbabLama && subbabLama.length) {
+    L.push('', '## Subbab materi yang tanggal `reviewed`-nya sudah lama', '');
+    for (const x of subbabLama) L.push(`- ${x}`);
+  }
+  L.push('', '## Cara menutup', '',
+    '1. Buka teks resmi (cek juga halaman "diubah oleh / dicabut oleh"). Ada regulasi baru yang mengubah atau mencabutnya?',
+    '2. Bila ada perubahan: perbaiki materi/soal/pembahasan, lalu `status`, `digantiOleh`, `catatan` di `scripts/regulasi-terpantau.json`.',
+    '3. Isi `terakhirDicek` (YYYY-MM), dan `verifikasi: "teks-resmi"` bila dibaca dari naskah aslinya. Naskah simpan di `docs/sumber/`.',
+    '4. Jalankan `node scripts/check-staleness.mjs --fail-on-stale` sampai lolos. Panduan lengkap: `docs/PEMELIHARAAN-MATERI.md`.', '');
+  return L.join('\n');
 }

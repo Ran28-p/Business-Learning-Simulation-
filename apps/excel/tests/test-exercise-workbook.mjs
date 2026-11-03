@@ -7,11 +7,10 @@
 // Jalankan: node tests/test-exercise-workbook.mjs
 
 import { JSDOM } from 'jsdom';
+import JSZip from 'jszip';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { execFileSync } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const excelDir = path.resolve(__dirname, '..');
@@ -26,16 +25,13 @@ function ok(label, condition) {
  * ExcelJS TIDAK mengembalikan calcProperties saat membaca ulang buffer
  * (keterbatasan reader-nya) walau sudah menuliskannya dengan benar ke XML —
  * jadi untuk memverifikasi fullCalcOnLoad, baca file mentahnya langsung
- * dari xl/workbook.xml di dalam .xlsx (yang notabene adalah file ZIP).
+ * dari xl/workbook.xml di dalam .xlsx.
  */
-function readWorkbookXml(buffer) {
-  const tmpFile = path.join(os.tmpdir(), `check-${Date.now()}-${Math.random().toString(36).slice(2)}.xlsx`);
-  fs.writeFileSync(tmpFile, Buffer.from(buffer));
-  try {
-    return execFileSync('unzip', ['-p', tmpFile, 'xl/workbook.xml'], { encoding: 'utf8' });
-  } finally {
-    fs.unlinkSync(tmpFile);
-  }
+async function readWorkbookXml(buffer) {
+  const zip = await JSZip.loadAsync(buffer);
+  const workbookXml = zip.file('xl/workbook.xml');
+  if (!workbookXml) throw new Error('Workbook XML tidak ditemukan di dalam file .xlsx.');
+  return workbookXml.async('string');
 }
 
 
@@ -48,8 +44,8 @@ async function main() {
   window.eval(fs.readFileSync(path.join(excelDir, 'js/export/exercise-workbook-writer.js'), 'utf8'));
   const { renderExerciseWorkbook, renderDatasetOnlyWorkbook } = window.ExerciseWorkbookExport;
 
-  const { buildExerciseSpec, allCombinations } = await import(path.join(excelDir, 'js/exercise-generator.js'));
-  const { EXERCISE_MATERI_GENERATORS } = await import(path.join(excelDir, 'js/dataset-generator.js'));
+  const { buildExerciseSpec, allCombinations } = await import(pathToFileURL(path.join(excelDir, 'js/exercise-generator.js')).href);
+  const { EXERCISE_MATERI_GENERATORS } = await import(pathToFileURL(path.join(excelDir, 'js/dataset-generator.js')).href);
 
   console.log('\n=== exercise-workbook-writer: render seluruh kombinasi Level x Materi ===');
 
@@ -79,7 +75,7 @@ async function main() {
     // kosong/0 di Excel sampai pengguna memaksa recalculate manual.
     // (ExcelJS tidak mengembalikan calcProperties dari reader-nya, jadi
     // cek langsung XML mentahnya.)
-    const workbookXml = readWorkbookXml(buffer);
+    const workbookXml = await readWorkbookXml(buffer);
     ok(`${tag}: fullCalcOnLoad="1" ada di xl/workbook.xml (supaya Excel tidak menampilkan sel kosong)`, /fullCalcOnLoad="1"/.test(workbookXml));
 
     // WAJIB: setiap sel tabel (header, Contoh, data) punya border 4 sisi —

@@ -65,7 +65,7 @@ apps/excel/
 └── docs/                      # STATUS-TAHAP-1..6.md
 ```
 
-Modul **Pivot Table & Dashboard** sudah dihapus. Engine HyperFormula tetap tersimpan di `vendor/hyperformula/` (root portal) untuk modul lain di kemudian hari; saat ini dipakai `tests/test-payroll-ter.mjs` di root.
+Modul **Pivot Table & Dashboard** sudah dihapus. Engine HyperFormula tetap tersimpan di `vendor/hyperformula/` (root portal) untuk modul lain di kemudian hari; saat ini dipakai `tests/test-payroll-ter.mjs` di root. Folder ini TIDAK ikut diterbitkan ke GitHub Pages (lihat langkah "Susun folder situs" di `.github/workflows/ci-deploy.yml`).
 
 ## Pengujian Otomatis
 

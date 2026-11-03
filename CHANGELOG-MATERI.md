@@ -74,3 +74,14 @@ Fase 4 memverifikasi contoh hitung terhadap mesin; Fase 5 menambahkan pemeriksaa
 - Pembahasan `tax_career`: PMK-02/PMK.03/2010 (daftar nominatif), PMK 242/PMK.03/2014 (batas setor tanggal 10 dan lapor tanggal 20), Pasal 9 ayat (1) dan Pasal 18 ayat (3) UU PPh berasal dari pengetahuan umum; tenggat SP2DK 14+7 hari dari pemberitaan.
 - Pembahasan pajak daerah (PBJT, reklame, hiburan, PBB-P2, BPHTB) mengikuti UU HKPD; ketentuan Perda per daerah bisa berbeda. Status penerapan pajak karbon belum diverifikasi di sesi ini.
 - Pembahasan soal PBB-P3 (pusat) dan fungsi meterai diverifikasi dengan sumber sekunder (Ortax, DDTC, online-pajak, Kemenkeu) dan abstrak UU 10/2020 di JDIH BPK.
+
+## Perbaikan hasil audit (November 2026)
+- **Rules:** tulis `portalSync` menolak akun anonim (`sign_in_provider != 'anonymous'`); 2 cek baru di `check-firebase-rules.mjs`. Perlu deploy ulang rules.
+- **SPT:** progres perangkat vs cloud kini DIGABUNG (`apps/spt/js/shared/progress-merge.js`: XP tertinggi, riwayat tanpa duplikat persis, level dihitung ulang), bukan satu salinan menimpa yang lain; riwayat dibatasi 500 entri terbaru. Tes: `apps/spt/tests/test-progress-merge.mjs`.
+- **Sinkron cloud:** `syncNow()` memakai flag `again`, bukan rantai `.then`, sehingga tidak ada dua sinkron paralel. Tes: `tests/test-cloudsync-queue.mjs`.
+- **Dihapus:** salinan lama Kuis Langsung di `apps/game-hub/live/` (diganti halaman pengalihan ke `../index.html`), `apps/spt/js/knowledge-spt.js`, `apps/excel/_audit-verify.mjs`, `test-results/.last-run.json`.
+- **PMK 131/2024:** naskah resmi dipindah ke `docs/sumber/pmk131-2024.pdf` dan dibaca terhadap materi; entri daftar menjadi `teks-resmi`. Koreksi materi: transisi Pasal 5 hanya untuk pembeli konsumen akhir; barang mewah (bukan "barang/jasa") untuk Pasal 2 ayat (3); rujukan Pasal 4 ditambahkan.
+- **Deploy:** GitHub Pages hanya menerbitkan `_site/` (tanpa `tests/`, `e2e/`, `scripts/`, `docs/`, `vendor/hyperformula/`).
+- `CACHE_NAME` `apps/spt/sw.js` dinaikkan.
+- **Issue otomatis:** `materi-review.yml` membuka/memperbarui Issue `tinjau-materi` (daftar centang + tautan sumber resmi) dan menutupnya saat lolos; skrip `--markdown`, fungsi `tautanSumber`/`buatLaporanMarkdown` di `scripts/lib/regulasi.mjs`, diuji di `tests/test-regulasi.mjs`.
+- **Pemeliharaan materi:** batas umur tunggal 6 bulan diganti siklus per jenis (UU/PSAK 12 bln; PMK/PP/SE 3 bln; 7 entri kritis `siklusCekBulan: 1`). PMK 242/PMK.03/2014 ditandai `dicabut` (diganti PMK 81/2024 Pasal 483) sehingga peringatan "tidak dirujuk" hilang; skrip kini memperingatkan bila materi merujuk regulasi `dicabut`. Perlu diketahui: entri kritis yang `terakhirDicek`-nya 2026-10 akan menggagalkan CI terjadwal 1 Des 2026 sampai diverifikasi ulang.

@@ -115,7 +115,8 @@ function canWrite(auth, uid, payload) {
 }
 function canRead(auth, uid) { return evalExpr(userNode['.read'], { $uid: uid }, { newData: snap(null), auth }); }
 
-const ME = { uid: 'user-aaa' }, OTHER = { uid: 'user-bbb' }, NOBODY = null;
+const ME = { uid: 'user-aaa', token: { firebase: { sign_in_provider: 'password' } } }, OTHER = { uid: 'user-bbb', token: { firebase: { sign_in_provider: 'password' } } }, NOBODY = null;
+const ANON_ME = { uid: 'user-aaa', token: { firebase: { sign_in_provider: 'anonymous' } } };
 const base = () => ({ xp: 120, level: 1, history: [], email: '', displayName: '', updatedAt: Date.now() });
 const entry = (over) => Object.assign({ date: '30/9/2026', module: '1770 SS', mode: 'form', score: 85 }, over);
 
@@ -217,6 +218,8 @@ for (const id of ['accounting', 'excel', 'sqlpq']) check(canWritePS(ME, UID, { [
 check(canWritePS(ME, UID, { sqlpq: { rev: 2, updatedAt: Date.now(), device: 'd', hash: 'abc', xp: 0, act: 0 } }), 'dokumen kosong (hasil reset, tanpa data) diterima');
 check(!canWritePS(OTHER, UID, { sqlpq: docOf('sqlpq') }), 'pengguna lain TIDAK boleh menulis ke portalSync orang lain');
 check(!canWritePS(NOBODY, UID, { sqlpq: docOf('sqlpq') }), 'tanpa login TIDAK boleh menulis portalSync');
+check(!canWritePS(ANON_ME, UID, { sqlpq: docOf('sqlpq') }), 'akun anonim (tamu) TIDAK boleh menulis portalSync walau uid-nya sama');
+check(canReadPS(ANON_ME, UID), 'akun anonim tetap boleh membaca portalSync miliknya (tidak ada data; hanya penulisan yang dikunci)');
 const badPS = (label, payload) => check(!canWritePS(ME, UID, payload), 'portalSync ditolak: ' + label);
 const D = (over) => Object.assign({}, docOf('sqlpq'), over);
 badPS('unit tak dikenal (spt)', { spt: docOf('sqlpq') });
