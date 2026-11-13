@@ -16,7 +16,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 
 const ROOT = process.cwd();
-const SKIP_DIRS = new Set(['.git', '.github', 'node_modules']);
+const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', '.lighthouseci', 'playwright-report', 'test-results']);
 
 let errorCount = 0;
 const log = (msg) => console.log(msg);
@@ -156,6 +156,42 @@ log('== Cek konsistensi tarif PPN lintas-app (apps/spt vs apps/accounting) ==');
       }
     }
   }
+}
+
+// ---------- Dialog: tanpa confirm()/alert() native + helper dimuat ----------
+// Semua dialog memakai window.BLSDialog (js/shared/bls-dialog.js): aksesibel (fokus, Escape, role).
+// Cek 1: kode aplikasi tidak boleh memanggil confirm()/alert() native.
+// Cek 2: tiap .html yang memuat skrip lokal pemakai BLSDialog harus memuat bls-dialog.js juga.
+log('== Cek dialog: confirm()/alert() native & pemuatan bls-dialog.js ==');
+{
+  const NATIVE_RE = /(?:^|[^.\w$])(?:confirm|alert)\(/;
+  const APP_DIRS = ['apps', 'js'];
+  let scanned = 0;
+  const stripComments = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').split('\n').map((l) => l.replace(/(^|[^:'"`])\/\/.*$/, '$1')).join('\n');
+  for (const top of APP_DIRS) {
+    walk(join(ROOT, top), (file) => {
+      const rel = relative(ROOT, file).replace(/\\/g, '/');
+      if (!/\.js$/.test(rel) || /\/(vendor|tests|e2e)\//.test('/' + rel) || rel.endsWith('shared/bls-dialog.js')) return;
+      scanned++;
+      stripComments(readFileSync(file, 'utf8')).split('\n').forEach((line, i) => {
+        if (NATIVE_RE.test(line)) fail(`${rel}:${i + 1}: confirm()/alert() native — pakai BLSDialog.confirm/alert.`);
+      });
+    });
+  }
+  const usesDialog = (p) => existsSync(p) && /BLSDialog\./.test(readFileSync(p, 'utf8'));
+  let pages = 0;
+  walk(ROOT, (file) => {
+    if (!file.endsWith('.html')) return;
+    const rel = relative(ROOT, file).replace(/\\/g, '/');
+    if (/(^|\/)(vendor|node_modules|e2e|test-results|playwright-report)\//.test(rel)) return;
+    const html = readFileSync(file, 'utf8');
+    const srcs = [...html.matchAll(/<script[^>]*\ssrc\s*=\s*["']([^"'#?]+)["']/gi)].map((m) => m[1]).filter((u) => !/^(https?:)?\/\//.test(u));
+    const needs = srcs.some((u) => !u.endsWith('bls-dialog.js') && usesDialog(join(dirname(file), u)));
+    if (!needs) return;
+    pages++;
+    if (!srcs.some((u) => u.endsWith('js/shared/bls-dialog.js'))) fail(`${rel}: memuat skrip pemakai BLSDialog tetapi tidak memuat js/shared/bls-dialog.js.`);
+  });
+  log(`  ${scanned} file .js dipindai; ${pages} halaman pemakai BLSDialog diperiksa.`);
 }
 
 // ---------- Ringkasan ----------

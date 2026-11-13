@@ -1,0 +1,105 @@
+{
+  "_": "Ratchet motion per file CSS: layout=transisi properti layout, infinite=animasi tak berhingga, hover=:hover tanpa @media(hover:hover). Hanya boleh turun. Perbarui: node scripts/check-motion.mjs --update",
+  "files": {
+    "apps/accounting/css/styles.css": {
+      "layout": 0,
+      "infinite": 0,
+      "hover": 0
+    },
+    "apps/excel/css/responsive.css": {
+      "layout": 0,
+      "infinite": 0,
+      "hover": 0
+    },
+    "apps/excel/css/style.css": {
+      "layout": 0,
+      "infinite": 0,
+      "hover": 0
+    },
+    "apps/excel/interactive/css/style.css": {
+      "layout": 0,
+      "infinite": 0,
+      "hover": 0
+    },
+    "apps/game-hub/css/live.css": {
+      "layout": 1,
+      "infinite": 0,
+      "hover": 0
+    },
+    "apps/game-hub/css/quiz-theme.css": {
+      "layout": 0,
+      "infinite": 0,
+      "hover": 0
+    },
+    "apps/game-hub/css/style.css": {
+      "layout": 2,
+      "infinite": 0,
+      "hover": 0
+    },
+    "apps/pengajar/css/style.css": {
+      "layout": 0,
+      "infinite": 0,
+      "hover": 0
+    },
+    "apps/spt/css/styles.css": {
+      "layout": 2,
+      "infinite": 0,
+      "hover": 0
+    },
+    "apps/spt/css/tokens.css": {
+      "layout": 0,
+      "infinite": 0,
+      "hover": 0
+    },
+    "apps/spt/faktur_bupot/style.css": {
+      "layout": 0,
+      "infinite": 0,
+      "hover": 0
+    },
+    "apps/spt/formulir_spt/style_formulir.css": {
+      "layout": 0,
+      "infinite": 0,
+      "hover": 0
+    },
+    "apps/spt/modul_pajak/style.css": {
+      "layout": 0,
+      "infinite": 0,
+      "hover": 0
+    },
+    "apps/spt/tax_career/style.css": {
+      "layout": 0,
+      "infinite": 0,
+      "hover": 0
+    },
+    "apps/sql-pq/css/style.css": {
+      "layout": 1,
+      "infinite": 1,
+      "hover": 0
+    },
+    "css/design-system.css": {
+      "layout": 0,
+      "infinite": 0,
+      "hover": 0
+    },
+    "css/ds-modules.css": {
+      "layout": 0,
+      "infinite": 0,
+      "hover": 0
+    },
+    "css/knowledge-base.css": {
+      "layout": 0,
+      "infinite": 0,
+      "hover": 0
+    },
+    "css/portal.css": {
+      "layout": 0,
+      "infinite": 1,
+      "hover": 0
+    },
+    "css/responsive-foundation.css": {
+      "layout": 0,
+      "infinite": 0,
+      "hover": 0
+    }
+  }
+}

@@ -222,5 +222,26 @@ section('E. CSV aman');
   eq(lines[0].split('","').length, 16, '16 kolom');
 }
 
+/* ============ F. STATUS IMPOR PENGAJAR (Tahap 7) ============ */
+section('F. Status impor: alasan penolakan terkelompok, umur rekap, penjelasan CSV');
+{
+  const mk = (name, createdAt) => CE.parseRecap(JSON.stringify({ format: 'portal-belajar-rekap', version: 1, createdAt, participant: { name, email: '' }, modules: [{ id: 'excel', xp: 5, activities: 1, scorePct: 50, started: true, lastActive: createdAt }], weak: [] }), NOW).recap;
+  const list = [mk('Ani', day(1)), mk('Budi', day(20)), mk('Citra', day(15)), mk('Dewi', day(14))];
+  const rej = [{ name: 'a.json', error: 'bukan JSON yang valid' }, { name: 'b.json', error: 'bukan berkas rekap Portal Belajar' }, { name: 'c.json', error: 'bukan JSON yang valid' }, { name: 'd.json', error: 'bukan JSON yang valid' }];
+  const s = CE.summarizeImport(list, rej, NOW);
+  eq([s.accepted, s.rejected], [4, 4], 'hitung diterima/ditolak');
+  eq(s.reasons.map((r) => [r.reason, r.count]), [['bukan JSON yang valid', 3], ['bukan berkas rekap Portal Belajar', 1]], 'alasan terkelompok, terbanyak dulu');
+  eq(s.stale, 2, 'usang = lebih dari 14 hari (15 dan 20 hari; tepat 14 hari belum usang)');
+  eq([s.newest, s.oldest], [Date.parse(day(1)), Date.parse(day(20))], 'rekap terbaru dan tertua');
+  eq(s.staleDays, 14, 'ambang usang diekspos agar UI tidak mengarang angka');
+  const kosong = CE.summarizeImport([], [], NOW);
+  eq([kosong.accepted, kosong.rejected, kosong.reasons.length, kosong.oldest, kosong.newest, kosong.stale], [0, 0, 0, null, null, 0], 'kosong aman');
+  eq(CE.summarizeImport(list, [{ name: 'x' }, null], NOW).reasons[0].reason, 'alasan tidak diketahui', 'entri ditolak tanpa alasan tidak membuat error');
+  eq(CE.describeCsv(4, 4, { filter: 'all', q: '' }), 'CSV memuat semua 4 peserta. Urutan mengikuti tabel.', 'penjelas CSV: semua');
+  eq(CE.describeCsv(1, 4, { filter: 'struggling', q: '' }), 'CSV memuat 1 dari 4 peserta (filter: peserta perlu perhatian). Urutan mengikuti tabel.', 'penjelas CSV: filter');
+  check(CE.describeCsv(2, 4, { filter: 'all', q: ' ani ' }).includes('pencarian: “ani”'), 'penjelas CSV: pencarian dipangkas');
+  check(CE.describeCsv(0, 4, { filter: 'zzz', q: 'x'.repeat(200) }).length < 160, 'penjelas CSV: filter asing diabaikan, pencarian dibatasi 40 huruf');
+}
+
 console.log(`\n========== test-analytics: ${passed} lolos, ${failed} gagal ==========`);
 process.exit(failed ? 1 : 0);

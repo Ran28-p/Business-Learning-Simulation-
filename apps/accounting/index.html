@@ -2,31 +2,32 @@
 <html lang="id" data-app="accounting">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com wss://*.firebasedatabase.app wss://*.firebaseio.com; frame-src https://simulator-spt-db.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#060c1f" media="(prefers-color-scheme: dark)">
     <title>Accounting Master - Simulation & Learning System</title>
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../vendor/fonts/fonts.css">
 
     <!-- Styles -->
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="../../css/knowledge-base.css">
     <link rel="stylesheet" href="../../css/responsive-foundation.css">
 
-    <!-- Third-party library (CDN, non-critical: onboarding tour saja). canvas-confetti
+    <!-- Locally vendored library for the optional onboarding tour. canvas-confetti
          sebelumnya dimuat di sini juga tapi TIDAK PERNAH dipanggil di manapun di kodebase
          (grep -r "confetti" js/ nihil) — dihapus, bukan sekadar dioptimalkan, karena itu
          request jaringan + parse JS yang murni sia-sia di setiap load halaman. -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intro.js/7.2.0/introjs.min.css">
+    <link rel="stylesheet" href="../../vendor/introjs/introjs.min.css">
     <link rel="stylesheet" href="../../css/design-system.css">
     <link rel="stylesheet" href="../../css/ds-modules.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/intro.js/7.2.0/intro.min.js"></script>
+    <script src="../../vendor/introjs/intro.min.js" defer></script>
 
     <!-- PDF engine: loads html2pdf from local vendor first (offline-safe),
          falls back to CDN only if the local file is missing. See js/shared/pdf-export.js -->
-    <script src="../../js/shared/pdf-export.js"></script>
+    <script src="../../js/shared/pdf-export.js" defer></script>
+  <script src="../../js/shared/bls-dialog.js" defer></script>
   <script src="../../js/shared/theme.js"></script>
 </head>
 <body>
@@ -36,7 +37,7 @@
        ========================================================================== -->
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-brand">
-            <span>📊</span> <span class="sidebar-brand-text">Accounting</span>
+            <span>📊</span> <span class="sidebar-brand-text" role="heading" aria-level="1">Accounting</span>
         </div>
         <ul class="sidebar-menu">
             <li><a href="#" data-page="dashboard" class="active" title="Dashboard"><span class="menu-icon">🏠</span><span class="menu-label">Dashboard</span></a></li>
@@ -106,7 +107,7 @@
                     <div class="card">
                         <h3>Pilih Level Perusahaan</h3>
                         <br>
-                        <select id="selectLevel" class="form-control">
+                        <select id="selectLevel" aria-label="Level Perusahaan" class="form-control">
                             <option value="1">Perusahaan Jasa</option>
                             <option value="2">Perusahaan Dagang</option>
                             <option value="3">Perusahaan Manufaktur</option>
@@ -116,12 +117,12 @@
                     <div class="card">
                         <h3>Mode Pembelajaran</h3>
                         <br>
-                        <select id="selectMode" class="form-control">
+                        <select id="selectMode" aria-label="Mode Pembelajaran" class="form-control">
                             <option value="Belajar">Mode Belajar — koreksi langsung, hint, revisi</option>
                             <option value="Ujian">Mode Ujian — timer, tanpa hint, nilai di akhir</option>
                         </select>
                         <div id="examControls" style="margin-top:12px; display:none;">
-                            <label style="font-size:0.85rem; color:var(--text-secondary);">Durasi ujian (menit)</label>
+                            <label for="examMinutes" style="font-size:0.85rem; color:var(--text-secondary);">Durasi ujian (menit)</label>
                             <input type="number" id="examMinutes" value="30" min="5" max="120" style="width:80px; margin:4px 8px 4px 0;">
                             <button class="btn btn-warning btn-sm" data-action="start-exam">Mulai Ujian</button>
                             <button class="btn btn-danger btn-sm" data-action="finish-exam" style="display:none;" id="btnFinishExam">Serahkan Ujian</button>
@@ -322,7 +323,7 @@
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
                         <h2>Laporan Keuangan</h2>
                         <div style="display:flex;gap:8px;align-items:center;">
-                            <select id="laporanPaperSize" style="padding:6px 8px;border:1px solid #e2e8f0;border-radius:8px;font-size:13px;background:#fff;">
+                            <select id="laporanPaperSize" aria-label="Ukuran Kertas" style="padding:6px 8px;border:1px solid #e2dccb;border-radius:8px;font-size:13px;background:#fff;">
                                 <option value="a4">A4</option>
                                 <option value="f4">F4</option>
                             </select>
@@ -385,22 +386,22 @@
                 <div class="card">
                     <div class="card-header"><h2>Profil Perusahaan & Status Pajak</h2></div>
                     <div class="form-grid">
-                        <div class="form-group"><label>Nama Perusahaan</label><input type="text" id="cpName" placeholder="Nama Perusahaan"></div>
-                        <div class="form-group"><label>NPWP Perusahaan</label><input type="text" id="cpNpwp" placeholder="00.000.000.0-000.000"></div>
-                        <div class="form-group span-2"><label>Alamat</label><input type="text" id="cpAddress" placeholder="Alamat lengkap perusahaan"></div>
-                        <div class="form-group"><label>NIK</label><input type="text" id="cpNik" placeholder="Nomor Induk Kependudukan"></div>
-                        <div class="form-group"><label>Status Perusahaan</label>
+                        <div class="form-group"><label for="cpName">Nama Perusahaan</label><input type="text" id="cpName" placeholder="Nama Perusahaan"></div>
+                        <div class="form-group"><label for="cpNpwp">NPWP Perusahaan</label><input type="text" id="cpNpwp" placeholder="00.000.000.0-000.000"></div>
+                        <div class="form-group span-2"><label for="cpAddress">Alamat</label><input type="text" id="cpAddress" placeholder="Alamat lengkap perusahaan"></div>
+                        <div class="form-group"><label for="cpNik">NIK</label><input type="text" id="cpNik" placeholder="Nomor Induk Kependudukan"></div>
+                        <div class="form-group"><label for="cpTaxStatus">Status Perusahaan</label>
                             <select id="cpTaxStatus"><option value="PKP">PKP</option><option value="NON_PKP">Non-PKP</option></select>
                         </div>
-                        <div class="form-group"><label>Tanggal Pengukuhan PKP</label><input type="date" id="cpPkpDate"></div>
-                        <div class="form-group"><label>Nomor Identitas Pajak</label><input type="text" id="cpTaxId" placeholder="NITKU / identitas pajak lain"></div>
-                        <div class="form-group"><label>Tarif PPN Default (%)</label><input type="number" id="cpDefaultVat" min="0" step="0.1" value="12"></div>
-                        <div class="form-group"><label>Metode Perhitungan PPN</label>
+                        <div class="form-group"><label for="cpPkpDate">Tanggal Pengukuhan PKP</label><input type="date" id="cpPkpDate"></div>
+                        <div class="form-group"><label for="cpTaxId">Nomor Identitas Pajak</label><input type="text" id="cpTaxId" placeholder="NITKU / identitas pajak lain"></div>
+                        <div class="form-group"><label for="cpDefaultVat">Tarif PPN Default (%)</label><input type="number" id="cpDefaultVat" min="0" step="0.1" value="12"></div>
+                        <div class="form-group"><label for="cpVatBasis">Metode Perhitungan PPN</label>
                             <select id="cpVatBasis"><option>Tarif efektif</option><option>Tarif penuh</option><option>Manual</option></select>
                         </div>
                     </div>
-                    <div id="companyStatusNote" class="alert-box alert-info" style="margin-top:16px;"></div>
-                    <div style="margin-top:16px;"><button class="btn btn-success" data-action="save-company-profile">💾 Simpan Profil Perusahaan</button></div>
+                    <div id="companyStatusNote" class="alert-box alert-info u-mt-16"></div>
+                    <div class="u-mt-16"><button class="btn btn-success" data-action="save-company-profile">💾 Simpan Profil Perusahaan</button></div>
                 </div>
 
                 <div class="card">
@@ -408,13 +409,13 @@
                         <h2>Tarif PPN (Historis)</h2>
                     </div>
                     <div class="form-grid">
-                        <div class="form-group"><label>Label / Periode</label><input type="text" id="vrLabel" placeholder="cth. Tarif 2025"></div>
-                        <div class="form-group"><label>Tarif PPN (%)</label><input type="number" id="vrRate" min="0" step="0.1" value="12"></div>
-                        <div class="form-group"><label>Dasar Perhitungan</label>
+                        <div class="form-group"><label for="vrLabel">Label / Periode</label><input type="text" id="vrLabel" placeholder="cth. Tarif 2025"></div>
+                        <div class="form-group"><label for="vrRate">Tarif PPN (%)</label><input type="number" id="vrRate" min="0" step="0.1" value="12"></div>
+                        <div class="form-group"><label for="vrBasis">Dasar Perhitungan</label>
                             <select id="vrBasis"><option>Tarif efektif</option><option>Tarif penuh</option><option>Manual</option></select>
                         </div>
-                        <div class="form-group"><label>Tanggal Berlaku</label><input type="date" id="vrEffectiveDate"></div>
-                        <div class="form-group"><label>Status</label>
+                        <div class="form-group"><label for="vrEffectiveDate">Tanggal Berlaku</label><input type="date" id="vrEffectiveDate"></div>
+                        <div class="form-group"><label for="vrStatus">Status</label>
                             <select id="vrStatus"><option value="AKTIF">Aktif</option><option value="TIDAK_AKTIF">Tidak Aktif</option></select>
                         </div>
                         <div class="form-group" style="align-self:end;"><button class="btn btn-sm" data-action="add-vat-rate">➕ Tambah Tarif</button></div>
@@ -447,31 +448,31 @@
                         <button class="btn btn-sm" data-action="toggle-partner-form">➕ Tambah Data</button>
                     </div>
                     <div class="filter-bar">
-                        <input type="text" id="partnerSearch" placeholder="🔍 Cari nama, NPWP, atau kota...">
-                        <select id="partnerFilterType"><option value="ALL">Semua Jenis</option><option value="PELANGGAN">Pelanggan</option><option value="PEMASOK">Pemasok</option></select>
+                        <input type="text" id="partnerSearch" aria-label="Cari Mitra" placeholder="🔍 Cari nama, NPWP, atau kota…">
+                        <select id="partnerFilterType" aria-label="Filter Jenis Mitra"><option value="ALL">Semua Jenis</option><option value="PELANGGAN">Pelanggan</option><option value="PEMASOK">Pemasok</option></select>
                         <select id="partnerFilterTax"><option value="ALL">Semua Status</option><option value="PKP">PKP</option><option value="NON_PKP">Non-PKP</option></select>
                     </div>
 
                     <div id="partnerFormPanel" class="form-panel" style="display:none;">
                         <input type="hidden" id="partnerEditId">
                         <div class="form-grid">
-                            <div class="form-group"><label>Jenis</label>
+                            <div class="form-group"><label for="pfType">Jenis</label>
                                 <select id="pfType"><option value="PELANGGAN">Pelanggan</option><option value="PEMASOK">Pemasok</option><option value="KEDUANYA">Keduanya (Pelanggan & Pemasok)</option></select>
                             </div>
-                            <div class="form-group"><label>Nama Perusahaan/Individu</label><input type="text" id="pfName" placeholder="Nama"></div>
-                            <div class="form-group"><label>Jenis Wajib Pajak</label>
+                            <div class="form-group"><label for="pfName">Nama Perusahaan/Individu</label><input type="text" id="pfName" placeholder="Nama"></div>
+                            <div class="form-group"><label for="pfTaxStatus">Jenis Wajib Pajak</label>
                                 <select id="pfTaxStatus"><option value="NON_PKP">Non-PKP</option><option value="PKP">PKP</option></select>
                             </div>
-                            <div class="form-group"><label>NPWP</label><input type="text" id="pfNpwp" placeholder="00.000.000.0-000.000"></div>
-                            <div class="form-group"><label>NIK</label><input type="text" id="pfNik" placeholder="Nomor Induk Kependudukan"></div>
-                            <div class="form-group"><label>Kota</label><input type="text" id="pfCity" placeholder="Kota"></div>
-                            <div class="form-group span-2"><label>Alamat</label><input type="text" id="pfAddress" placeholder="Alamat lengkap"></div>
-                            <div class="form-group"><label>Nomor Telepon</label><input type="text" id="pfPhone" placeholder="08xxxxxxxxxx"></div>
-                            <div class="form-group"><label>Email</label><input type="text" id="pfEmail" placeholder="nama@email.com"></div>
-                            <div class="form-group"><label>Status Aktif</label>
+                            <div class="form-group"><label for="pfNpwp">NPWP</label><input type="text" id="pfNpwp" placeholder="00.000.000.0-000.000"></div>
+                            <div class="form-group"><label for="pfNik">NIK</label><input type="text" id="pfNik" placeholder="Nomor Induk Kependudukan"></div>
+                            <div class="form-group"><label for="pfCity">Kota</label><input type="text" id="pfCity" placeholder="Kota"></div>
+                            <div class="form-group span-2"><label for="pfAddress">Alamat</label><input type="text" id="pfAddress" placeholder="Alamat lengkap"></div>
+                            <div class="form-group"><label for="pfPhone">Nomor Telepon</label><input type="text" id="pfPhone" placeholder="08xxxxxxxxxx"></div>
+                            <div class="form-group"><label for="pfEmail">Email</label><input type="text" id="pfEmail" placeholder="nama@email.com"></div>
+                            <div class="form-group"><label for="pfActive">Status Aktif</label>
                                 <select id="pfActive"><option value="true">Aktif</option><option value="false">Tidak Aktif</option></select>
                             </div>
-                            <div class="form-group span-2"><label>Catatan</label><input type="text" id="pfNotes" placeholder="Catatan tambahan (opsional)"></div>
+                            <div class="form-group span-2"><label for="pfNotes">Catatan</label><input type="text" id="pfNotes" placeholder="Catatan tambahan (opsional)"></div>
                         </div>
                         <div style="margin-top:12px; display:flex; gap:10px;">
                             <button class="btn btn-success" data-action="save-partner">💾 Simpan</button>
@@ -496,15 +497,15 @@
                         <button class="btn btn-sm" data-action="toggle-product-form">➕ Tambah Produk/Jasa</button>
                     </div>
                     <div class="filter-bar">
-                        <input type="text" id="productSearch" placeholder="🔍 Cari kode atau nama produk...">
+                        <input type="text" id="productSearch" aria-label="Cari Produk" placeholder="🔍 Cari kode atau nama produk…">
                     </div>
                     <div id="productFormPanel" class="form-panel" style="display:none;">
                         <input type="hidden" id="prfEditId">
                         <div class="form-grid">
-                            <div class="form-group"><label>Nama Barang/Jasa</label><input type="text" id="prfName" placeholder="Nama produk atau jasa"></div>
-                            <div class="form-group"><label>Satuan</label><input type="text" id="prfUnit" placeholder="cth. Unit, Pcs, Jam" value="Unit"></div>
-                            <div class="form-group"><label>Harga Jual Default (Rp)</label><input type="number" id="prfPrice" min="0" value="0"></div>
-                            <div class="form-group"><label>Status Aktif</label>
+                            <div class="form-group"><label for="prfName">Nama Barang/Jasa</label><input type="text" id="prfName" placeholder="Nama produk atau jasa"></div>
+                            <div class="form-group"><label for="prfUnit">Satuan</label><input type="text" id="prfUnit" placeholder="cth. Unit, Pcs, Jam" value="Unit"></div>
+                            <div class="form-group"><label for="prfPrice">Harga Jual Default (Rp)</label><input type="number" id="prfPrice" min="0" value="0"></div>
+                            <div class="form-group"><label for="prfActive">Status Aktif</label>
                                 <select id="prfActive"><option value="true">Aktif</option><option value="false">Tidak Aktif</option></select>
                             </div>
                         </div>
@@ -532,7 +533,7 @@
                     </div>
                     <div id="latihanPanel" style="display:none; margin-top:16px;">
                         <div class="form-grid">
-                            <div class="form-group span-2"><label>Pilih Studi Kasus</label>
+                            <div class="form-group span-2"><label for="latihanCaseSelect">Pilih Studi Kasus</label>
                                 <select id="latihanCaseSelect"></select>
                             </div>
                         </div>
@@ -544,22 +545,22 @@
                 <div class="card">
                     <div class="card-header"><h2>Buat Invoice</h2></div>
                     <div class="form-grid">
-                        <div class="form-group"><label>Nomor Invoice</label><input type="text" id="invNumber" readonly placeholder="Otomatis saat disimpan"></div>
-                        <div class="form-group"><label>Tanggal Invoice</label><input type="date" id="invDate"></div>
-                        <div class="form-group"><label>Tanggal Jatuh Tempo</label><input type="date" id="invDueDate"></div>
-                        <div class="form-group"><label>Pelanggan</label><select id="invCustomer"><option value="">— Pilih Pelanggan —</option></select></div>
-                        <div class="form-group"><label>Status Pelanggan</label><input type="text" id="invCustomerStatus" readonly></div>
-                        <div class="form-group"><label>NPWP Pelanggan</label><input type="text" id="invCustomerNpwp" readonly></div>
-                        <div class="form-group span-2"><label>Alamat Pelanggan</label><input type="text" id="invCustomerAddress" readonly></div>
-                        <div class="form-group"><label>Referensi Pesanan</label><input type="text" id="invRef" placeholder="Nomor PO / referensi (opsional)"></div>
-                        <div class="form-group"><label>Mata Uang</label><input type="text" id="invCurrency" value="IDR" readonly></div>
-                        <div class="form-group"><label>Metode Pembayaran</label>
+                        <div class="form-group"><label for="invNumber">Nomor Invoice</label><input type="text" id="invNumber" readonly placeholder="Otomatis saat disimpan"></div>
+                        <div class="form-group"><label for="invDate">Tanggal Invoice</label><input type="date" id="invDate"></div>
+                        <div class="form-group"><label for="invDueDate">Tanggal Jatuh Tempo</label><input type="date" id="invDueDate"></div>
+                        <div class="form-group"><label for="invCustomer">Pelanggan</label><select id="invCustomer"><option value="">— Pilih Pelanggan —</option></select></div>
+                        <div class="form-group"><label for="invCustomerStatus">Status Pelanggan</label><input type="text" id="invCustomerStatus" readonly></div>
+                        <div class="form-group"><label for="invCustomerNpwp">NPWP Pelanggan</label><input type="text" id="invCustomerNpwp" readonly></div>
+                        <div class="form-group span-2"><label for="invCustomerAddress">Alamat Pelanggan</label><input type="text" id="invCustomerAddress" readonly></div>
+                        <div class="form-group"><label for="invRef">Referensi Pesanan</label><input type="text" id="invRef" placeholder="Nomor PO / referensi (opsional)"></div>
+                        <div class="form-group"><label for="invCurrency">Mata Uang</label><input type="text" id="invCurrency" value="IDR" readonly></div>
+                        <div class="form-group"><label for="invPaymentMethod">Metode Pembayaran</label>
                             <select id="invPaymentMethod"><option value="KREDIT">Kredit</option><option value="TUNAI">Tunai</option></select>
                         </div>
-                        <div class="form-group"><label>Status Pembayaran</label>
+                        <div class="form-group"><label for="invPaymentStatus">Status Pembayaran</label>
                             <select id="invPaymentStatus"><option value="BELUM_DIBAYAR">Belum Dibayar</option><option value="DIBAYAR_SEBAGIAN">Dibayar Sebagian</option><option value="LUNAS">Lunas</option></select>
                         </div>
-                        <div class="form-group"><label>Perlakuan PPN</label>
+                        <div class="form-group"><label for="invVatTreatment">Perlakuan PPN</label>
                             <select id="invVatTreatment">
                                 <option value="PPN_DIKENAKAN">PPN Dikenakan</option>
                                 <option value="PPN_TIDAK_DIKENAKAN">PPN Tidak Dikenakan</option>
@@ -603,7 +604,7 @@
                         <div><span>PPN</span><b id="invVatTotalDisplay">Rp 0</b></div>
                         <div class="grand"><span>TOTAL TAGIHAN</span><b id="invGrandTotal">Rp 0</b></div>
                     </div>
-                    <div class="form-group" style="margin-top:12px;"><label>Catatan</label><input type="text" id="invNotes" placeholder="Catatan invoice (opsional)"></div>
+                    <div class="form-group" style="margin-top:12px;"><label for="invNotes">Catatan</label><input type="text" id="invNotes" placeholder="Catatan invoice (opsional)"></div>
                     <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
                         <button class="btn btn-secondary" data-action="save-invoice-draft">📝 Simpan Draft</button>
                         <button class="btn btn-success" data-action="publish-invoice">✅ Terbitkan Invoice</button>
@@ -617,10 +618,10 @@
                 <div class="card">
                     <div class="card-header"><h2>Daftar Invoice</h2></div>
                     <div class="filter-bar">
-                        <input type="text" id="invListSearch" placeholder="🔍 Cari nomor invoice / pelanggan...">
+                        <input type="text" id="invListSearch" aria-label="Cari Invoice" placeholder="🔍 Cari nomor invoice / pelanggan…">
                         <input type="date" id="invListFrom" title="Dari tanggal">
                         <input type="date" id="invListTo" title="Sampai tanggal">
-                        <select id="invListStatus">
+                        <select id="invListStatus" aria-label="Filter Status Invoice">
                             <option value="ALL">Semua Status</option>
                             <option value="DRAFT">Draft</option>
                             <option value="BELUM_DIBAYAR">Belum Dibayar</option>
@@ -643,30 +644,30 @@
                 <div class="card">
                     <div class="card-header"><h2>Input Pembelian & Pajak Masukan</h2></div>
                     <div class="form-grid">
-                        <div class="form-group"><label>Pemasok</label><select id="pchSupplier"><option value="">— Pilih Pemasok —</option></select></div>
-                        <div class="form-group"><label>Status Pemasok</label><input type="text" id="pchSupplierStatus" readonly></div>
-                        <div class="form-group"><label>NPWP Pemasok</label><input type="text" id="pchSupplierNpwp" readonly></div>
-                        <div class="form-group"><label>Nomor Dokumen Pembelian</label><input type="text" id="pchDocNumber" placeholder="Nomor faktur dari pemasok"></div>
-                        <div class="form-group"><label>Tanggal Dokumen</label><input type="date" id="pchDate"></div>
-                        <div class="form-group"><label>Metode Pembayaran</label>
+                        <div class="form-group"><label for="pchSupplier">Pemasok</label><select id="pchSupplier"><option value="">— Pilih Pemasok —</option></select></div>
+                        <div class="form-group"><label for="pchSupplierStatus">Status Pemasok</label><input type="text" id="pchSupplierStatus" readonly></div>
+                        <div class="form-group"><label for="pchSupplierNpwp">NPWP Pemasok</label><input type="text" id="pchSupplierNpwp" readonly></div>
+                        <div class="form-group"><label for="pchDocNumber">Nomor Dokumen Pembelian</label><input type="text" id="pchDocNumber" placeholder="Nomor faktur dari pemasok"></div>
+                        <div class="form-group"><label for="pchDate">Tanggal Dokumen</label><input type="date" id="pchDate"></div>
+                        <div class="form-group"><label for="pchPaymentMethod">Metode Pembayaran</label>
                             <select id="pchPaymentMethod"><option value="KREDIT">Kredit</option><option value="TUNAI">Tunai</option></select>
                         </div>
-                        <div class="form-group span-2"><label>Jenis Barang atau Jasa</label><input type="text" id="pchItemDesc" placeholder="Deskripsi barang/jasa yang dibeli"></div>
-                        <div class="form-group"><label>DPP (Rp)</label><input type="number" id="pchDpp" min="0" value="0"></div>
-                        <div class="form-group"><label>Tarif PPN (%)</label><input type="number" id="pchVatRate" min="0" step="0.1" value="12"></div>
-                        <div class="form-group"><label>Nilai PPN (Rp)</label><input type="number" id="pchVatAmount" min="0" value="0"></div>
-                        <div class="form-group"><label>Nomor Faktur Pajak</label><input type="text" id="pchTaxInvoiceNumber" placeholder="Nomor faktur pajak (jika ada)"></div>
-                        <div class="form-group"><label>Status Kredit Pajak</label>
+                        <div class="form-group span-2"><label for="pchItemDesc">Jenis Barang atau Jasa</label><input type="text" id="pchItemDesc" placeholder="Deskripsi barang/jasa yang dibeli"></div>
+                        <div class="form-group"><label for="pchDpp">DPP (Rp)</label><input type="number" id="pchDpp" min="0" value="0"></div>
+                        <div class="form-group"><label for="pchVatRate">Tarif PPN (%)</label><input type="number" id="pchVatRate" min="0" step="0.1" value="12"></div>
+                        <div class="form-group"><label for="pchVatAmount">Nilai PPN (Rp)</label><input type="number" id="pchVatAmount" min="0" value="0"></div>
+                        <div class="form-group"><label for="pchTaxInvoiceNumber">Nomor Faktur Pajak</label><input type="text" id="pchTaxInvoiceNumber" placeholder="Nomor faktur pajak (jika ada)"></div>
+                        <div class="form-group"><label for="pchCreditStatus">Status Kredit Pajak</label>
                             <select id="pchCreditStatus">
                                 <option value="BELUM_DIVERIFIKASI">Belum Diverifikasi</option>
                                 <option value="DAPAT_DIKREDITKAN">Dapat Dikreditkan</option>
                                 <option value="TIDAK_DAPAT_DIKREDITKAN">Tidak Dapat Dikreditkan</option>
                             </select>
                         </div>
-                        <div class="form-group span-2"><label>Keterangan</label><input type="text" id="pchNotes" placeholder="Catatan tambahan (opsional)"></div>
+                        <div class="form-group span-2"><label for="pchNotes">Keterangan</label><input type="text" id="pchNotes" placeholder="Catatan tambahan (opsional)"></div>
                     </div>
                     <div id="purchaseVatNote" class="alert-box alert-info" style="margin-top:14px;"></div>
-                    <div style="margin-top:16px;"><button class="btn btn-success" data-action="save-purchase">💾 Simpan Pembelian</button></div>
+                    <div class="u-mt-16"><button class="btn btn-success" data-action="save-purchase">💾 Simpan Pembelian</button></div>
                 </div>
 
                 <div class="card">
@@ -691,7 +692,7 @@
                         <div class="kpi-card"><div class="kpi-label">Invoice Belum Dibayar</div><div class="kpi-value" id="pkBelumBayar">0</div></div>
                         <div class="kpi-card"><div class="kpi-label">Invoice Lunas</div><div class="kpi-value" id="pkLunas">0</div></div>
                     </div>
-                    <div class="filter-bar" style="margin-top:16px;">
+                    <div class="filter-bar u-mt-16">
                         <input type="date" id="pkFrom" title="Dari tanggal">
                         <input type="date" id="pkTo" title="Sampai tanggal">
                         <button class="btn btn-sm" data-action="apply-pk-filter">Terapkan Filter</button>
@@ -777,30 +778,15 @@
 
     <!-- Application entry point (ES Module) -->
     <script type="module" src="js/main.js"></script>
+    <script src="../../js/shared/a11y-tables.js"></script>
+    <script src="js/presentation/cycle-stepper.js"></script>
 
   <!-- Modul Pengetahuan (e-book) -->
   <script src="../../js/shared/paper-config.js"></script>
   <script src="../../js/knowledge-base.js"></script>
   <script src="data/knowledge-accounting.js"></script>
-  <script>
-    (function () {
-      var btn = document.getElementById('btnOpenKnowledge');
-      if (btn) btn.addEventListener('click', function () {
-        window.KnowledgeBase.open(window.KNOWLEDGE_CONTENT_ACCOUNTING);
-      });
-    })();
-  </script>
-
-  <!-- PWA: daftarkan service worker (gratis, agar modul bisa dibuka offline) -->
-  <script>
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function() {
-            navigator.serviceWorker.register('sw.js').catch(function(err) {
-                console.warn('Service worker gagal didaftarkan (app tetap jalan normal seperti web biasa):', err);
-            });
-        });
-    }
-  </script>
+  <script src="../../js/shared/knowledge-button.js" data-button-id="btnOpenKnowledge" data-content-key="KNOWLEDGE_CONTENT_ACCOUNTING"></script>
+  <script src="../../js/shared/sw-register.js"></script>
   <script src="../../js/shared/app-shell.js"></script>
   <script src="../../js/shared/cloud-sync.js"></script>
 </body>

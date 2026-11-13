@@ -3,22 +3,14 @@
  * Wrapper tipis di atas sql.js (SQLite dikompilasi ke WebAssembly) sehingga
  * query benar-benar dieksekusi di browser — tanpa server/database berbayar.
  *
- * Loading strategy (paling stabil → paling rapuh):
- *   1. File lokal yang sudah di-vendor di ./vendor/sql-js/ (tidak butuh
- *      internet sama sekali setelah halaman pertama kali dimuat/di-cache).
- *   2. Kalau file lokal gagal (mis. belum ter-deploy dengan benar), coba
- *      CDN (jsDelivr) dengan beberapa kali percobaan ulang (retry).
- * Setiap percobaan dibatasi timeout supaya UI tidak menggantung selamanya
- * kalau koneksi mati di tengah jalan.
+ * SQL.js dimuat dari ./vendor/sql-js/ agar query tidak memerlukan CDN.
+ * Setiap pemuatan dibatasi timeout supaya UI tidak menggantung selamanya.
  */
 (function (global) {
   "use strict";
 
-  const SQLJS_VERSION = "1.14.1";
   const LOCAL_BASE = "./vendor/sql-js/";
-  const CDN_BASE = `https://cdn.jsdelivr.net/npm/sql.js@${SQLJS_VERSION}/dist/`;
   const LOAD_TIMEOUT_MS = 15000;
-  const MAX_CDN_RETRIES = 2;
 
   let SQLModule = null;
   let loadingPromise = null;
@@ -45,8 +37,6 @@
     });
   }
 
-  function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
-
   async function ensureLoaderScript(base, label) {
     // If initSqlJs is already available (e.g. the vendored script already
     // loaded successfully, or a host page pre-supplies its own loader), reuse
@@ -66,28 +56,14 @@
     if (SQLModule) return SQLModule;
     if (loadingPromise) return loadingPromise;
     loadingPromise = (async () => {
-      // 1) Local vendored copy first — fastest, works offline, no CDN risk.
+      // Local vendored copy: no third-party request and works offline.
       try {
         setStatus("Memuat SQL engine (lokal)…");
         SQLModule = await tryInit(LOCAL_BASE, "salinan lokal");
       } catch (localErr) {
-        console.warn("SQL engine: file lokal gagal dimuat, mencoba CDN.", localErr);
-        // 2) CDN fallback with retries.
-        let lastErr = localErr;
-        for (let attempt = 1; attempt <= MAX_CDN_RETRIES && !SQLModule; attempt++) {
-          try {
-            setStatus(`Memuat SQL engine (CDN, percobaan ${attempt}/${MAX_CDN_RETRIES})…`);
-            SQLModule = await tryInit(CDN_BASE, "CDN");
-          } catch (cdnErr) {
-            lastErr = cdnErr;
-            if (attempt < MAX_CDN_RETRIES) await sleep(600 * attempt);
-          }
-        }
-        if (!SQLModule) {
-          loadingPromise = null;
-          setStatus("Gagal memuat SQL engine.");
-          throw lastErr;
-        }
+        loadingPromise = null;
+        setStatus("Gagal memuat SQL engine lokal.");
+        throw localErr;
       }
       db = new SQLModule.Database();
       // In-memory-only workload (nothing persisted to disk) — MEMORY journal

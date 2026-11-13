@@ -2,16 +2,31 @@
 // Sama seperti apps/accounting/sw.js: precache halaman utama, lalu
 // cache-as-you-go untuk file lokal (js/css/data/vendor — same-origin jadi otomatis tercakup).
 
-const CACHE_NAME = 'sim-excel-shell-v19-no-pivot'; // bumped: modul Pivot & Dashboard dihapus
+const CACHE_NAME = 'sim-excel-shell-v30-ui-r151'; // bumped: use lazy ExcelJS loader while retaining offline cache
 
 const APP_SHELL_LOCAL = [
     './',
-    './index.html'
+    './index.html',
+    './css/style.css',
+    './css/responsive.css',
+    '../../vendor/fonts/fonts.css',
+    '../../vendor/fonts/inter-latin-ext.woff2',
+    '../../vendor/fonts/inter-latin.woff2',
+    '../../vendor/fonts/jetbrains-mono-latin-ext.woff2',
+    '../../vendor/fonts/jetbrains-mono-latin.woff2',
+    './vendor/exceljs/exceljs.min.js',
+    './js/export/exercise-workbook-writer.js',
+    './js/generator-ui.js',
+    './data/knowledge-excel.js',
+    '../../js/shared/bls-dialog.js',
+    '../../js/shared/knowledge-button.js',
+    '../../js/shared/sw-register.js',
+    '../../js/shared/mobile-tabs.js',
+    '../../js/shared/a11y-tables.js',
+    './interactive/index.html',
+    './interactive/js/app.js',
+    './interactive/css/style.css'
 ];
-
-// Google Fonts — biarkan browser yang urus (bukan blocker fungsional kalau
-// gagal load offline, cuma font fallback ke system font).
-const noTouchHosts = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', (event) => {
     self.skipWaiting();
@@ -32,10 +47,6 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
     const url = new URL(event.request.url);
-
-    if (noTouchHosts.some((h) => url.hostname.includes(h))) {
-        return;
-    }
 
     const isOwnOrigin = url.origin === self.location.origin;
     if (event.request.method !== 'GET' || !isOwnOrigin) {

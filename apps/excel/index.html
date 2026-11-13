@@ -2,12 +2,11 @@
 <html lang="id" data-app="excel">
 <head>
 <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com wss://*.firebasedatabase.app wss://*.firebaseio.com; frame-src https://simulator-spt-db.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Excel Formula Practice Generator</title>
 <meta name="description" content="Generator workbook latihan rumus Microsoft Excel (.xlsx) dari dataset realistis — Beginner/Profesional/Expert, langsung diunduh dan dikerjakan di Excel." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../vendor/fonts/fonts.css">
 <link rel="stylesheet" href="./css/style.css" />
 <link rel="stylesheet" href="./css/responsive.css" />
 <link rel="stylesheet" href="../../css/responsive-foundation.css" />
@@ -30,7 +29,7 @@
         </svg>
       </span>
       <div class="brand-text">
-        <span class="brand-title">Excel Formula Practice Generator</span>
+        <h1 class="brand-title">Excel Formula Practice Generator</h1>
         <span class="brand-subtitle">Generator workbook latihan Excel (.xlsx) dari dataset nyata</span>
       </div>
     </div>
@@ -87,28 +86,13 @@
 </div>
 
 <script src="../../js/shared/paper-config.js"></script>
+<script src="../../js/shared/bls-dialog.js"></script>
 <script src="../../js/knowledge-base.js"></script>
-<script src="./vendor/exceljs/exceljs.min.js"></script>
 <script src="./js/export/exercise-workbook-writer.js"></script>
 <script type="module" src="./js/generator-ui.js"></script>
 <script src="./data/knowledge-excel.js"></script>
-<script>
-  document.getElementById('btnOpenKnowledgeExcel')?.addEventListener('click', function() {
-    if (window.KnowledgeBase && window.KNOWLEDGE_CONTENT_EXCEL) window.KnowledgeBase.open(window.KNOWLEDGE_CONTENT_EXCEL);
-    else console.warn('KnowledgeBase belum siap');
-  });
-</script>
-
-  <!-- PWA: daftarkan service worker (gratis, agar modul bisa dibuka offline) -->
-  <script>
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function() {
-            navigator.serviceWorker.register('sw.js').catch(function(err) {
-                console.warn('Service worker gagal didaftarkan (app tetap jalan normal seperti web biasa):', err);
-            });
-        });
-    }
-  </script>
+<script src="../../js/shared/knowledge-button.js" data-button-id="btnOpenKnowledgeExcel" data-content-key="KNOWLEDGE_CONTENT_EXCEL"></script>
+<script src="../../js/shared/sw-register.js"></script>
   <script src="../../js/shared/app-shell.js"></script>
   <script src="../../js/shared/cloud-sync.js"></script>
 </body>

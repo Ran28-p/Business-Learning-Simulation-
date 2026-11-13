@@ -1,0 +1,44 @@
+# Membuat/memperbarui baseline uji visual portal (e2e/portal-visual.spec.mjs) — hanya jalan manual.
+#
+# Uji visual memerlukan baseline yang sengaja dibuat; tanpa itu 4 tes visual selalu dilewati. Kenapa di CI dan bukan
+# di laptop: render font dan anti-aliasing berbeda antar OS, jadi baseline harus dibuat di lingkungan yang sama dengan
+# yang memeriksanya (ubuntu-latest).
+#
+# Cara pakai:
+#   1. Actions → "Visual baseline" → Run workflow (pada cabang yang UI-nya sudah Anda setujui secara visual).
+#   2. Unduh artifact "visual-baseline", LIHAT gambarnya, lalu commit isi folder e2e/portal-visual.spec.mjs-snapshots/.
+#   3. Setelah itu job e2e di ci-deploy.yml bisa dijalankan dengan VISUAL=1 (lihat docs/CI-DAN-KUALITAS.md).
+# Jangan commit baseline tanpa melihatnya: baseline yang salah mengesahkan tampilan yang salah.
+name: Visual baseline
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    name: Buat baseline visual
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Install Playwright + Chromium
+        working-directory: e2e
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install chromium --with-deps
+      - name: Hasilkan baseline
+        working-directory: e2e
+        env:
+          VISUAL: '1'
+        run: npx playwright test portal-visual.spec.mjs --update-snapshots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-baseline
+          path: e2e/portal-visual.spec.mjs-snapshots
+          retention-days: 14
+          if-no-files-found: error

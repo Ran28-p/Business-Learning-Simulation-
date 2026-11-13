@@ -65,8 +65,16 @@ function selectTopic(key){
   const topic = questionsData.find(x=>x.key===key);
   if(!topic) return;
   summaryBody.innerHTML = `<h3>${escapeHTML(topic.title)}</h3><p>${escapeHTML(topic.summary)}</p>`;
-  startArea.innerHTML = `<p><strong>Soal tersedia:</strong> ${topic.questions.length} soal terpilih</p>
-    <div class="actions"><button class="btn" onclick="startQuiz('${escapeHTML(key)}')">Mulai Kuis</button></div>`;
+  startArea.innerHTML = `<p><strong>Soal tersedia:</strong> ${topic.questions.length} soal terpilih</p>`;
+  const actions = document.createElement('div');
+  actions.className = 'actions';
+  const startButton = document.createElement('button');
+  startButton.type = 'button';
+  startButton.className = 'btn';
+  startButton.textContent = 'Mulai Kuis';
+  startButton.addEventListener('click', () => startQuiz(key));
+  actions.appendChild(startButton);
+  startArea.appendChild(actions);
 }
 
 function startQuiz(key){
@@ -182,7 +190,7 @@ function gradeQuiz(topic){
   let html = `<div class="result"><strong>Skor: ${score}</strong> — ${correct}/${topic.questions.length} benar.</div>`;
   html += '<div style="margin-top:12px">';
   details.forEach((d,idx)=>{
-    html += `<div style="padding:8px;border-bottom:1px solid #eef;">`;
+    html += `<div style="padding:8px;border-bottom:1px solid #eceff8;">`;
     html += `<div><strong>${idx+1}. ${escapeHTML(d.q)}</strong></div>`;
     html += `<div>Jawaban Anda: <em>${escapeHTML(d.user) || '&#8212;'}</em> — Kunci: <strong>${escapeHTML(d.correct)}</strong> ${d.ok?'<span style="color:green">(Benar)</span>':'<span style="color:#c0392b">(Salah)</span>'}</div>`;
     html += pembahasanHtml(d.item, d.ok);

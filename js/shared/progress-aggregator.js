@@ -333,29 +333,29 @@
     opts = opts || {};
     var name = opts.name ? esc(String(opts.name).slice(0, 100)) : 'Peserta (Tamu)';
     var when = opts.generatedAt !== undefined ? opts.generatedAt : Date.now();
-    var th = 'text-align:left;padding:8px 10px;border-bottom:2px solid #0b5cab;font-size:11px;color:#0b5cab;text-transform:uppercase;letter-spacing:.04em';
-    var td = 'padding:9px 10px;border-bottom:1px solid #e2e8f0;font-size:12.5px;vertical-align:top';
+    var th = 'text-align:left;padding:8px 10px;border-bottom:2px solid #172a66;font-size:11px;color:#172a66;text-transform:uppercase;letter-spacing:.04em';
+    var td = 'padding:9px 10px;border-bottom:1px solid #e2dccb;font-size:12.5px;vertical-align:top';
     var rows = sum.modules.map(function (m) {
-      var hl = m.highlights.length ? '<div style="margin-top:4px;font-size:11px;color:#475569;line-height:1.5">' + m.highlights.map(esc).join(' · ') + '</div>' : '';
-      var status = m.started ? '' : '<div style="margin-top:4px;font-size:11px;color:#94a3b8">Belum dimulai</div>';
+      var hl = m.highlights.length ? '<div style="margin-top:4px;font-size:11px;color:#444c70;line-height:1.5">' + m.highlights.map(esc).join(' · ') + '</div>' : '';
+      var status = m.started ? '' : '<div style="margin-top:4px;font-size:11px;color:#9aa2bf">Belum dimulai</div>';
       return '<tr><td style="' + td + '"><strong>' + esc(m.icon + ' ' + m.label) + '</strong>' + hl + status + '</td>' +
         '<td style="' + td + ';text-align:right">' + m.xp + '</td>' +
         '<td style="' + td + ';text-align:center">' + esc(m.levelLabel) + ' ' + m.level + '</td>' +
         '<td style="' + td + ';text-align:right">' + m.activities + '</td>' +
-        '<td style="' + td + ';text-align:right" title="' + esc(m.scoreLabel) + '">' + esc(fmtScore(m)) + '<div style="font-size:10px;color:#94a3b8">' + esc(m.scoreLabel) + '</div></td>' +
+        '<td style="' + td + ';text-align:right" title="' + esc(m.scoreLabel) + '">' + esc(fmtScore(m)) + '<div style="font-size:10px;color:#9aa2bf">' + esc(m.scoreLabel) + '</div></td>' +
         '<td style="' + td + ';text-align:right">' + esc(fmtDate(m.lastActive)) + '</td></tr>';
     }).join('');
-    return '<div style="font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#0f172a;width:714px;padding:8px 4px">' +
-      '<div style="border-bottom:3px solid #0b5cab;padding-bottom:10px;margin-bottom:16px">' +
-      '<div style="font-size:11px;color:#64748b;letter-spacing:.06em;text-transform:uppercase">Portal Belajar</div>' +
+    return '<div style="font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#0b1432;width:714px;padding:8px 4px">' +
+      '<div style="border-bottom:3px solid #172a66;padding-bottom:10px;margin-bottom:16px">' +
+      '<div style="font-size:11px;color:#5b627f;letter-spacing:.06em;text-transform:uppercase">Portal Belajar</div>' +
       '<h1 style="margin:2px 0 0;font-size:22px">Rekap Progres Belajar</h1></div>' +
-      '<table style="border-collapse:collapse;margin-bottom:16px;font-size:12.5px"><tr><td style="padding:2px 14px 2px 0;color:#64748b">Nama</td><td><strong>' + name + '</strong></td></tr>' +
-      '<tr><td style="padding:2px 14px 2px 0;color:#64748b">Tanggal rekap</td><td>' + esc(fmtDate(when)) + '</td></tr>' +
-      '<tr><td style="padding:2px 14px 2px 0;color:#64748b">Modul dimulai</td><td>' + sum.totals.startedModules + ' dari ' + sum.totals.moduleCount + '</td></tr>' +
-      '<tr><td style="padding:2px 14px 2px 0;color:#64748b">Total XP</td><td><strong>' + sum.totals.xp + '</strong> (jumlah XP seluruh modul)</td></tr></table>' +
+      '<table style="border-collapse:collapse;margin-bottom:16px;font-size:12.5px"><tr><td style="padding:2px 14px 2px 0;color:#5b627f">Nama</td><td><strong>' + name + '</strong></td></tr>' +
+      '<tr><td style="padding:2px 14px 2px 0;color:#5b627f">Tanggal rekap</td><td>' + esc(fmtDate(when)) + '</td></tr>' +
+      '<tr><td style="padding:2px 14px 2px 0;color:#5b627f">Modul dimulai</td><td>' + sum.totals.startedModules + ' dari ' + sum.totals.moduleCount + '</td></tr>' +
+      '<tr><td style="padding:2px 14px 2px 0;color:#5b627f">Total XP</td><td><strong>' + sum.totals.xp + '</strong> (jumlah XP seluruh modul)</td></tr></table>' +
       '<table style="width:100%;border-collapse:collapse"><thead><tr>' +
       '<th style="' + th + '">Modul</th><th style="' + th + ';text-align:right">XP</th><th style="' + th + ';text-align:center">Level</th><th style="' + th + ';text-align:right">Aktivitas</th><th style="' + th + ';text-align:right">Skor</th><th style="' + th + ';text-align:right">Terakhir aktif</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<p style="margin-top:18px;font-size:10.5px;color:#64748b;line-height:1.55;border-top:1px solid #e2e8f0;padding-top:10px">' +
+      '<p style="margin-top:18px;font-size:10.5px;color:#5b627f;line-height:1.55;border-top:1px solid #e2dccb;padding-top:10px">' +
       'Rekap ini dibuat otomatis dari data yang tersimpan di browser peserta pada perangkat ini. Data tidak diverifikasi pihak ketiga sehingga <strong>bukan sertifikat</strong> atau penilaian resmi. ' +
       'Skema XP dan level berbeda di tiap modul, sehingga total XP hanya gambaran umum aktivitas belajar.</p></div>';
   }

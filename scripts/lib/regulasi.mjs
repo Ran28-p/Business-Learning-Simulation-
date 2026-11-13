@@ -1,6 +1,15 @@
 // Fungsi murni untuk pemeliharaan materi (Fase 5): ekstraksi rujukan regulasi, validasi daftar,
 // dan perhitungan umur. Dipakai scripts/check-staleness.mjs dan tests/test-regulasi.mjs.
 
+/** Berkas materi/soal/pembahasan yang dipindai untuk rujukan regulasi (dipakai check-staleness & regulasi-review-pack). */
+export const SUMBER_RUJUKAN = [
+  'apps/spt/data/knowledge-spt.js', 'apps/accounting/data/knowledge-accounting.js', 'apps/excel/data/knowledge-excel.js',
+  'apps/sql-pq/data/knowledge-sqlpq.js',
+  'apps/spt/modul_pajak/questions.json', 'apps/spt/tax_career/data/questions.js', 'apps/spt/tax_career/data/questions-pembahasan.js',
+  'apps/spt/js/data/form-pembahasan.js', 'apps/spt/js/data/kasus-spt.js',
+  'apps/accounting/js/business/aiTutor.js', 'apps/accounting/js/accounting/validationEngine.js',
+];
+
 export const STATUS = ['berlaku', 'diubah', 'historis', 'dicabut'];
 export const VERIFIKASI = ['teks-resmi', 'sumber-sekunder', 'pengetahuan-umum'];
 
@@ -76,6 +85,7 @@ export function validateRegistry(registry, now = new Date()) {
     if (e.url !== undefined && !/^https:\/\/[^\s"'<>]+$/i.test(e.url)) errors.push(`${w}: url harus https://`);
     if (e.siklusCekBulan !== undefined && !(Number.isInteger(e.siklusCekBulan) && e.siklusCekBulan >= 1 && e.siklusCekBulan <= 24)) errors.push(`${w}: siklusCekBulan harus bilangan bulat 1–24`);
     if (e.alias !== undefined && !Array.isArray(e.alias)) errors.push(`${w}: alias harus array`);
+    if (e.dipantau !== undefined && typeof e.dipantau !== 'boolean') errors.push(`${w}: dipantau harus true/false`);
   }
   for (const e of registry) if (e.digantiOleh && !ids.has(normalize(e.digantiOleh))) errors.push(`regulasi "${e.id}": digantiOleh "${e.digantiOleh}" tidak ada di daftar`);
   return { errors, warnings };

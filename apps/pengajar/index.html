@@ -2,13 +2,17 @@
 <html lang="id" data-app="pengajar">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#060c1f" media="(prefers-color-scheme: dark)">
 <title>Ruang Pengajar — Portal Belajar</title>
 <meta name="description" content="Rangkum rekap progres peserta pelatihan langsung di browser: skor, aktivitas, topik tersulit, dan ekspor CSV. Tidak ada data yang diunggah.">
 <link rel="stylesheet" href="../../css/design-system.css">
 <link rel="stylesheet" href="../../css/ds-modules.css">
 <link rel="stylesheet" href="./css/style.css">
 <script src="../../js/shared/theme.js"></script>
+<script src="../../js/shared/bls-dialog.js" defer></script>
 </head>
 <body>
   <a class="ds-skip-link" href="#tr-main">Lewati ke konten utama</a>
@@ -44,7 +48,9 @@
         <p class="tr-hint">Bisa memilih banyak berkas sekaligus (maks. 300 berkas, 100 KB per berkas). Peserta yang sama (nama dan email) hanya dihitung sekali: rekap terbaru menang.</p>
       </div>
       <div class="tr-status" id="tr-status" role="status" aria-live="polite"></div>
+      <p class="tr-hint tr-reasons" id="tr-reasons" hidden></p>
       <ul class="tr-rejected" id="tr-rejected"></ul>
+      <p class="tr-fresh" id="tr-fresh" hidden></p>
     </section>
 
     <div id="tr-results" hidden>
@@ -61,7 +67,7 @@
         </section>
         <section class="tr-card" aria-labelledby="tr-mod-title">
           <h2 id="tr-mod-title">Per modul</h2>
-          <div class="tr-table-wrap">
+          <div class="tr-table-wrap" role="region" aria-label="Ringkasan per modul. Geser ke samping bila terpotong." tabindex="0">
             <table class="tr-table" id="tr-modules"><thead><tr><th scope="col">Modul</th><th scope="col" class="num">Peserta mulai</th><th scope="col" class="num">Rata-rata skor</th><th scope="col" class="num">Rata-rata XP</th></tr></thead><tbody></tbody></table>
           </div>
         </section>
@@ -81,7 +87,7 @@
           </div>
         </div>
         <p class="tr-hint">Aktif = ada aktivitas dalam 7 hari terakhir. Perlu perhatian = skor rata-rata di bawah 60% dengan minimal 5 aktivitas. Klik judul kolom untuk mengurutkan.</p>
-        <div class="tr-table-wrap">
+        <div class="tr-table-wrap" id="tr-table-wrap" role="region" aria-label="Daftar peserta. Geser ke samping untuk kolom lainnya." tabindex="0">
           <table class="tr-table" id="tr-table">
             <thead><tr>
               <th scope="col"><button type="button" class="tr-sort" data-sort="name">Nama</button></th>
@@ -96,6 +102,7 @@
             <tbody id="tr-body"></tbody>
           </table>
         </div>
+        <p class="tr-hint" id="tr-csv-note" aria-live="polite"></p>
         <div class="tr-actions">
           <button type="button" class="tr-btn tr-btn--primary" id="tr-csv">Unduh CSV</button>
           <button type="button" class="tr-btn" id="tr-clear">Hapus semua data dari halaman ini</button>
@@ -108,5 +115,6 @@
   <script src="../../js/shared/cohort-engine.js"></script>
   <script src="./js/app.js"></script>
   <script src="../../js/shared/app-shell.js"></script>
+<script src="../../js/shared/a11y-tables.js"></script>
 </body>
 </html>

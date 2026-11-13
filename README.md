@@ -92,9 +92,22 @@ node tests/test-regulasi.mjs
 node scripts/check-staleness.mjs
 node scripts/check-knowledge.mjs
 
-# Tes UI Kuis Langsung (memerlukan jsdom)
+# Semua guard + tes Node + tes jsdom sekaligus (jsdom dipasang --no-save bila belum ada)
+node scripts/check-all.mjs
+
+# Guard baru: CSP per halaman dan privasi (tanpa pelacak/permintaan luar), beserta tes guard-nya
+node scripts/check-csp.mjs            # tambahkan --write untuk menulis ulang CSP dari isi halaman
+node scripts/check-privacy.mjs        # tambahkan --inventory untuk daftar kunci penyimpanan peramban
+node tests/test-csp-privacy-guards.mjs
+
+# Paket tinjauan regulasi untuk ahli (tidak memverifikasi apa pun)
+node scripts/regulasi-review-pack.mjs
+
+# Tes UI (memerlukan jsdom): Kuis Langsung, Ruang Pengajar, panduan "Baru mulai?" di portal
 npm install --no-save jsdom
 node tests/test-livequiz-ui.mjs
+node tests/test-pengajar-ui.mjs
+node tests/test-portal-startguide.mjs
 
 # Tes browser E2E (Playwright)
 cd e2e
@@ -106,6 +119,7 @@ npm test
 GitHub Actions di `.github/workflows/ci-deploy.yml` menjalankan pengujian keempat simulator,
 portal, Kuis Langsung, sinkronisasi cloud, analitik, materi, lint, Firebase Rules, dan E2E.
 Deploy ke GitHub Pages hanya berjalan pada push ke `main` setelah seluruh job wajib lulus.
+Lighthouse (`lighthouse.yml`) dan pembuat baseline visual (`visual-baseline.yml`) adalah workflow terpisah; lihat `docs/CI-DAN-KUALITAS.md` untuk apa yang dibuktikan dan belum dibuktikan oleh tiap pemeriksaan.
 
 ## Arsitektur ringkas
 

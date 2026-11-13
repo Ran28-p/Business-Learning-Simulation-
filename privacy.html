@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ec">
+  <title>Kebijakan Privasi — Portal Belajar</title>
+  <meta name="description" content="Ringkasan data yang disimpan Portal Belajar dan cara menghapusnya.">
+  <link rel="stylesheet" href="./vendor/fonts/fonts.css">
+  <script src="./js/shared/theme-bootstrap.js"></script>
+  <link rel="stylesheet" href="./css/design-system.css">
+  <link rel="stylesheet" href="./css/privacy.css">
+</head>
+<body>
+  <header class="privacy-header">
+    <a class="privacy-back" href="./index.html">← Kembali ke Portal Belajar</a>
+  </header>
+  <main class="privacy-page">
+    <h1>Kebijakan privasi</h1>
+    <p class="privacy-lead">Ringkasan ini menjelaskan data yang disimpan aplikasi di browser dan Firebase. Aplikasi tidak memakai iklan, analitik, atau pelacak pihak ketiga.</p>
+
+    <section>
+      <h2>Data di browser</h2>
+      <p>Progres belajar, draf formulir, riwayat latihan, dan preferensi disimpan di browser pada perangkat ini. Data tetap ada sampai Anda menghapusnya atau membersihkan data situs dari pengaturan browser.</p>
+      <p>Isian NPWP dan nama wajib pajak pada Simulator SPT hanya disimpan di browser, bukan dikirim ke Firebase. Gunakan data fiktif untuk latihan. Jangan masukkan NPWP, nama, atau identitas asli.</p>
+    </section>
+
+    <section>
+      <h2>Data saat Anda masuk</h2>
+      <p>Masuk menggunakan tautan email. Firebase menyimpan email, nama tampilan, dan progres SPT pada <code>users/{uid}</code>. Progres Accounting, Excel, dan SQL &amp; Power Query disimpan pada <code>portalSync/{uid}</code>. Aturan Firebase membatasi akses ke akun pemilik.</p>
+      <p>Firebase juga menyimpan sesi autentikasi di browser. Kata sandi tidak digunakan oleh fitur tautan email.</p>
+    </section>
+
+    <section>
+      <h2>Kuis Langsung</h2>
+      <p>Jika Anda memakai Kuis Langsung, nama panggilan, soal, jawaban, dan skor disimpan pada ruang kuis di Firebase. Pengelola ruang dapat menghapus ruang dari layar host. Tombol “Hapus data saya” di portal tidak menghapus ruang atau hasil Kuis Langsung.</p>
+    </section>
+
+    <section>
+      <h2>Jaringan dan layanan</h2>
+      <p>Firebase digunakan untuk tautan masuk, sinkronisasi progres, dan Kuis Langsung. SDK Firebase dimuat saat fitur tersebut dipakai. Font dan pustaka tur Accounting disajikan dari berkas aplikasi sendiri. Tautan referensi materi hanya membuka situs luar jika Anda memilihnya.</p>
+      <p>Tidak ada cookie analitik, iklan, atau pengiriman data melalui layanan pelacak.</p>
+    </section>
+
+    <section>
+      <h2>Menghapus data</h2>
+      <p>Pilih <a href="./index.html#privacyTitle">Hapus data saya</a> di portal untuk menghapus data latihan lokal pada browser ini. Saat Anda masuk, portal juga menghapus <code>users/{uid}</code> dan <code>portalSync/{uid}</code>, lalu menutup sesi.</p>
+      <p>Tutup tab modul lain sebelum menghapus agar data yang masih terbuka tidak tersimpan ulang. Tindakan ini tidak menghapus akun login Firebase, file ekspor yang sudah diunduh, data pada browser/perangkat lain, atau ruang Kuis Langsung. Hapus ruang aktif dari layar host terlebih dahulu jika Anda ingin menghapus data kuis tersebut. Tanpa masuk, tombol hanya menghapus data lokal di browser ini.</p>
+    </section>
+
+    <section>
+      <h2>Ekspor dan impor</h2>
+      <p>Ekspor progres menghasilkan berkas yang Anda unduh dan kelola sendiri. Impor membaca berkas yang Anda pilih di browser. Jangan membagikan berkas yang berisi data identitas atau latihan privat.</p>
+    </section>
+
+    <section class="privacy-notice">
+      <h2>Catatan</h2>
+      <p>Halaman ini adalah ringkasan teknis, bukan penilaian kepatuhan hukum. Pengelola aplikasi perlu meninjau kebijakan ini dan menyediakan kanal kontak sebelum penggunaan publik.</p>
+      <p>Untuk mengajukan pertanyaan, hubungi pengelola aplikasi melalui kanal resmi tempat Anda memperoleh akses. Jangan kirim NPWP atau data sensitif melalui kanal publik.</p>
+    </section>
+  </main>
+</body>
+</html>

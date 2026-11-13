@@ -116,48 +116,48 @@
     const weak = Progress.weakConcepts(8);
 
     const weakRows = weak.map((w) => `<tr><td>${w.concept}</td><td>${w.count}</td></tr>`).join("")
-      || '<tr><td colspan="2" style="text-align:center;color:#64748b;">Belum ada kesalahan tercatat — kerja bagus!</td></tr>';
+      || '<tr><td colspan="2" style="text-align:center;color:#5b627f;">Belum ada kesalahan tercatat — kerja bagus!</td></tr>';
 
     const historyRows = s.history.slice(0, 15).map((h) => {
       const waktu = new Date(h.ts).toLocaleString("id-ID", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
       const statusLabel = h.correct ? "✅ Benar" : "❌ Salah";
       return `<tr><td>${waktu}</td><td>${h.label || "-"}</td><td>${h.type}</td><td>${statusLabel}</td><td>${h.xpDelta >= 0 ? "+" : ""}${h.xpDelta}</td></tr>`;
-    }).join("") || '<tr><td colspan="5" style="text-align:center;color:#64748b;">Belum ada riwayat.</td></tr>';
+    }).join("") || '<tr><td colspan="5" style="text-align:center;color:#5b627f;">Belum ada riwayat.</td></tr>';
 
     const challengeRows = (s.challengeAttempts || []).slice(0, 5).map((c) => {
       const waktu = new Date(c.ts).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
       return `<tr><td>${waktu}</td><td>${c.score}%</td><td>${c.band || "-"}</td></tr>`;
-    }).join("") || '<tr><td colspan="3" style="text-align:center;color:#64748b;">Belum ada percobaan Final Challenge.</td></tr>';
+    }).join("") || '<tr><td colspan="3" style="text-align:center;color:#5b627f;">Belum ada percobaan Final Challenge.</td></tr>';
 
     const html = `
-      <div style="font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;padding:6px;">
+      <div style="font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;color:#0b1432;padding:6px;">
         <h1 style="font-size:18px;margin:0 0 2px;">SQL &amp; Power Query Simulator — Laporan Progres</h1>
-        <p style="margin:0 0 16px;color:#64748b;font-size:11px;">Digenerate: ${tanggal}</p>
+        <p style="margin:0 0 16px;color:#5b627f;font-size:11px;">Digenerate: ${tanggal}</p>
 
         <table style="width:100%;border-collapse:collapse;margin-bottom:16px;">
           <tr>
-            <td style="padding:8px;border:1px solid #cbd5e1;text-align:center;"><div style="font-size:20px;font-weight:700;">${s.xp}</div><div style="font-size:10px;color:#64748b;">Total XP</div></td>
-            <td style="padding:8px;border:1px solid #cbd5e1;text-align:center;"><div style="font-size:20px;font-weight:700;">${Progress.getLevel()}</div><div style="font-size:10px;color:#64748b;">Level</div></td>
-            <td style="padding:8px;border:1px solid #cbd5e1;text-align:center;"><div style="font-size:20px;font-weight:700;">${s.streak}</div><div style="font-size:10px;color:#64748b;">Streak (hari)</div></td>
-            <td style="padding:8px;border:1px solid #cbd5e1;text-align:center;"><div style="font-size:20px;font-weight:700;">${Progress.accuracy()}%</div><div style="font-size:10px;color:#64748b;">Akurasi</div></td>
+            <td style="padding:8px;border:1px solid #d3ccb8;text-align:center;"><div style="font-size:20px;font-weight:700;">${s.xp}</div><div style="font-size:10px;color:#5b627f;">Total XP</div></td>
+            <td style="padding:8px;border:1px solid #d3ccb8;text-align:center;"><div style="font-size:20px;font-weight:700;">${Progress.getLevel()}</div><div style="font-size:10px;color:#5b627f;">Level</div></td>
+            <td style="padding:8px;border:1px solid #d3ccb8;text-align:center;"><div style="font-size:20px;font-weight:700;">${s.streak}</div><div style="font-size:10px;color:#5b627f;">Streak (hari)</div></td>
+            <td style="padding:8px;border:1px solid #d3ccb8;text-align:center;"><div style="font-size:20px;font-weight:700;">${Progress.accuracy()}%</div><div style="font-size:10px;color:#5b627f;">Akurasi</div></td>
           </tr>
         </table>
 
-        <h2 style="font-size:13px;border-bottom:2px solid #1e3a5f;padding-bottom:4px;">Area yang Perlu Diperkuat</h2>
+        <h2 style="font-size:13px;border-bottom:2px solid #101d47;padding-bottom:4px;">Area yang Perlu Diperkuat</h2>
         <table style="width:100%;border-collapse:collapse;font-size:10px;margin-bottom:16px;">
-          <thead><tr style="background:#1e3a5f;color:#fff;"><th style="padding:5px;border:1px solid #cbd5e1;text-align:left;">Konsep</th><th style="padding:5px;border:1px solid #cbd5e1;">Jumlah Salah</th></tr></thead>
+          <thead><tr style="background:#101d47;color:#fff;"><th style="padding:5px;border:1px solid #d3ccb8;text-align:left;">Konsep</th><th style="padding:5px;border:1px solid #d3ccb8;">Jumlah Salah</th></tr></thead>
           <tbody>${weakRows}</tbody>
         </table>
 
-        <h2 style="font-size:13px;border-bottom:2px solid #1e3a5f;padding-bottom:4px;">Riwayat Final Challenge</h2>
+        <h2 style="font-size:13px;border-bottom:2px solid #101d47;padding-bottom:4px;">Riwayat Final Challenge</h2>
         <table style="width:100%;border-collapse:collapse;font-size:10px;margin-bottom:16px;">
-          <thead><tr style="background:#1e3a5f;color:#fff;"><th style="padding:5px;border:1px solid #cbd5e1;">Tanggal</th><th style="padding:5px;border:1px solid #cbd5e1;">Skor</th><th style="padding:5px;border:1px solid #cbd5e1;">Band</th></tr></thead>
+          <thead><tr style="background:#101d47;color:#fff;"><th style="padding:5px;border:1px solid #d3ccb8;">Tanggal</th><th style="padding:5px;border:1px solid #d3ccb8;">Skor</th><th style="padding:5px;border:1px solid #d3ccb8;">Band</th></tr></thead>
           <tbody>${challengeRows}</tbody>
         </table>
 
-        <h2 style="font-size:13px;border-bottom:2px solid #1e3a5f;padding-bottom:4px;">Riwayat Terakhir (maks. 15)</h2>
+        <h2 style="font-size:13px;border-bottom:2px solid #101d47;padding-bottom:4px;">Riwayat Terakhir (maks. 15)</h2>
         <table style="width:100%;border-collapse:collapse;font-size:9.5px;">
-          <thead><tr style="background:#1e3a5f;color:#fff;"><th style="padding:5px;border:1px solid #cbd5e1;">Waktu</th><th style="padding:5px;border:1px solid #cbd5e1;text-align:left;">Label</th><th style="padding:5px;border:1px solid #cbd5e1;">Tipe</th><th style="padding:5px;border:1px solid #cbd5e1;">Status</th><th style="padding:5px;border:1px solid #cbd5e1;">XP</th></tr></thead>
+          <thead><tr style="background:#101d47;color:#fff;"><th style="padding:5px;border:1px solid #d3ccb8;">Waktu</th><th style="padding:5px;border:1px solid #d3ccb8;text-align:left;">Label</th><th style="padding:5px;border:1px solid #d3ccb8;">Tipe</th><th style="padding:5px;border:1px solid #d3ccb8;">Status</th><th style="padding:5px;border:1px solid #d3ccb8;">XP</th></tr></thead>
           <tbody>${historyRows}</tbody>
         </table>
       </div>`;

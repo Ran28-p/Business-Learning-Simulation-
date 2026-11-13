@@ -63,7 +63,7 @@ export function handleEditPartner(id) {
   document.getElementById('pfEmail').value = p.email || '';
   document.getElementById('pfActive').value = String(!!p.active);
   document.getElementById('pfNotes').value = p.notes || '';
-  document.getElementById('partnerFormPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  document.getElementById('partnerFormPanel').scrollIntoView({ behavior: (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'), block: 'center' });
 }
 
 export function handleSavePartner() {
@@ -101,8 +101,8 @@ export function handleSavePartner() {
   _refreshAllPartnerSelects();
 }
 
-export function handleDeletePartner(id) {
-  if (!confirm('Hapus data pelanggan/pemasok ini? Riwayat invoice/pembelian yang sudah ada tidak akan terhapus.')) return;
+export async function handleDeletePartner(id) {
+  if (!await BLSDialog.confirm('Hapus data pelanggan/pemasok ini? Riwayat invoice/pembelian yang sudah ada tidak akan terhapus.')) return;
   deletePartner(id);
   refreshPartnerTable();
   _refreshAllPartnerSelects();
@@ -180,8 +180,8 @@ export function handleSaveProduct() {
   _refreshAllProductSelectsInInvoice();
 }
 
-export function handleDeleteProduct(id) {
-  if (!confirm('Hapus produk/jasa ini dari master data?')) return;
+export async function handleDeleteProduct(id) {
+  if (!await BLSDialog.confirm('Hapus produk/jasa ini dari master data?')) return;
   deleteProduct(id);
   refreshProductTable();
 }

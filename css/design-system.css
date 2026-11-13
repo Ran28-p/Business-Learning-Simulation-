@@ -1,6 +1,12 @@
 /* ==========================================================================
-   Portal Belajar — Design System v2 (shared)
+   Portal Belajar — Design System v3 "Midnight · Pearl · Gold" (shared)
    Sumber kebenaran: design.md. Dimuat oleh portal DAN semua modul.
+
+   Palet:
+     • Midnight blue  — identitas utama (header, sidebar, tombol primer, teks)
+     • Pearl white    — kanvas & permukaan hangat (bukan putih murni / abu dingin)
+     • Gold / amber   — aksen (indikator aktif, progres, XP, sorotan, fokus)
+     Warna semantik (sukses hijau, bahaya merah) sengaja dipertahankan.
 
    Isi:
      1. Token (warna, tipografi, spasi, radius, bayangan, motion)   — light + dark
@@ -11,45 +17,54 @@
 
    Prinsip: tanpa framework, tanpa build, tanpa font/CDN tambahan. Dark mode tetap
    mengikuti atribut data-theme="dark" yang sudah dipakai tiap modul (di <html>, atau
-   di <body> untuk Simulator SPT).
+   di <body> untuk Simulator SPT). Di dark mode, midnight menjadi kanvas dan GOLD
+   menjadi warna interaktif utama.
    ========================================================================== */
 
 /* ── 1. TOKEN ─────────────────────────────────────────────────────────── */
 :root {
-  /* Navy & biru (identitas utama) */
-  --ds-navy-950: #071426;
-  --ds-navy-900: #0a1f3d;
-  --ds-navy-800: #12305c;
-  --ds-navy-700: #1a4480;
-  --ds-primary: #1d4ed8;
-  --ds-primary-hover: #1e40af;
-  --ds-primary-soft: #eaf1ff;
-  --ds-on-primary: #ffffff;
-  --ds-on-accent: #ffffff;
+  /* Midnight blue (identitas utama) */
+  --ds-navy-950: #050b1f;
+  --ds-navy-900: #0a1330;
+  --ds-navy-800: #101d47;
+  --ds-navy-700: #182a63;
+  --ds-primary: #172a66;
+  --ds-primary-hover: #0e1c4a;
+  --ds-primary-soft: #eceff8;
+  --ds-on-primary: #fdfcf9;
+  --ds-on-accent: #fdfcf9;
 
-  /* Netral (slate) */
-  --ds-bg: #f3f6fa;
-  --ds-surface: #ffffff;
-  --ds-surface-2: #f8fafc;
-  --ds-border: #dbe3ee;
-  --ds-border-strong: #b9c6d8;
-  --ds-text: #0f1b2d;
-  --ds-muted: #55657d;
+  /* Gold / amber (aksen) */
+  --ds-gold: #c9962b;          /* dekoratif: garis, fill progres, ikon */
+  --ds-gold-strong: #946000;   /* teks/ikon di atas pearl (kontras ≥ 4.5:1) */
+  --ds-gold-soft: #faefcf;
+  --ds-gold-bright: #e9b949;   /* di atas midnight */
+  --ds-white: #ffffff;           /* konstan lintas tema (teks di atas navy/primary) */
+  --ds-black: #000000;           /* konstan lintas tema */
+
+  /* Pearl (netral hangat) */
+  --ds-bg: #f6f3ec;
+  --ds-surface: #fdfcf9;
+  --ds-surface-2: #f1ede3;
+  --ds-border: #e2dccb;
+  --ds-border-strong: #c9c1aa;
+  --ds-text: #0b1432;
+  --ds-muted: #565d78;
 
   /* Semantik */
-  --ds-success: #15803d;  --ds-success-soft: #eef9f2;
-  --ds-warning: #b45309;  --ds-warning-soft: #fff4e0;
-  --ds-danger:  #b91c1c;  --ds-danger-soft:  #fdeaea;
-  --ds-info:    #1d4ed8;  --ds-info-soft:    #eaf1ff;
+  --ds-success: #15803d;  --ds-success-soft: #eef7ee;
+  --ds-warning: #b45309;  --ds-warning-soft: #fdf1d8;
+  --ds-danger:  #b91c1c;  --ds-danger-soft:  #fbeaea;
+  --ds-info:    #172a66;  --ds-info-soft:    #eceff8;
 
-  /* Aksen modul (dipakai lewat --ds-accent) */
-  --ds-accent-spt: #2563eb;        --ds-accent-spt-soft: #eef4ff;
-  --ds-accent-accounting: #0f766e; --ds-accent-accounting-soft: #def5f1;
-  --ds-accent-excel: #15803d;      --ds-accent-excel-soft: #eef9f2;
-  --ds-accent-sqlpq: #6d28d9;      --ds-accent-sqlpq-soft: #efe7fd;
-  --ds-accent-gamehub: #b45309;    --ds-accent-gamehub-soft: #fff4e0;
-  --ds-accent: var(--ds-primary);
-  --ds-accent-soft: var(--ds-primary-soft);
+  /* Aksen modul — seluruh modul memakai gold; identitas modul datang dari judul & ikon */
+  --ds-accent-spt: #946000;        --ds-accent-spt-soft: #faefcf;
+  --ds-accent-accounting: #946000; --ds-accent-accounting-soft: #faefcf;
+  --ds-accent-excel: #946000;      --ds-accent-excel-soft: #faefcf;
+  --ds-accent-sqlpq: #946000;      --ds-accent-sqlpq-soft: #faefcf;
+  --ds-accent-gamehub: #946000;    --ds-accent-gamehub-soft: #faefcf;
+  --ds-accent: var(--ds-gold-strong);
+  --ds-accent-soft: var(--ds-gold-soft);
 
   /* Tipografi — satu keluarga (Inter bila ada, jika tidak font sistem) */
   --ds-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -64,50 +79,56 @@
 
   /* Radius & bayangan (halus) */
   --ds-r-sm: 6px; --ds-r-md: 8px; --ds-r-lg: 12px;
-  --ds-shadow-1: 0 1px 2px rgba(10, 31, 61, 0.06);
-  --ds-shadow-2: 0 2px 8px rgba(10, 31, 61, 0.08);
-  --ds-shadow-3: 0 12px 32px rgba(10, 31, 61, 0.16);
+  --ds-shadow-1: 0 1px 2px rgba(10, 19, 48, 0.06);
+  --ds-shadow-2: 0 2px 8px rgba(10, 19, 48, 0.08);
+  --ds-shadow-3: 0 12px 32px rgba(10, 19, 48, 0.18);
 
   /* Motion (singkat, tidak mencolok) */
   --ds-ease: cubic-bezier(0.2, 0, 0, 1);
   --ds-dur: 140ms;
+  --ds-dur-fast: 120ms; --ds-dur-base: 220ms; --ds-dur-slow: 400ms;
+  --ds-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Ukuran minimal target sentuh */
   --ds-touch: 44px;
-  --ds-focus: 0 0 0 3px rgba(29, 78, 216, 0.4);
+  --ds-focus: 0 0 0 3px rgba(201, 150, 43, 0.45);
 }
 
 :root[data-theme="dark"],
 :root body[data-theme="dark"] {
-  --ds-primary: #60a5fa;
-  --ds-primary-hover: #93c5fd;
-  --ds-primary-soft: #14284a;
-  --ds-on-primary: #071426;
-  --ds-on-accent: #071426;
+  --ds-primary: #e6b84d;
+  --ds-primary-hover: #f0c766;
+  --ds-primary-soft: #1a2550;
+  --ds-on-primary: #0a1330;
+  --ds-on-accent: #0a1330;
 
-  --ds-bg: #0b1220;
-  --ds-surface: #111c30;
-  --ds-surface-2: #0e1829;
-  --ds-border: #24344f;
-  --ds-border-strong: #365072;
-  --ds-text: #e6edf7;
-  --ds-muted: #9db0cb;
+  --ds-gold: #e6b84d;
+  --ds-gold-strong: #e6b84d;
+  --ds-gold-soft: #2b2410;
+
+  --ds-bg: #060c1f;
+  --ds-surface: #0d1737;
+  --ds-surface-2: #09112b;
+  --ds-border: #1f2c58;
+  --ds-border-strong: #31427f;
+  --ds-text: #f4efe0;
+  --ds-muted: #aab3cf;
 
   --ds-success: #4ade80;  --ds-success-soft: #0f2c1f;
-  --ds-warning: #fbbf24;  --ds-warning-soft: #3a2c0f;
+  --ds-warning: #fbbf24;  --ds-warning-soft: #2b2410;
   --ds-danger:  #f87171;  --ds-danger-soft:  #3a1815;
-  --ds-info:    #60a5fa;  --ds-info-soft:    #14284a;
+  --ds-info:    #e6b84d;  --ds-info-soft:    #1a2550;
 
-  --ds-accent-spt: #60a5fa;        --ds-accent-spt-soft: #14284a;
-  --ds-accent-accounting: #2dd4bf; --ds-accent-accounting-soft: #0f2f2c;
-  --ds-accent-excel: #4ade80;      --ds-accent-excel-soft: #0f2c1f;
-  --ds-accent-sqlpq: #a78bfa;      --ds-accent-sqlpq-soft: #251a46;
-  --ds-accent-gamehub: #fbbf24;    --ds-accent-gamehub-soft: #3a2c0f;
+  --ds-accent-spt: #e6b84d;        --ds-accent-spt-soft: #2b2410;
+  --ds-accent-accounting: #e6b84d; --ds-accent-accounting-soft: #2b2410;
+  --ds-accent-excel: #e6b84d;      --ds-accent-excel-soft: #2b2410;
+  --ds-accent-sqlpq: #e6b84d;      --ds-accent-sqlpq-soft: #2b2410;
+  --ds-accent-gamehub: #e6b84d;    --ds-accent-gamehub-soft: #2b2410;
 
   --ds-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
   --ds-shadow-2: 0 2px 8px rgba(0, 0, 0, 0.45);
   --ds-shadow-3: 0 12px 32px rgba(0, 0, 0, 0.6);
-  --ds-focus: 0 0 0 3px rgba(96, 165, 250, 0.5);
+  --ds-focus: 0 0 0 3px rgba(230, 184, 77, 0.5);
 }
 
 /* ── 2. AKSEN MODUL ───────────────────────────────────────────────────── */
@@ -121,22 +142,25 @@
 /* ── 3. BRIDGE KE VARIABEL LAMA ───────────────────────────────────────────
    Hanya MENGGANTI NILAI variabel yang sudah dipakai modul; tidak ada selector
    komponen yang diubah di sini. Spesifisitas (0,2,0) > :root modul (0,1,0),
-   jadi urutan <link> tidak berpengaruh.                                      */
+   jadi urutan <link> tidak berpengaruh.
+   Pola: primer = midnight (light) / gold (dark); sidebar selalu midnight.   */
 
 /* Simulator SPT — variabel --sp-*; dark dipasang di <html> DAN <body> (lihat applySptTheme di app-main.js) */
 :root[data-app="spt"] {
-  --sp-primary: var(--ds-accent-spt);
-  --sp-primary-hover: #1d4ed8;
-  --sp-primary-soft: var(--ds-accent-spt-soft);
+  --sp-primary: var(--ds-primary);
+  --sp-primary-hover: var(--ds-primary-hover);
+  --sp-primary-soft: var(--ds-primary-soft);
+  --sp-secondary: var(--ds-gold);
   --sp-bg: var(--ds-bg); --sp-card: var(--ds-surface);
   --sp-text: var(--ds-text); --sp-muted: var(--ds-muted); --sp-border: var(--ds-border);
   --sidebar-bg: var(--ds-navy-900);
 }
 :root[data-app="spt"][data-theme="dark"],
 :root[data-app="spt"] body[data-theme="dark"] {
-  --sp-primary: var(--ds-accent-spt);
-  --sp-primary-hover: #93c5fd;
-  --sp-primary-soft: var(--ds-accent-spt-soft);
+  --sp-primary: var(--ds-primary);
+  --sp-primary-hover: var(--ds-primary-hover);
+  --sp-primary-soft: var(--ds-primary-soft);
+  --sp-secondary: var(--ds-gold);
   --sp-bg: var(--ds-bg); --sp-card: var(--ds-surface);
   --sp-text: var(--ds-text); --sp-muted: var(--ds-muted); --sp-border: var(--ds-border);
   --sidebar-bg: var(--ds-navy-950);
@@ -144,46 +168,42 @@
 
 /* Accounting Simulator — --accent-color, --bg-*, --text-* */
 :root[data-app="accounting"] {
-  --accent-color: var(--ds-accent-accounting);
-  --accent-hover: #115e59;
-  --accent-light: var(--ds-accent-accounting-soft);
+  --accent-color: var(--ds-primary);
+  --accent-hover: var(--ds-primary-hover);
+  --accent-light: var(--ds-primary-soft);
   --bg-primary: var(--ds-bg); --bg-secondary: var(--ds-surface);
   --bg-sidebar: var(--ds-navy-900);
   --text-primary: var(--ds-text); --text-secondary: var(--ds-muted);
   --border-color: var(--ds-border);
 }
 :root[data-app="accounting"][data-theme="dark"] {
-  --accent-color: var(--ds-accent-accounting);
-  --accent-hover: #5eead4;
-  --accent-light: var(--ds-accent-accounting-soft);
+  --accent-color: var(--ds-primary);
+  --accent-hover: var(--ds-primary-hover);
+  --accent-light: var(--ds-primary-soft);
   --bg-primary: var(--ds-bg); --bg-secondary: var(--ds-surface);
   --bg-sidebar: var(--ds-navy-950);
   --text-primary: var(--ds-text); --text-secondary: var(--ds-muted);
   --border-color: var(--ds-border);
 }
 
-/* Excel Formula Practice — hijau tetap jadi aksen modul; netral diselaraskan */
+/* Excel Formula Practice — ramp --efpg-green-* kini ramp midnight (nama variabel dipertahankan);
+   emas dipakai sebagai aksen (lihat css/ds-modules.css) */
 :root[data-app="excel"] {
   --efpg-ink-900: var(--ds-text); --efpg-ink-500: var(--ds-muted);
   --efpg-canvas: var(--ds-bg); --efpg-paper: var(--ds-surface);
   --efpg-line: var(--ds-border);
 }
 
-/* SQL & Power Query — header tetap navy (shell konsisten); tombol/nav aktif/aksen → ungu modul */
+/* SQL & Power Query — ramp --sqlpq-blue-* tetap midnight; netral diselaraskan ke pearl */
 :root[data-app="sqlpq"] {
   --sqlpq-blue-900: var(--ds-navy-900);
-  --sqlpq-blue-700: #4c1d95;
-  --sqlpq-blue-600: #5b21b6;
-  --sqlpq-blue-500: var(--ds-accent-sqlpq);
-  --sqlpq-blue-100: var(--ds-accent-sqlpq-soft);
   --sqlpq-canvas: var(--ds-bg); --sqlpq-line: var(--ds-border);
 }
-/* Dark: blue-700 sengaja TIDAK diubah (dipakai sebagai latar header tabel + teks putih) */
 :root[data-app="sqlpq"][data-theme="dark"] {
   --sqlpq-blue-900: var(--ds-navy-950);
-  --sqlpq-blue-600: #6d28d9;
-  --sqlpq-blue-500: var(--ds-accent-sqlpq);
-  --sqlpq-blue-100: var(--ds-accent-sqlpq-soft);
+  --sqlpq-blue-600: #2f4fa3;
+  --sqlpq-blue-500: #4f68c4;
+  --sqlpq-blue-100: #1a2550;
 }
 
 /* ── 4. PRIMITIF KOMPONEN ─────────────────────────────────────────────── */
@@ -196,11 +216,11 @@
   transition: background var(--ds-dur) var(--ds-ease), border-color var(--ds-dur) var(--ds-ease), color var(--ds-dur) var(--ds-ease);
 }
 .ds-btn--primary { background: var(--ds-primary); color: var(--ds-on-primary); }
-.ds-btn--primary:hover { background: var(--ds-primary-hover); }
+@media (hover: hover) { .ds-btn--primary:hover { background: var(--ds-primary-hover); } }
 .ds-btn--secondary { background: var(--ds-surface); color: var(--ds-text); border-color: var(--ds-border-strong); }
-.ds-btn--secondary:hover { background: var(--ds-primary-soft); border-color: var(--ds-primary); color: var(--ds-primary); }
+@media (hover: hover) { .ds-btn--secondary:hover { background: var(--ds-primary-soft); border-color: var(--ds-primary); color: var(--ds-primary); } }
 .ds-btn--ghost { background: transparent; color: var(--ds-muted); }
-.ds-btn--ghost:hover { background: var(--ds-primary-soft); color: var(--ds-primary); }
+@media (hover: hover) { .ds-btn--ghost:hover { background: var(--ds-primary-soft); color: var(--ds-primary); } }
 .ds-btn[disabled], .ds-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 
 .ds-card {
@@ -236,7 +256,7 @@
   align-items: center; justify-content: center; padding: var(--ds-sp-4);
 }
 .ds-dialog.show { display: flex; }
-.ds-dialog__backdrop { position: absolute; inset: 0; background: rgba(7, 20, 38, 0.6); }
+.ds-dialog__backdrop { position: absolute; inset: 0; background: rgba(5,11,31, 0.6); }
 .ds-dialog__card {
   position: relative; width: min(100%, 440px); max-height: calc(100dvh - 32px); overflow-y: auto;
   background: var(--ds-surface); color: var(--ds-text);
@@ -263,6 +283,33 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ── Motion system (Fase 2) ───────────────────────────────────────────────
+   Hanya transform/opacity. Semua mati otomatis oleh blok reduced-motion di atas. */
+@view-transition { navigation: auto; }                     /* transisi antar-halaman (browser yang mendukung) */
+::view-transition-group(root) { animation-duration: var(--ds-dur-base); }
+@keyframes ds-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes ds-pop { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+.ds-enter { animation: ds-enter var(--ds-dur-base) var(--ds-ease-out) both; }
+.ds-dialog.show .ds-dialog__card { animation: ds-pop var(--ds-dur-base) var(--ds-ease-out) both; }
+/* Scroll reveal: disembunyikan hanya jika motion.js aktif (html.ds-reveal) — tanpa JS konten tetap tampil. */
+.ds-reveal [data-reveal] { opacity: 0; }
+.ds-reveal [data-reveal].is-visible { opacity: 1; animation: ds-enter var(--ds-dur-slow) var(--ds-ease-out) calc(var(--ds-i, 0) * 60ms) backwards; }
+/* Hover/press */
+@media (hover: hover) { .module-card:hover, .gh-banner:hover { transform: translateY(-2px); } }
+.ds-btn:active, .btn:active, .module-card:active { transform: scale(0.98); }
+.module-card, .gh-banner { transition-property: box-shadow, border-color, transform, opacity; }
+/* Bar progres animasi (nilai dari data nyata lewat --p: 0–1) */
+.ds-bar { height: 6px; border-radius: 999px; background: var(--ds-border); overflow: hidden; }
+.ds-bar > i { display: block; height: 100%; border-radius: inherit; background: var(--ds-gold); transform-origin: left; transform: scaleX(var(--p, 0)); animation: ds-bar var(--ds-dur-slow) var(--ds-ease-out) both; }
+@keyframes ds-bar { from { transform: scaleX(0); } }
+/* Tooltip (Fase 1): <button data-tip="Teks">; tampil saat hover/fokus, tidak menangkap pointer */
+[data-tip] { position: relative; }
+[data-tip]::after { content: attr(data-tip); position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; padding: 4px 8px; border-radius: var(--ds-r-sm); background: var(--ds-navy-950, #060c1f); color: #fff; font: 500 var(--ds-fs-xs)/1.3 var(--ds-font); white-space: nowrap; opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity var(--ds-dur-fast) var(--ds-ease-out), transform var(--ds-dur-fast) var(--ds-ease-out); }
+@media (hover: hover) { [data-tip]:hover::after { opacity: 1; transform: none; } }
+[data-tip]:focus-visible::after { opacity: 1; transform: none; }
+/* Ganti tema halus (kelas dipasang sebentar oleh theme.js) */
+html.ds-theme-anim, html.ds-theme-anim * { transition: background-color var(--ds-dur-base) ease, color var(--ds-dur-base) ease, border-color var(--ds-dur-base) ease !important; }
 
 /* ── Chip profil pengguna (js/shared/user-chip.js) ────────────────────── */
 .ds-profile-chip {
@@ -296,7 +343,7 @@
   font: 600 var(--ds-fs-sm)/1 var(--ds-font); text-decoration: none; cursor: pointer;
   transition: background var(--ds-dur) var(--ds-ease), border-color var(--ds-dur) var(--ds-ease);
 }
-.ds-portal-link:hover, .ds-theme-btn:hover { background: var(--ds-primary-soft); border-color: var(--ds-primary); color: var(--ds-primary); }
+@media (hover: hover) { .ds-portal-link:hover, .ds-theme-btn:hover { background: var(--ds-primary-soft); border-color: var(--ds-primary); color: var(--ds-primary); } }
 .ds-theme-btn { width: 36px; padding: 0; font-size: 1rem; }
 @media (max-width: 600px) {
   .ds-portal-link__text { display: none; }   /* mobile: cukup panah, nama tetap di aria-label */
@@ -310,22 +357,22 @@
    Catatan: --efpg-green-700 dipakai sebagai LATAR tombol (teks putih) sekaligus warna teks;
    dibiarkan, dan pemakaian sebagai teks dibenahi per-selector di css/ds-modules.css. */
 :root[data-app="excel"][data-theme="dark"] {
-  --efpg-green-900: #bbf7d0;
-  --efpg-green-100: #0f2c1f;
-  --efpg-green-50: #0d2418;
+  --efpg-green-900: #f0d98a;
+  --efpg-green-100: #1a2550;
+  --efpg-green-50: #0f1a40;
   --efpg-ink-900: var(--ds-text);
-  --efpg-ink-700: #c5d3e8;
+  --efpg-ink-700: #cfd3e6;
   --efpg-ink-500: var(--ds-muted);
-  --efpg-ink-300: #7a8fae;
+  --efpg-ink-300: #8590b4;
   --efpg-paper: var(--ds-surface);
   --efpg-canvas: var(--ds-bg);
   --efpg-line: var(--ds-border);
   --efpg-line-strong: var(--ds-border-strong);
-  --efpg-amber-700: #fbbf24;
-  --efpg-amber-100: #3a2c0f;
+  --efpg-amber-700: #e9b949;
+  --efpg-amber-100: #2b2410;
   --efpg-red-700: #f87171;
   --efpg-red-100: #3a1815;
-  --efpg-slate-600: #9db0cb;
+  --efpg-slate-600: #a9b2cf;
   --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.5);
   color-scheme: dark;
 }

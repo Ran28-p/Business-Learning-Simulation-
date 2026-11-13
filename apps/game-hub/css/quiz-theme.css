@@ -1,22 +1,22 @@
 :root[data-app="gamehub"] {
-  --quiz-plum: #3B2231;
-  --quiz-plum-light: #4C2D40;
-  --quiz-popcorn: #FBEFC9;
-  --quiz-popcorn-border: #F3E0A8;
-  --quiz-cerulean: #0B5E8E;
-  --quiz-cerulean-light: #8AD0F8;
-  --quiz-cerulean-mid: #1B6794;
-  --quiz-input: #FFF9E6;
+  --quiz-plum: #101d47;
+  --quiz-plum-light: #182a63;
+  --quiz-popcorn: #f6efd9;
+  --quiz-popcorn-border: #e6d7a8;
+  --quiz-cerulean: #172a66;
+  --quiz-cerulean-light: #e6bf63;
+  --quiz-cerulean-mid: #182a63;
+  --quiz-input: #fdf7e6;
 }
 
 :root[data-app="gamehub"][data-theme="dark"] .lq-role {
-  color: #e6edf7;
-  background: #111c30;
-  border-color: #334155;
+  color: #f4efe0;
+  background: #0d1737;
+  border-color: #2a3562;
 }
 
 :root[data-app="gamehub"][data-theme="dark"] .lq-role small {
-  color: #9db0cb;
+  color: #a9b2cf;
 }
 
 body {
@@ -65,13 +65,11 @@ h1, h2, h3 {
   border-color: var(--quiz-popcorn-border);
 }
 
-.gh-header .ds-portal-link:hover,
-.gh-header .ds-theme-btn:hover,
-.lq-back:hover {
+@media (hover: hover) { .gh-header .ds-portal-link:hover, .gh-header .ds-theme-btn:hover, .lq-back:hover {
   color: var(--quiz-cerulean);
   background: var(--quiz-popcorn-border);
   border-color: var(--quiz-cerulean-light);
-}
+} }
 
 .gh-header :focus-visible {
   outline-color: var(--quiz-cerulean-light);
@@ -168,9 +166,9 @@ h1, h2, h3 {
   font-weight: 700;
 }
 
-.lq-btn:hover:not(:disabled) {
+@media (hover: hover) { .lq-btn:hover:not(:disabled) {
   background: var(--quiz-popcorn-border);
-}
+} }
 
 .lq-btn--primary {
   color: var(--quiz-popcorn);
@@ -178,11 +176,11 @@ h1, h2, h3 {
   border-color: var(--quiz-cerulean);
 }
 
-.lq-btn--primary:hover:not(:disabled) {
+@media (hover: hover) { .lq-btn--primary:hover:not(:disabled) {
   color: var(--quiz-popcorn);
   background: var(--quiz-cerulean-mid);
   border-color: var(--quiz-cerulean-mid);
-}
+} }
 
 .lq-btn--ghost {
   color: var(--quiz-cerulean);
@@ -212,10 +210,9 @@ h1, h2, h3 {
   color: var(--quiz-cerulean-mid);
 }
 
-.lq-role:hover,
-.lq-theme:hover {
+@media (hover: hover) { .lq-role:hover, .lq-theme:hover {
   border-color: var(--quiz-cerulean-light);
-}
+} }
 
 .lq-theme[aria-checked="true"] {
   color: var(--quiz-popcorn);
@@ -368,7 +365,7 @@ h1, h2, h3 {
 .lq-result.is-wait,
 .lq-explain {
   color: var(--quiz-cerulean);
-  background: #E7F4FC;
+  background: #f3ecd3;
 }
 
 .lq-board li {
@@ -378,7 +375,7 @@ h1, h2, h3 {
 
 .lq-board li.is-me {
   border-color: var(--quiz-cerulean);
-  background: #E7F4FC;
+  background: #f3ecd3;
 }
 
 .lq-board .lq-rank {
@@ -448,7 +445,7 @@ h1, h2, h3 {
 
 .lq-banner.is-info {
   color: var(--quiz-cerulean);
-  background: #E7F4FC;
+  background: #f3ecd3;
   border-color: var(--quiz-cerulean);
 }
 

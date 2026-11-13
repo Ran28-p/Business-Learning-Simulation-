@@ -35,6 +35,20 @@ async function openExcel(page) {
   return errors;
 }
 
+test('ExcelJS hanya dimuat saat pengguna mengekspor workbook', async ({ page }) => {
+  const requests = [];
+  page.on('request', (request) => {
+    if (request.url().includes('/vendor/exceljs/exceljs.min.js')) requests.push(request.url());
+  });
+  await openExcel(page);
+  expect(await page.evaluate(() => typeof window.ExcelJS)).toBe('undefined');
+  expect(requests).toHaveLength(0);
+
+  await download(page, () => page.locator('#btnGenerateDatasetXlsx').click());
+  expect(await page.evaluate(() => typeof window.ExcelJS)).toBe('object');
+  expect(requests).toHaveLength(1);
+});
+
 test.describe('Generator Excel: materi Penggajian & PPh 21 (TER)', () => {
   test('opsi materi tersedia di antarmuka', async ({ page }) => {
     await openExcel(page);

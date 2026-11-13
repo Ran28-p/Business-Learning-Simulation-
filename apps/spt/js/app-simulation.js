@@ -203,10 +203,6 @@
             loadData(); // isi appState.user dari localStorage dulu -- app langsung bisa dipakai walau offline
             initFirebaseServices(); // baru setelah itu coba nyambung ke Firebase (login & sinkron cloud)
             renderTabloidLinks();
-            
-            // Perbaikan pemanggilan function agar valid
-            fetchRegulationUpdates();
-            
             updateProfileUI();
             animateCounters();
         };
@@ -236,7 +232,7 @@
             if (!file) return;
 
             if (!window.BackupUtils) {
-                alert('❌ Modul backup tidak termuat — coba muat ulang halaman.');
+                BLSDialog.alert('❌ Modul backup tidak termuat — coba muat ulang halaman.');
                 event.target.value = '';
                 return;
             }
@@ -256,24 +252,22 @@
                         } catch (e) { /* biarkan, data lain tetap tersimpan */ }
                     }
                     const jumlah = result.restored.length;
-                    alert(result.legacy
+                    BLSDialog.alert(result.legacy
                         ? '✅ Data progress (format lama) berhasil dimuat!'
                         : `✅ ${jumlah} bagian data berhasil dipulihkan! Muat ulang halaman/modul terkait untuk melihat hasilnya sepenuhnya.`);
                 } else {
-                    alert('❌ ' + (result.error || 'File tidak valid!'));
+                    BLSDialog.alert('❌ ' + (result.error || 'File tidak valid!'));
                 }
             });
             event.target.value = '';
         }
 
         document.getElementById('btn-hapus-riwayat').addEventListener('click', function() {
-            let konfirmasi = confirm("Apakah Anda yakin ingin menghapus seluruh riwayat pembelajaran?");
-            
-            if (konfirmasi) {
+            BLSDialog.confirm("Apakah Anda yakin ingin menghapus seluruh riwayat pembelajaran?", { danger: true, okText: 'Hapus' }).then(function(konfirmasi) {
+                if (!konfirmasi) return;
                 // BUG FIX: localStorage.removeItem hanya menerima 1 argumen, yaitu nama key
-                localStorage.removeItem('spt_simulator_data'); 
-                
-                alert("Riwayat berhasil dihapus!");
-                window.location.reload(); 
-            }
+                localStorage.removeItem('spt_simulator_data');
+
+                BLSDialog.alert("Riwayat berhasil dihapus!").then(function() { window.location.reload(); });
+            });
         });

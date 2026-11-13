@@ -2,12 +2,13 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>SPT 1771 Induk - Real Form</title>
     <link rel="stylesheet" href="style_formulir.css">
 </head>
 <body>
-    <div class="spt-container">
+    <div class="spt-container" role="main">
         <!-- Header Formulir -->
         <div class="spt-header">
             <div class="header-left">
@@ -15,8 +16,8 @@
                 DIREKTORAT JENDERAL PAJAK
             </div>
             <div class="header-center">
-                <h2>SPT TAHUNAN</h2>
-                <h3>PAJAK PENGHASILAN WAJIB PAJAK BADAN</h3>
+                <h2 aria-level="1">SPT TAHUNAN</h2>
+                <h3 aria-level="2">PAJAK PENGHASILAN WAJIB PAJAK BADAN</h3>
             </div>
             <div class="header-right">
                 <div class="form-name">FORMULIR 1771</div>
@@ -26,17 +27,17 @@
         <hr class="thick-line">
 
         <!-- Mode Latihan: Bebas (form kosong) atau Kasus (dengan narasi + penilaian) -->
-        <div class="spt-section" id="mode-panel" style="background: #f8f9fa;">
+        <div class="spt-section" id="mode-panel" style="background: #f7f4ed;">
             <div class="section-title">MODE LATIHAN</div>
             <div style="padding: 12px 15px;">
                 <div class="action-buttons" style="margin-bottom: 0;">
                     <button type="button" id="btnModeBebas" class="btn-save">📝 Mode Bebas (Form Kosong)</button>
-                    <button type="button" id="btnModeKasus" class="btn-back" style="background-color: #6f42c1;">📋 Mode Kasus (dengan Narasi)</button>
-                    <button type="button" id="btnKasusBaru" class="btn-back" style="background-color: #17a2b8; display:none;">🔀 Ganti Kasus</button>
+                    <button type="button" id="btnModeKasus" class="btn-back" style="background-color: #946000;">📋 Mode Kasus (dengan Narasi)</button>
+                    <button type="button" id="btnKasusBaru" class="btn-back" style="background-color: #946000; display:none;">🔀 Ganti Kasus</button>
                 </div>
-                <div id="kasusPanel" style="display:none; margin-top: 14px; padding: 14px; background: white; border: 1px solid #ddd; border-radius: 6px;">
-                    <h4 style="margin: 0 0 8px 0;" id="kasusTitle"></h4>
-                    <p id="kasusNarrative" style="white-space: pre-line; font-size: 13px; line-height: 1.7; color: #333; margin: 0;"></p>
+                <div id="kasusPanel" style="display:none; margin-top: 14px; padding: 14px; background: white; border: 1px solid #dcd7c8; border-radius: 6px;">
+                    <h4 style="margin: 0 0 8px 0;" id="kasusTitle" aria-level="3"></h4>
+                    <p id="kasusNarrative" style="white-space: pre-line; font-size: 13px; line-height: 1.7; color: #1f2748; margin: 0;"></p>
                 </div>
             </div>
         </div>
@@ -44,6 +45,7 @@
         <!-- Bagian Identitas -->
         <div class="spt-section">
             <div class="section-title">IDENTITAS</div>
+            <p class="privacy-warning" role="note">Gunakan data fiktif untuk latihan. Jangan masukkan NPWP, nama, atau identitas asli. Isian formulir tersimpan di browser ini. <a href="../../../privacy.html">Baca kebijakan privasi</a>.</p>
             <table class="form-table">
                 <tr>
                     <td width="200">NPWP</td>
@@ -51,42 +53,42 @@
                     <td>
                         <!-- Kotak-kotak NPWP -->
                         <div class="npwp-inputs">
-                            <input type="text" maxlength="2" class="box-input" id="npwp_1"> . 
-                            <input type="text" maxlength="3" class="box-input" id="npwp_2"> . 
-                            <input type="text" maxlength="3" class="box-input" id="npwp_3"> . 
-                            <input type="text" maxlength="1" class="box-input" id="npwp_4"> - 
-                            <input type="text" maxlength="3" class="box-input" id="npwp_5"> . 
-                            <input type="text" maxlength="3" class="box-input" id="npwp_6">
+                            <input aria-label="NPWP, kelompok 1 dari 6" type="text" maxlength="2" class="box-input" id="npwp_1"> .
+                            <input aria-label="NPWP, kelompok 2 dari 6" type="text" maxlength="3" class="box-input" id="npwp_2"> .
+                            <input aria-label="NPWP, kelompok 3 dari 6" type="text" maxlength="3" class="box-input" id="npwp_3"> .
+                            <input aria-label="NPWP, kelompok 4 dari 6" type="text" maxlength="1" class="box-input" id="npwp_4"> -
+                            <input aria-label="NPWP, kelompok 5 dari 6" type="text" maxlength="3" class="box-input" id="npwp_5"> .
+                            <input aria-label="NPWP, kelompok 6 dari 6" type="text" maxlength="3" class="box-input" id="npwp_6">
                         </div>
                     </td>
                 </tr>
                 <tr>
                     <td>NAMA WAJIB PAJAK</td>
                     <td>:</td>
-                    <td><input type="text" class="long-input" id="nama_wp" placeholder="NAMA PERUSAHAAN"></td>
+                    <td><input aria-label="Nama Wajib Pajak" type="text" class="long-input" id="nama_wp" placeholder="NAMA PERUSAHAAN"></td>
                 </tr>
                 <tr>
                     <td>JENIS USAHA</td>
                     <td>:</td>
                     <td>
-                        <input type="text" class="medium-input" id="jenis_usaha">
-                        <span style="margin-left:20px;">KLU : <input type="text" class="box-input klu-input" maxlength="6"></span>
+                        <input aria-label="Jenis usaha" type="text" class="medium-input" id="jenis_usaha">
+                        <span style="margin-left:20px;">KLU : <input aria-label="KLU (Klasifikasi Lapangan Usaha)" type="text" class="box-input klu-input" maxlength="6"></span>
                     </td>
                 </tr>
                 <tr>
                     <td>NO. TELEPON / FAKS</td>
                     <td>:</td>
                     <td>
-                        <input type="text" class="medium-input" id="no_telp" placeholder="Telepon"> / 
-                        <input type="text" class="medium-input" id="no_faks" placeholder="Faks">
+                        <input aria-label="Nomor telepon" type="text" class="medium-input" id="no_telp" placeholder="Telepon"> /
+                        <input aria-label="Nomor faks" type="text" class="medium-input" id="no_faks" placeholder="Faks">
                     </td>
                 </tr>
                 <tr>
                     <td>PERIODE PEMBUKUAN</td>
                     <td>:</td>
                     <td>
-                        <input type="month" class="date-input" id="periode_awal"> s.d. 
-                        <input type="month" class="date-input" id="periode_akhir">
+                        <input aria-label="Periode pembukuan, dari bulan" type="month" class="date-input" id="periode_awal"> s.d.
+                        <input aria-label="Periode pembukuan, sampai bulan" type="month" class="date-input" id="periode_akhir">
                     </td>
                 </tr>
             </table>
@@ -99,52 +101,52 @@
                     <td width="30">1.</td>
                     <td>Penghasilan Neto Komersial Dalam Negeri</td>
                     <td width="30" class="row-num">1</td>
-                    <td width="250"><input type="text" class="amount-input" id="a1" value="0"></td>
+                    <td width="250"><input aria-label="1. Penghasilan Neto Komersial Dalam Negeri" type="text" class="amount-input" id="a1" value="0"></td>
                 </tr>
                 <tr>
                     <td>2.</td>
                     <td>Penghasilan Neto Komersial Luar Negeri</td>
                     <td class="row-num">2</td>
-                    <td><input type="text" class="amount-input" id="a2" value="0"></td>
+                    <td><input aria-label="2. Penghasilan Neto Komersial Luar Negeri" type="text" class="amount-input" id="a2" value="0"></td>
                 </tr>
                 <tr>
                     <td>3.</td>
                     <td>Jumlah Penghasilan Neto Komersial (1 + 2)</td>
                     <td class="row-num">3</td>
-                    <td><input type="text" class="amount-input readonly" id="a3" value="0" readonly></td>
+                    <td><input aria-label="3. Jumlah Penghasilan Neto Komersial (1 + 2)" type="text" class="amount-input readonly" id="a3" value="0" readonly></td>
                 </tr>
                 <tr>
                     <td>4.</td>
                     <td>Penghasilan yang Dikenakan PPh Final dan Tidak Termasuk Objek Pajak</td>
                     <td class="row-num">4</td>
-                    <td><input type="text" class="amount-input" id="a4" value="0"></td>
+                    <td><input aria-label="4. Penghasilan yang Dikenakan PPh Final dan Tidak Termasuk Objek Pajak" type="text" class="amount-input" id="a4" value="0"></td>
                 </tr>
                 <tr>
                     <td>5.</td>
                     <td>Penyesuaian Fiskal Positif</td>
                     <td class="row-num">5</td>
-                    <td><input type="text" class="amount-input" id="a5" value="0"></td>
+                    <td><input aria-label="5. Penyesuaian Fiskal Positif" type="text" class="amount-input" id="a5" value="0"></td>
                 </tr>
                 <tr>
                     <td>6.</td>
                     <td>Penyesuaian Fiskal Negatif</td>
                     <td class="row-num">6</td>
-                    <td><input type="text" class="amount-input" id="a6" value="0"></td>
+                    <td><input aria-label="6. Penyesuaian Fiskal Negatif" type="text" class="amount-input" id="a6" value="0"></td>
                 </tr>
                 <tr>
                     <td>7.</td>
                     <td>Fasilitas Penanaman Modal Berupa Pengurangan Penghasilan Neto</td>
                     <td class="row-num">7</td>
-                    <td><input type="text" class="amount-input" id="a7" value="0"></td>
+                    <td><input aria-label="7. Fasilitas Penanaman Modal Berupa Pengurangan Penghasilan Neto" type="text" class="amount-input" id="a7" value="0"></td>
                 </tr>
                 <tr>
                     <td>8.</td>
                     <td>Penghasilan Neto Fiskal (3 - 4 + 5 - 6 - 7)</td>
                     <td class="row-num">8</td>
-                    <td><input type="text" class="amount-input readonly" id="a8" value="0" readonly></td>
+                    <td><input aria-label="8. Penghasilan Neto Fiskal (3 - 4 + 5 - 6 - 7)" type="text" class="amount-input readonly" id="a8" value="0" readonly></td>
                 </tr>
             </table>
-        </div> 
+        </div>
         <!-- Bagian B. PAJAK PENGHASILAN TERUTANG -->
         <div class="spt-section">
             <div class="section-title">B. PAJAK PENGHASILAN TERUTANG</div>
@@ -153,33 +155,33 @@
                     <td width="30">9.</td>
                     <td>Kompensasi Kerugian Fiskal</td>
                     <td width="30" class="row-num">9</td>
-                    <td width="250"><input type="text" class="amount-input" id="b9" value="0"></td>
+                    <td width="250"><input aria-label="9. Kompensasi Kerugian Fiskal" type="text" class="amount-input" id="b9" value="0"></td>
                 </tr>
                 <tr>
                     <td>10.</td>
                     <td>Penghasilan Kena Pajak (8 - 9)</td>
                     <td class="row-num">10</td>
-                    <td><input type="text" class="amount-input readonly" id="b10" value="0" readonly></td>
+                    <td><input aria-label="10. Penghasilan Kena Pajak (8 - 9)" type="text" class="amount-input readonly" id="b10" value="0" readonly></td>
                 </tr>
                 <tr>
                     <td>11.</td>
                     <td>Pajak Penghasilan Terutang<br>
-                        <span style="font-size: 11px; color: #555;">(Isi manual hasil hitung tarif PPh Badan, misal 22% x Baris 10)</span>
+                        <span style="font-size: 11px; color: #4a5278;">(Isi manual hasil hitung tarif PPh Badan, misal 22% x Baris 10)</span>
                     </td>
                     <td class="row-num">11</td>
-                    <td><input type="text" class="amount-input" id="b11" value="0"></td>
+                    <td><input aria-label="11. Pajak Penghasilan Terutang (isi manual)" type="text" class="amount-input" id="b11" value="0"></td>
                 </tr>
                 <tr>
                     <td>12.</td>
                     <td>Pengembalian/Pengurangan PPh Ps. 24 yang Telah Dikreditkan</td>
                     <td class="row-num">12</td>
-                    <td><input type="text" class="amount-input" id="b12" value="0"></td>
+                    <td><input aria-label="12. Pengembalian/Pengurangan PPh Ps. 24 yang Telah Dikreditkan" type="text" class="amount-input" id="b12" value="0"></td>
                 </tr>
                 <tr>
                     <td>13.</td>
                     <td>Jumlah PPh Terutang (11 + 12)</td>
                     <td class="row-num">13</td>
-                    <td><input type="text" class="amount-input readonly" id="b13" value="0" readonly></td>
+                    <td><input aria-label="13. Jumlah PPh Terutang (11 + 12)" type="text" class="amount-input readonly" id="b13" value="0" readonly></td>
                 </tr>
             </table>
         </div>
@@ -191,25 +193,25 @@
                     <td width="30">14.</td>
                     <td>PPh Ditanggung Pemerintah (Proyek Bantuan Luar Negeri)</td>
                     <td width="30" class="row-num">14</td>
-                    <td width="250"><input type="text" class="amount-input" id="c14" value="0"></td>
+                    <td width="250"><input aria-label="14. PPh Ditanggung Pemerintah (Proyek Bantuan Luar Negeri)" type="text" class="amount-input" id="c14" value="0"></td>
                 </tr>
                 <tr>
                     <td>15.</td>
                     <td>Kredit Pajak Dalam Negeri dan Luar Negeri</td>
                     <td class="row-num">15</td>
-                    <td><input type="text" class="amount-input" id="c15" value="0"></td>
+                    <td><input aria-label="15. Kredit Pajak Dalam Negeri dan Luar Negeri" type="text" class="amount-input" id="c15" value="0"></td>
                 </tr>
                 <tr>
                     <td>16.</td>
                     <td>Jumlah Kredit Pajak (14 + 15)</td>
                     <td class="row-num">16</td>
-                    <td><input type="text" class="amount-input readonly" id="c16" value="0" readonly></td>
+                    <td><input aria-label="16. Jumlah Kredit Pajak (14 + 15)" type="text" class="amount-input readonly" id="c16" value="0" readonly></td>
                 </tr>
                 <tr>
                     <td>17.</td>
                     <td>PPh yang Kurang Dibayar (13 - 16) ATAU PPh Lebih Dibayar (16 - 13)</td>
                     <td class="row-num">17</td>
-                    <td><input type="text" class="amount-input readonly" id="c17" value="0" readonly></td>
+                    <td><input aria-label="17. PPh yang Kurang Dibayar (13 - 16) ATAU PPh Lebih Dibayar (16 - 13)" type="text" class="amount-input readonly" id="c17" value="0" readonly></td>
                 </tr>
             </table>
         </div>
@@ -228,27 +230,27 @@
                     <td></td>
                     <td>a. PPh Pasal 25 bulanan</td>
                     <td class="row-num">18a</td>
-                    <td><input type="text" class="amount-input" id="d18a" value="0"></td>
+                    <td><input aria-label="18a. PPh Pasal 25 bulanan" type="text" class="amount-input" id="d18a" value="0"></td>
                 </tr>
                 <tr>
                     <td></td>
                     <td>b. STP PPh Pasal 25 (Hanya Pokok Pajak)</td>
                     <td class="row-num">18b</td>
-                    <td><input type="text" class="amount-input" id="d18b" value="0"></td>
+                    <td><input aria-label="18b. STP PPh Pasal 25 (hanya pokok pajak)" type="text" class="amount-input" id="d18b" value="0"></td>
                 </tr>
                 <tr>
                     <td></td>
                     <td>c. Jumlah PPh Dibayar Sendiri (18a + 18b)</td>
                     <td class="row-num">18c</td>
-                    <td><input type="text" class="amount-input readonly" id="d18c" value="0" readonly></td>
+                    <td><input aria-label="18c. Jumlah PPh dibayar sendiri (18a + 18b)" type="text" class="amount-input readonly" id="d18c" value="0" readonly></td>
                 </tr>
                 <tr>
                     <td>19.</td>
                     <td>PPh yang Kurang Dibayar (Pasal 29) / Lebih Dibayar (Pasal 28A) <br>
-                        <span style="font-size: 11px; color: #555;">(Jika Lebih Bayar, angka akan berada dalam kurung)</span>
+                        <span style="font-size: 11px; color: #4a5278;">(Jika Lebih Bayar, angka akan berada dalam kurung)</span>
                     </td>
                     <td class="row-num">19</td>
-                    <td><input type="text" class="amount-input readonly" id="d19" value="0" readonly></td>
+                    <td><input aria-label="19. PPh kurang dibayar (Pasal 29) atau lebih dibayar (Pasal 28A)" type="text" class="amount-input readonly" id="d19" value="0" readonly></td>
                 </tr>
             </table>
         </div>
@@ -274,13 +276,13 @@
                     <td width="30">20.</td>
                     <td>Penghasilan yang menjadi dasar penghitungan angsuran</td>
                     <td width="30" class="row-num">20</td>
-                    <td width="250"><input type="text" class="amount-input" id="f20" value="0"></td>
+                    <td width="250"><input aria-label="20. Penghasilan yang menjadi dasar penghitungan angsuran" type="text" class="amount-input" id="f20" value="0"></td>
                 </tr>
                 <tr>
                     <td>21.</td>
                     <td>Angsuran PPh Pasal 25 Tahun Pajak Berikutnya</td>
                     <td class="row-num">21</td>
-                    <td><input type="text" class="amount-input" id="f21" value="0"></td>
+                    <td><input aria-label="21. Angsuran PPh Pasal 25 Tahun Pajak Berikutnya" type="text" class="amount-input" id="f21" value="0"></td>
                 </tr>
             </table>
         </div>
@@ -301,30 +303,34 @@
                 <div style="padding: 10px; font-size: 12px; text-align: center;">
                     <p>Dengan menyadari sepenuhnya akan segala akibatnya, saya menyatakan bahwa apa yang telah saya beritahukan di atas adalah benar, lengkap, dan jelas.</p>
                     <br>
-                    <input type="date" class="date-input" style="margin-bottom: 20px;"><br>
+                    <input aria-label="Tanggal tanda tangan" type="date" class="date-input" style="margin-bottom: 20px;"><br>
                     <p><b>Pengurus / Kuasa</b></p>
                     <br><br>
                     <hr style="width: 60%; border-top: 1px solid black;">
-                    <input type="text" placeholder="Nama Lengkap" style="text-align: center; border: none; background: transparent; width: 100%; text-transform: uppercase;">
+                    <input aria-label="Nama lengkap penandatangan" type="text" placeholder="Nama Lengkap" style="text-align: center; border: none; background: transparent; width: 100%; text-transform: uppercase;">
                 </div>
             </div>
         </div>
         <!-- Hasil Pengecekan Jawaban (Mode Kasus) -->
-        <div id="hasilPengecekan" style="display:none; margin-bottom: 20px; padding: 16px; background: #f8f9fa; border: 1px solid #ddd; border-radius: 6px;"></div>
+        <div id="hasilPengecekan" style="display:none; margin-bottom: 20px; padding: 16px; background: #f7f4ed; border: 1px solid #dcd7c8; border-radius: 6px;"></div>
 
         <!-- Tombol Aksi -->
         <div class="action-buttons">
-            <button type="button" class="btn-back" style="background-color: #495057;" onclick="window.print()">🖨️ Cetak / Simpan sebagai PDF</button>
+            <button type="button" class="btn-back" style="background-color: #2d3a6e;" data-form-action="print">🖨️ Cetak / Simpan sebagai PDF</button>
             <button id="btnSimpan" class="btn-save">Simpan Draf</button>
-            <button id="btnResetDraf" class="btn-back" style="background-color: #6c757d;" type="button">Reset Formulir</button>
+            <button id="btnResetDraf" class="btn-back" style="background-color: #4a5278;" type="button">Reset Formulir</button>
             <button id="btnCekJawaban" class="btn-save" style="background-color: #28a745; display:none;" type="button">✅ Cek Jawaban</button>
-            <button onclick="window.close()" class="btn-back">Tutup & Kembali</button>
-        <a href="1771_Lampiran_I.html" id="btnKeLampiran1" class="btn-back" style="background-color: #17a2b8;">Buka Lampiran I (Penghasilan Neto Fiskal)</a>
-        <a href="1771_Lampiran_III.html" class="btn-back" style="background-color: #6f42c1;">Buka Lampiran III (Kredit Pajak)</a>
-        <a href="1771_Lampiran_IV.html" class="btn-back" style="background-color: #e83e8c;">Buka Lampiran IV (PPh Final)</a>
+            <button data-form-action="close" class="btn-back">Tutup & Kembali</button>
+        <a href="1771_Lampiran_I.html" id="btnKeLampiran1" class="btn-back" style="background-color: #946000;">Buka Lampiran I (Penghasilan Neto Fiskal)</a>
+        <a href="1771_Lampiran_III.html" class="btn-back" style="background-color: #946000;">Buka Lampiran III (Kredit Pajak)</a>
+        <a href="1771_Lampiran_IV.html" class="btn-back" style="background-color: #b45309;">Buka Lampiran IV (PPh Final)</a>
     </div>
 </div>
+    <script src="../../../js/shared/bls-dialog.js"></script>
     <script src="../js/shared/formulir-utils.js"></script>
     <script src="script_formulir.js"></script>
+    <script src="../../../js/shared/table-scroll.js"></script>
+    <script src="formulir-steps.js"></script>
+    <script src="formulir-actions.js"></script>
 </body>
 </html>

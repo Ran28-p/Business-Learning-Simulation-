@@ -85,11 +85,27 @@
     }, selectedCard && !reduceMotion ? 520 : 0);
   }
 
+  // Modul dengan aktivitas terbaru dari data progres (read-only); null bila tidak ada / penyimpanan tak tersedia.
+  function mostRecentModuleHref() {
+    try {
+      const PP = window.PortalProgress;
+      const sum = PP && PP.summarize(window.localStorage);
+      if (!sum || !Array.isArray(sum.modules)) return null;
+      let best = null;
+      sum.modules.forEach((m) => {
+        if (m && MODULE_LABELS[m.href] && typeof m.lastActive === "number" && (!best || m.lastActive > best.lastActive)) best = m;
+      });
+      return best ? best.href : null;
+    } catch (_) { return null; }
+  }
+
   function renderResumeBanner() {
     const banner = $("#resumeBanner");
     if (!banner) return;
     let lastPath = null;
     try { lastPath = sessionStorage.getItem("unified_last_module"); } catch (_) { /* ignore */ }
+    // Tanpa sesi aktif (tab baru): pakai modul yang terakhir dipelajari menurut progres tersimpan di perangkat.
+    if (!lastPath || !MODULE_LABELS[lastPath]) lastPath = mostRecentModuleHref();
     if (!lastPath || !MODULE_LABELS[lastPath]) { banner.classList.remove("show"); return; }
     $("#resumeBannerLabel").textContent = MODULE_LABELS[lastPath];
     $("#resumeBannerBtn").onclick = () => openModule(lastPath);
@@ -179,6 +195,34 @@
       await PortalAuth.logout();
       PortalAuth.continueAsGuest();
     });
+
+    const deleteDataButton = $("#btn-delete-data");
+    const deleteDataFeedback = $("#delete-data-feedback");
+    deleteDataButton.addEventListener("click", async () => {
+      const signedIn = PortalAuth.user && !PortalAuth.user.isGuest;
+      const message = signedIn
+        ? "Hapus progres dan data latihan dari browser ini serta data cloud di users/{uid} dan portalSync/{uid}? Tindakan ini tidak dapat dibatalkan. Tutup tab modul lain agar data yang masih terbuka tidak tersimpan ulang. Akun login, file ekspor, data perangkat lain, dan ruang Kuis Langsung tidak ikut dihapus. Hapus ruang Kuis Langsung aktif lebih dulu jika diperlukan."
+        : "Hapus progres dan data latihan dari browser ini? Tutup tab modul lain agar data yang masih terbuka tidak tersimpan ulang. Data cloud, file ekspor, data perangkat lain, dan ruang Kuis Langsung tidak ikut dihapus.";
+      const confirmed = await BLSDialog.confirm(message, { danger: true, okText: "Hapus data" });
+      if (!confirmed) return;
+
+      clearFeedback(deleteDataFeedback);
+      deleteDataButton.disabled = true;
+      try {
+        await PortalAuth.deleteMyData();
+        setFeedback(
+          deleteDataFeedback,
+          "ok",
+          signedIn
+            ? "Data lokal dan data progres cloud berhasil dihapus. Akun login dan ruang Kuis Langsung tidak berubah."
+            : "Data lokal berhasil dihapus. Data cloud dan ruang Kuis Langsung tidak berubah."
+        );
+      } catch (error) {
+        setFeedback(deleteDataFeedback, "err", error.message || "Data belum berhasil dihapus. Coba lagi.");
+      } finally {
+        deleteDataButton.disabled = false;
+      }
+    });
   }
 
   function onAuthChange(user) {
@@ -203,6 +247,9 @@
     PortalAuth.init();
     onAuthChange(PortalAuth.user);
   }
+
+  // progress-aggregator.js dimuat setelah portal.js → coba lagi setelah semua skrip siap (fallback "Lanjutkan").
+  window.addEventListener("load", renderResumeBanner);
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);

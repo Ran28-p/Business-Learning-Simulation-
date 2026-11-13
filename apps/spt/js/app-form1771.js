@@ -63,8 +63,8 @@
             div.id = rowId;
             div.innerHTML =
                 '<input type="text" class="f1770-w-lg" placeholder="Jenis koreksi positif" value="' + (jenis ? escapeHTML(jenis) : '') + '">' +
-                '<input type="text" inputmode="numeric" class="f1770-w-money f1770-nilai" placeholder="Jumlah (Rp)" value="' + (jumlah !== undefined ? escapeHTML(String(jumlah)) : '') + '" oninput="recalcForm1771()">' +
-                '<button type="button" class="form1770-row-remove" onclick="document.getElementById(\'' + rowId + '\').remove(); recalcForm1771();">×</button>';
+                '<input type="text" inputmode="numeric" class="f1770-w-money f1770-nilai" placeholder="Jumlah (Rp)" value="' + (jumlah !== undefined ? escapeHTML(String(jumlah)) : '') + '" data-action-event="input" data-action="recalcForm1771">' +
+                '<button type="button" class="form1770-row-remove" data-action-event="click" data-action="remove-form-row" data-action-row-id="' + rowId + '" data-action-recalculate="recalcForm1771">×</button>';
             document.getElementById('f1771-koreksipositif-rows').appendChild(div);
             recalcForm1771();
         }
@@ -77,8 +77,8 @@
             div.id = rowId;
             div.innerHTML =
                 '<input type="text" class="f1770-w-lg" placeholder="Jenis koreksi negatif" value="' + (jenis ? escapeHTML(jenis) : '') + '">' +
-                '<input type="text" inputmode="numeric" class="f1770-w-money f1770-nilai" placeholder="Jumlah (Rp)" value="' + (jumlah !== undefined ? escapeHTML(String(jumlah)) : '') + '" oninput="recalcForm1771()">' +
-                '<button type="button" class="form1770-row-remove" onclick="document.getElementById(\'' + rowId + '\').remove(); recalcForm1771();">×</button>';
+                '<input type="text" inputmode="numeric" class="f1770-w-money f1770-nilai" placeholder="Jumlah (Rp)" value="' + (jumlah !== undefined ? escapeHTML(String(jumlah)) : '') + '" data-action-event="input" data-action="recalcForm1771">' +
+                '<button type="button" class="form1770-row-remove" data-action-event="click" data-action="remove-form-row" data-action-row-id="' + rowId + '" data-action-recalculate="recalcForm1771">×</button>';
             document.getElementById('f1771-koreksinegatif-rows').appendChild(div);
             recalcForm1771();
         }
@@ -99,8 +99,8 @@
                 '<input type="text" class="f1770-w-lg" placeholder="Nama Pemotong / Setor Sendiri" value="' + (namaPemotong ? escapeHTML(namaPemotong) : '') + '">' +
                 '<select class="f1770-w-md">' + optionsHtml + '</select>' +
                 '<input type="text" class="f1770-w-md" placeholder="No. Bukti Potong" value="' + (noBukti ? escapeHTML(noBukti) : '') + '">' +
-                '<input type="text" inputmode="numeric" class="f1770-w-money f1770-nilai" placeholder="Jumlah (Rp)" value="' + (jumlah !== undefined ? escapeHTML(String(jumlah)) : '') + '" oninput="recalcForm1771()">' +
-                '<button type="button" class="form1770-row-remove" onclick="document.getElementById(\'' + rowId + '\').remove(); recalcForm1771();">×</button>';
+                '<input type="text" inputmode="numeric" class="f1770-w-money f1770-nilai" placeholder="Jumlah (Rp)" value="' + (jumlah !== undefined ? escapeHTML(String(jumlah)) : '') + '" data-action-event="input" data-action="recalcForm1771">' +
+                '<button type="button" class="form1770-row-remove" data-action-event="click" data-action="remove-form-row" data-action-row-id="' + rowId + '" data-action-recalculate="recalcForm1771">×</button>';
             document.getElementById('f1771-kreditpajak-rows').appendChild(div);
             recalcForm1771();
         }
@@ -115,8 +115,8 @@
             div.id = rowId;
             div.innerHTML =
                 '<input type="text" class="f1770-jenis" placeholder="Komponen HPP (mis. Pembelian Bahan Baku)" value="' + (jenis ? escapeHTML(jenis) : '') + '">' +
-                '<input type="text" inputmode="numeric" class="f1770-nilai" placeholder="Jumlah (Rp)" value="' + (jumlah !== undefined ? escapeHTML(String(jumlah)) : '') + '" oninput="recalcForm1771()">' +
-                '<button type="button" class="form1770-row-remove" onclick="document.getElementById(\'' + rowId + '\').remove(); recalcForm1771();">×</button>';
+                '<input type="text" inputmode="numeric" class="f1770-nilai" placeholder="Jumlah (Rp)" value="' + (jumlah !== undefined ? escapeHTML(String(jumlah)) : '') + '" data-action-event="input" data-action="recalcForm1771">' +
+                '<button type="button" class="form1770-row-remove" data-action-event="click" data-action="remove-form-row" data-action-row-id="' + rowId + '" data-action-recalculate="recalcForm1771">×</button>';
             document.getElementById('f1771-hpprincian-rows').appendChild(div);
             recalcForm1771();
         }
@@ -129,8 +129,8 @@
             div.id = rowId;
             div.innerHTML =
                 '<input type="text" class="f1770-jenis" placeholder="Komponen biaya (mis. Gaji, Sewa)" value="' + (jenis ? escapeHTML(jenis) : '') + '">' +
-                '<input type="text" inputmode="numeric" class="f1770-nilai" placeholder="Jumlah (Rp)" value="' + (jumlah !== undefined ? escapeHTML(String(jumlah)) : '') + '" oninput="recalcForm1771()">' +
-                '<button type="button" class="form1770-row-remove" onclick="document.getElementById(\'' + rowId + '\').remove(); recalcForm1771();">×</button>';
+                '<input type="text" inputmode="numeric" class="f1770-nilai" placeholder="Jumlah (Rp)" value="' + (jumlah !== undefined ? escapeHTML(String(jumlah)) : '') + '" data-action-event="input" data-action="recalcForm1771">' +
+                '<button type="button" class="form1770-row-remove" data-action-event="click" data-action="remove-form-row" data-action-row-id="' + rowId + '" data-action-recalculate="recalcForm1771">×</button>';
             document.getElementById('f1771-biayarincian-rows').appendChild(div);
             recalcForm1771();
         }
@@ -145,7 +145,7 @@
             div.innerHTML =
                 '<input type="text" class="f1770-jenis" placeholder="Nama Cabang" value="' + (nama ? escapeHTML(nama) : '') + '">' +
                 '<input type="text" class="f1770-jenis" placeholder="Alamat/Kota" value="' + (alamat ? escapeHTML(alamat) : '') + '">' +
-                '<button type="button" class="form1770-row-remove" onclick="document.getElementById(\'' + rowId + '\').remove(); recalcForm1771();">×</button>';
+                '<button type="button" class="form1770-row-remove" data-action-event="click" data-action="remove-form-row" data-action-row-id="' + rowId + '" data-action-recalculate="recalcForm1771">×</button>';
             document.getElementById('f1771-cabang-rows').appendChild(div);
             recalcForm1771();
         }
@@ -163,10 +163,10 @@
             div.id = rowId;
             div.innerHTML =
                 '<select class="f1770-w-lg">' + optionsHtml + '</select>' +
-                '<input type="text" inputmode="numeric" class="f1770-w-money f1770-dpp" placeholder="DPP (Rp)" value="' + (dpp !== undefined ? escapeHTML(String(dpp)) : '') + '" oninput="recalcForm1771()">' +
-                '<input type="text" inputmode="numeric" class="f1770-w-sm f1770-tarif" placeholder="Tarif %" value="' + (tarif !== undefined ? escapeHTML(String(tarif)) : '') + '" oninput="recalcForm1771()">' +
+                '<input type="text" inputmode="numeric" class="f1770-w-money f1770-dpp" placeholder="DPP (Rp)" value="' + (dpp !== undefined ? escapeHTML(String(dpp)) : '') + '" data-action-event="input" data-action="recalcForm1771">' +
+                '<input type="text" inputmode="numeric" class="f1770-w-sm f1770-tarif" placeholder="Tarif %" value="' + (tarif !== undefined ? escapeHTML(String(tarif)) : '') + '" data-action-event="input" data-action="recalcForm1771">' +
                 '<div class="f1770-computed-inline f1770-pphfinal-value">Rp 0</div>' +
-                '<button type="button" class="form1770-row-remove" onclick="document.getElementById(\'' + rowId + '\').remove(); recalcForm1771();">×</button>';
+                '<button type="button" class="form1770-row-remove" data-action-event="click" data-action="remove-form-row" data-action-row-id="' + rowId + '" data-action-recalculate="recalcForm1771">×</button>';
             document.getElementById('f1771-final-rows').appendChild(div);
             recalcForm1771();
         }
@@ -184,8 +184,8 @@
             div.id = rowId;
             div.innerHTML =
                 '<select class="f1770-w-lg">' + optionsHtml + '</select>' +
-                '<input type="text" inputmode="numeric" class="f1770-w-money f1770-nilai" placeholder="Jumlah (Rp)" value="' + (jumlah !== undefined ? escapeHTML(String(jumlah)) : '') + '" oninput="recalcForm1771()">' +
-                '<button type="button" class="form1770-row-remove" onclick="document.getElementById(\'' + rowId + '\').remove(); recalcForm1771();">×</button>';
+                '<input type="text" inputmode="numeric" class="f1770-w-money f1770-nilai" placeholder="Jumlah (Rp)" value="' + (jumlah !== undefined ? escapeHTML(String(jumlah)) : '') + '" data-action-event="input" data-action="recalcForm1771">' +
+                '<button type="button" class="form1770-row-remove" data-action-event="click" data-action="remove-form-row" data-action-row-id="' + rowId + '" data-action-recalculate="recalcForm1771">×</button>';
             document.getElementById('f1771-bukanobjek-rows').appendChild(div);
             recalcForm1771();
         }
@@ -201,7 +201,7 @@
                 '<input type="text" class="f1770-w-lg" placeholder="Nama Pemegang Saham" value="' + (nama ? escapeHTML(nama) : '') + '">' +
                 '<input type="text" class="f1770-w-md" placeholder="NPWP" value="' + (npwp ? escapeHTML(npwp) : '') + '">' +
                 '<input type="text" inputmode="numeric" class="f1770-w-sm" placeholder="% Saham" value="' + (persen !== undefined ? escapeHTML(String(persen)) : '') + '">' +
-                '<button type="button" class="form1770-row-remove" onclick="document.getElementById(\'' + rowId + '\').remove(); recalcForm1771();">×</button>';
+                '<button type="button" class="form1770-row-remove" data-action-event="click" data-action="remove-form-row" data-action-row-id="' + rowId + '" data-action-recalculate="recalcForm1771">×</button>';
             document.getElementById('f1771-pemegangsaham-rows').appendChild(div);
             recalcForm1771();
         }
@@ -220,7 +220,7 @@
             div.innerHTML =
                 '<input type="text" class="f1770-w-lg" placeholder="Nama" value="' + (nama ? escapeHTML(nama) : '') + '">' +
                 '<select class="f1770-w-md">' + optionsHtml + '</select>' +
-                '<button type="button" class="form1770-row-remove" onclick="document.getElementById(\'' + rowId + '\').remove(); recalcForm1771();">×</button>';
+                '<button type="button" class="form1770-row-remove" data-action-event="click" data-action="remove-form-row" data-action-row-id="' + rowId + '" data-action-recalculate="recalcForm1771">×</button>';
             document.getElementById('f1771-pengurus-rows').appendChild(div);
             recalcForm1771();
         }

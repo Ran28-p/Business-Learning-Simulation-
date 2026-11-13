@@ -33,8 +33,8 @@ export const SCORE_WEIGHTS = {
 const GRADE_TABLE = [
   { min: 90, grade: 'A',  label: 'Sempurna',   color: '#10b981' },
   { min: 80, grade: 'B+', label: 'Sangat Baik', color: '#34d399' },
-  { min: 70, grade: 'B',  label: 'Baik',        color: '#3b82f6' },
-  { min: 60, grade: 'C+', label: 'Cukup Baik',  color: '#60a5fa' },
+  { min: 70, grade: 'B',  label: 'Baik',        color: '#4f68c4' },
+  { min: 60, grade: 'C+', label: 'Cukup Baik',  color: '#e6b84d' },
   { min: 50, grade: 'C',  label: 'Cukup',       color: '#f59e0b' },
   { min: 40, grade: 'D',  label: 'Kurang',      color: '#f97316' },
   { min: 0,  grade: 'E',  label: 'Perlu Latihan', color: '#ef4444' }
@@ -524,19 +524,19 @@ export function renderAssessmentHTML(assessment) {
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; font-size:0.85rem;">
       <div style="background:var(--bg-primary); padding:10px; border-radius:8px; text-align:center;">
         <div style="font-weight:700; font-size:1.1rem;">${a.xpGained}</div>
-        <div style="color:var(--text-light);">XP Didapat</div>
+        <div class="u-text-light">XP Didapat</div>
       </div>
       <div style="background:var(--bg-primary); padding:10px; border-radius:8px; text-align:center;">
         <div style="font-weight:700; font-size:1.1rem;">Lv.${a.level}</div>
-        <div style="color:var(--text-light);">Level (Total XP: ${a.xp})</div>
+        <div class="u-text-light">Level (Total XP: ${a.xp})</div>
       </div>
       <div style="background:var(--bg-primary); padding:10px; border-radius:8px; text-align:center;">
         <div style="font-weight:700; font-size:1.1rem;">${a.accuracy}%</div>
-        <div style="color:var(--text-light);">Accuracy</div>
+        <div class="u-text-light">Accuracy</div>
       </div>
       <div style="background:var(--bg-primary); padding:10px; border-radius:8px; text-align:center;">
         <div style="font-weight:700; font-size:1.1rem;">${a.errorRate}%</div>
-        <div style="color:var(--text-light);">Error Rate</div>
+        <div class="u-text-light">Error Rate</div>
       </div>
     </div>
 
@@ -580,27 +580,27 @@ export function renderProgressSummaryHTML() {
     <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:12px; margin-bottom:20px;">
       <div class="stat-badge" style="flex-direction:column; text-align:center; padding:16px;">
         <div style="font-size:1.8rem; font-weight:800; color:${gradeInfo.color};">${p.averageScore}</div>
-        <div style="font-size:0.75rem;">Rata-rata Skor</div>
+        <div class="u-fs-75">Rata-rata Skor</div>
       </div>
       <div class="stat-badge" style="flex-direction:column; text-align:center; padding:16px;">
         <div style="font-size:1.8rem; font-weight:800; color:${gradeInfo.color};">${p.grade}</div>
-        <div style="font-size:0.75rem;">${p.gradeLabel}</div>
+        <div class="u-fs-75">${p.gradeLabel}</div>
       </div>
       <div class="stat-badge" style="flex-direction:column; text-align:center; padding:16px;">
         <div style="font-size:1.8rem; font-weight:800;">${p.xp}</div>
-        <div style="font-size:0.75rem;">Total XP</div>
+        <div class="u-fs-75">Total XP</div>
       </div>
       <div class="stat-badge" style="flex-direction:column; text-align:center; padding:16px;">
         <div style="font-size:1.8rem; font-weight:800;">Lv.${p.level}</div>
-        <div style="font-size:0.75rem;">Level</div>
+        <div class="u-fs-75">Level</div>
       </div>
       <div class="stat-badge" style="flex-direction:column; text-align:center; padding:16px;">
         <div style="font-size:1.8rem; font-weight:800;">${p.accuracy}%</div>
-        <div style="font-size:0.75rem;">Accuracy</div>
+        <div class="u-fs-75">Accuracy</div>
       </div>
       <div class="stat-badge" style="flex-direction:column; text-align:center; padding:16px;">
         <div style="font-size:1.8rem; font-weight:800;">${p.errorRate}%</div>
-        <div style="font-size:0.75rem;">Error Rate</div>
+        <div class="u-fs-75">Error Rate</div>
       </div>
     </div>
     <div style="margin-bottom:12px; font-size:0.85rem; color:var(--text-secondary);">

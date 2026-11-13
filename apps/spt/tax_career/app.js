@@ -48,7 +48,7 @@
       // hasil simulasi karier (skor/kasus selesai) bisa hilang tanpa peringatan.
       if (!_careerSaveFailWarned) {
         _careerSaveFailWarned = true;
-        alert('⚠️ Penyimpanan progres Tax Career gagal (penyimpanan browser penuh atau mode privat). Progres mungkin tidak tersimpan.');
+        BLSDialog.alert('⚠️ Penyimpanan progres Tax Career gagal (penyimpanan browser penuh atau mode privat). Progres mungkin tidak tersimpan.');
       }
     }
     return next;
@@ -69,7 +69,7 @@
     $$(".tc-screen").forEach((el) => {
       el.classList.toggle("active", el.dataset.screen === name);
     });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth') });
   }
 
   function formatRp(n) {
@@ -211,7 +211,7 @@
     const track = getTrack(trackId);
     const list = questionsFor(trackId);
     if (!track || !list.length) {
-      alert("Belum ada soal untuk modul ini.");
+      BLSDialog.alert("Belum ada soal untuk modul ini.");
       return;
     }
     state.trackId = trackId;
@@ -308,7 +308,7 @@
     if (state.locked) return;
     const selected = ($('input[name="tcAns"]:checked') || {}).value;
     if (!selected) {
-      alert("Pilih salah satu jawaban terlebih dahulu.");
+      BLSDialog.alert("Pilih salah satu jawaban terlebih dahulu.");
       return;
     }
     state.locked = true;

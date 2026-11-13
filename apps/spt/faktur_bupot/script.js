@@ -265,10 +265,14 @@ const BUPOT_OBJECTS = {
     { key: 'pph26', label: 'Penghasilan Wajib Pajak Luar Negeri (PPh Pasal 26)', rate: 0.20, dasar: 'Pasal 26 UU PPh (tanpa fasilitas P3B/tax treaty)' }
   ],
   pph22: [
-    { key: 'impor-api', label: 'Impor barang — punya Angka Pengenal Importir (API)', rate: 0.025, dasar: 'PMK 34/PMK.010/2017 jo. PMK 41/PMK.010/2022' },
-    { key: 'impor-nonapi', label: 'Impor barang — tanpa API', rate: 0.075, dasar: 'PMK 34/PMK.010/2017 jo. PMK 41/PMK.010/2022' },
-    { key: 'bendahara-pemerintah', label: 'Pembelian barang oleh Bendahara Pemerintah/BUMN', rate: 0.015, dasar: 'PMK 34/PMK.010/2017 jo. PMK 41/PMK.010/2022' },
-    { key: 'badan-industri-tertentu', label: 'Penjualan oleh badan usaha industri tertentu (semen, kertas, baja, otomotif)', rate: 0.003, dasar: 'PMK 34/PMK.010/2017 jo. PMK 41/PMK.010/2022' },
+    { key: 'impor-api', label: 'Impor barang umum — punya Angka Pengenal Importir (API)', rate: 0.025, dasar: 'PMK 51/2025 Pasal 3 (menggantikan PMK 34/PMK.010/2017 jo. PMK 41/2022)' },
+    { key: 'impor-nonapi', label: 'Impor barang umum — tanpa API', rate: 0.075, dasar: 'PMK 51/2025 Pasal 3 (menggantikan PMK 34/PMK.010/2017 jo. PMK 41/2022)' },
+    { key: 'bendahara-pemerintah', label: 'Pembelian barang oleh Bendahara Pemerintah/BUMN', rate: 0.015, dasar: 'PMK 51/2025 Pasal 3' },
+    { key: 'industri-semen', label: 'Penjualan hasil produksi industri semen ke distributor', rate: 0.0025, dasar: 'PMK 51/2025 Pasal 3' },
+    { key: 'industri-kertas', label: 'Penjualan hasil produksi industri kertas ke distributor', rate: 0.001, dasar: 'PMK 51/2025 Pasal 3' },
+    { key: 'industri-baja', label: 'Penjualan hasil produksi industri baja ke distributor', rate: 0.003, dasar: 'PMK 51/2025 Pasal 3' },
+    { key: 'industri-farmasi', label: 'Penjualan obat oleh industri farmasi ke distributor', rate: 0.003, dasar: 'PMK 51/2025 Pasal 3' },
+    { key: 'industri-otomotif', label: 'Penjualan kendaraan bermotor oleh industri otomotif ke distributor', rate: 0.0045, dasar: 'PMK 51/2025 Pasal 3' },
     { key: 'penjualan-barang-mewah', label: 'Penjualan barang tergolong sangat mewah', rate: 0.05, dasar: 'PMK 92/PMK.03/2019' }
   ],
   pph4ayat2: [

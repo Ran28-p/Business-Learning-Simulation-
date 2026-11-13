@@ -2,17 +2,19 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com wss://*.firebasedatabase.app wss://*.firebaseio.com; frame-src https://simulator-spt-db.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#060c1f" media="(prefers-color-scheme: dark)">
   <title>Portal Belajar — SPT Pajak · Akuntansi · Excel · SQL &amp; Power Query</title>
   <meta name="description" content="Satu portal untuk latihan SPT Pajak, Akuntansi, Rumus Excel, dan SQL &amp; Power Query." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>try{if(localStorage.getItem("portal_theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+  <link rel="stylesheet" href="./vendor/fonts/fonts.css">
+  <script src="./js/shared/theme-bootstrap.js"></script>
   <link rel="stylesheet" href="./css/design-system.css" />
   <link rel="stylesheet" href="./css/portal.css" />
   <link rel="stylesheet" href="./css/responsive-foundation.css" />
   <link rel="icon" href="./apps/spt/icons/favicon-32.png" />
+  <script src="./js/shared/bls-dialog.js" defer></script>
   <script src="./js/shared/theme.js"></script>
 </head>
 <body>
@@ -36,7 +38,7 @@
         </div>
       </div>
       <div class="hub-user">
-        <button type="button" class="icon-btn" id="btn-theme" aria-label="Ganti tema terang/gelap" aria-pressed="false" title="Ganti tema">
+        <button type="button" class="icon-btn" id="btn-theme" aria-label="Ganti tema terang/gelap" aria-pressed="false" data-tip="Ganti tema">
           <span aria-hidden="true" id="btn-theme-icon">🌙</span>
         </button>
         <div class="avatar" id="hub-user-avatar" aria-label="Profil Pengguna">?</div>
@@ -48,12 +50,20 @@
         <button type="button" class="ds-btn ds-btn--secondary" id="btn-logout" style="display:none">Keluar</button>
       </div>
     </header>
+    <nav class="hub-nav" aria-label="Bagian portal">
+      <a href="#hubTitle">Ringkasan</a>
+      <a href="#modulTitle">Modul</a>
+      <a href="#recentTitle">Aktivitas</a>
+      <a href="#progressTitle">Progres</a>
+      <a href="#analyticsTitle">Analitik</a>
+      <a href="#privacyTitle">Privasi</a>
+    </nav>
 
     <!-- Inline login modal -->
     <div class="ds-dialog" id="loginModal">
       <div class="ds-dialog__backdrop" id="loginBackdrop"></div>
       <div class="ds-dialog__card">
-        <h3>Masuk dengan Email</h3>
+        <h3 aria-level="2">Masuk dengan Email</h3>
         <p>Kami akan mengirimkan link login ke email Anda — tidak perlu password.</p>
         <div class="field">
           <label for="login-email">Email</label>
@@ -75,7 +85,7 @@
     <div class="ds-dialog" id="importModal" role="dialog" aria-modal="true" aria-labelledby="importTitle">
       <div class="ds-dialog__backdrop" id="importBackdrop"></div>
       <div class="ds-dialog__card import-card">
-        <h3 id="importTitle">Pulihkan Progres</h3>
+        <h3 id="importTitle" aria-level="2">Pulihkan Progres</h3>
         <p id="importIntro"></p>
         <div id="importList" class="import-list"></div>
         <fieldset class="import-mode" id="importModeBox">
@@ -92,7 +102,12 @@
     </div>
 
     <main class="hub-main" id="hub-content" tabindex="-1">
-      <section class="hub-intro" aria-labelledby="hubTitle">
+      <div class="resume-banner" id="resumeBanner">
+        <div class="resume-banner__text">Lanjutkan sesi terakhir: <strong id="resumeBannerLabel">—</strong></div>
+        <button type="button" class="ds-btn ds-btn--primary" id="resumeBannerBtn">Lanjutkan <span aria-hidden="true">→</span></button>
+      </div>
+
+      <section class="hub-intro" aria-labelledby="hubTitle" data-reveal>
         <div>
           <p class="eyebrow">Pusat belajar</p>
           <h2 id="hubTitle">Belajar lebih siap untuk dunia profesional</h2>
@@ -101,25 +116,21 @@
         <div class="progress-totals" id="progressTotals" aria-live="polite"></div>
       </section>
 
-      <div class="resume-banner" id="resumeBanner">
-        <div class="resume-banner__text">Lanjutkan sesi terakhir: <strong id="resumeBannerLabel">—</strong></div>
-        <button type="button" class="ds-btn ds-btn--primary" id="resumeBannerBtn">Lanjutkan <span aria-hidden="true">→</span></button>
-      </div>
-
-      <a class="gh-banner" href="./apps/game-hub/index.html" id="ghBanner" aria-labelledby="ghBannerTitle">
-        <span class="gh-banner__icon" aria-hidden="true">🎮</span>
-        <span class="gh-banner__text">
-          <span class="gh-banner__eyebrow">Game Hub</span>
-          <strong id="ghBannerTitle">Kuis Langsung</strong>
-          <span class="gh-banner__stats">Guru memilih tema, soal dibuat otomatis, siswa masuk dengan kode ruang. Peringkat real-time.</span>
-        </span>
-        <span class="gh-banner__cta">Buka Game Hub <span aria-hidden="true">→</span></span>
-      </a>
+      <section class="start-guide" id="startGuide" aria-labelledby="startGuideTitle" hidden>
+        <h2 class="section-title" id="startGuideTitle">Baru mulai? Pilih sesuai tujuan Anda</h2>
+        <p class="start-guide__lead">Belum ada progres di perangkat ini. Tiap pilihan langsung membuka modulnya; Anda bisa pindah kapan saja.</p>
+        <ul class="start-guide__list">
+          <li><a class="start-guide__item" href="./apps/spt/index.html"><strong>Paham pajak dan mengisi SPT</strong><span>Simulator SPT Pajak</span></a></li>
+          <li><a class="start-guide__item" href="./apps/accounting/index.html"><strong>Memahami pencatatan dan laporan keuangan</strong><span>Accounting Simulator</span></a></li>
+          <li><a class="start-guide__item" href="./apps/excel/index.html"><strong>Cepat memakai rumus dan spreadsheet</strong><span>Excel Formula Practice</span></a></li>
+          <li><a class="start-guide__item" href="./apps/sql-pq/index.html"><strong>Mengolah dan menganalisis data</strong><span>SQL &amp; Power Query</span></a></li>
+        </ul>
+      </section>
 
       <section aria-labelledby="modulTitle">
         <h2 class="section-title" id="modulTitle">Modul belajar</h2>
         <div class="module-grid">
-        <button type="button" class="module-card ds-mod-spt mod-spt" data-module="./apps/spt/index.html" data-mod-id="spt">
+        <button type="button" class="module-card ds-mod-spt mod-spt" data-reveal data-module="./apps/spt/index.html" data-mod-id="spt">
           <span class="module-card__head">
             <span class="icon" aria-hidden="true">🧾</span>
             <span class="module-card__status" data-progress-for="spt">Belum dimulai</span>
@@ -129,7 +140,7 @@
           <span class="tags"><span class="tag">PPh Badan</span><span class="tag">Formulir 1771</span><span class="tag">Kuis Pajak</span></span>
           <span class="cta">Buka Simulator SPT <span aria-hidden="true">→</span></span>
         </button>
-        <button type="button" class="module-card ds-mod-accounting mod-accounting" data-module="./apps/accounting/index.html" data-mod-id="accounting">
+        <button type="button" class="module-card ds-mod-accounting mod-accounting" data-reveal data-module="./apps/accounting/index.html" data-mod-id="accounting">
           <span class="module-card__head">
             <span class="icon" aria-hidden="true">📊</span>
             <span class="module-card__status" data-progress-for="accounting">Belum dimulai</span>
@@ -139,7 +150,7 @@
           <span class="tags"><span class="tag">Jurnal</span><span class="tag">Laporan Keuangan</span><span class="tag">PPN &amp; Invoice</span></span>
           <span class="cta">Buka Accounting <span aria-hidden="true">→</span></span>
         </button>
-        <button type="button" class="module-card ds-mod-excel mod-excel" data-module="./apps/excel/index.html" data-mod-id="excel">
+        <button type="button" class="module-card ds-mod-excel mod-excel" data-reveal data-module="./apps/excel/index.html" data-mod-id="excel">
           <span class="module-card__head">
             <span class="icon" aria-hidden="true">📈</span>
             <span class="module-card__status" data-progress-for="excel">Belum dimulai</span>
@@ -149,7 +160,7 @@
           <span class="tags"><span class="tag">Level 1–2</span><span class="tag">Dataset Penjualan</span><span class="tag">XP &amp; Badge</span></span>
           <span class="cta">Buka Excel Practice <span aria-hidden="true">→</span></span>
         </button>
-        <button type="button" class="module-card ds-mod-sqlpq mod-sqlpq" data-module="./apps/sql-pq/index.html" data-mod-id="sqlpq">
+        <button type="button" class="module-card ds-mod-sqlpq mod-sqlpq" data-reveal data-module="./apps/sql-pq/index.html" data-mod-id="sqlpq">
           <span class="module-card__head">
             <span class="icon" aria-hidden="true">🗄️</span>
             <span class="module-card__status" data-progress-for="sqlpq">Belum dimulai</span>
@@ -161,6 +172,16 @@
         </button>
         </div>
       </section>
+
+      <a class="gh-banner" href="./apps/game-hub/index.html" id="ghBanner" aria-labelledby="ghBannerTitle">
+        <span class="gh-banner__icon" aria-hidden="true">🎮</span>
+        <span class="gh-banner__text">
+          <span class="gh-banner__eyebrow">Game Hub</span>
+          <strong id="ghBannerTitle">Kuis Langsung</strong>
+          <span class="gh-banner__stats">Guru memilih tema, soal dibuat otomatis, siswa masuk dengan kode ruang. Peringkat real-time.</span>
+        </span>
+        <span class="gh-banner__cta">Buka Game Hub <span aria-hidden="true">→</span></span>
+      </a>
 
       <div class="hub-columns">
         <section class="ds-card panel" aria-labelledby="recentTitle">
@@ -213,7 +234,7 @@
         </p>
       </section>
 
-      <section class="ds-card panel analytics-panel" id="analyticsPanel" aria-labelledby="analyticsTitle">
+      <section data-reveal class="ds-card panel analytics-panel" id="analyticsPanel" aria-labelledby="analyticsTitle">
         <div class="progress-head">
           <div>
             <h2 class="section-title" id="analyticsTitle">Analitik belajar</h2>
@@ -245,7 +266,19 @@
         </div>
       </section>
 
-      <p class="hub-footer">Portal Belajar · Berjalan di browser · Data modul lokal per aplikasi</p>
+      <section class="ds-card panel privacy-panel" aria-labelledby="privacyTitle">
+        <div>
+          <h2 class="section-title" id="privacyTitle">Privasi dan data saya</h2>
+          <p>Data belajar disimpan di browser ini. Saat masuk, progres juga disimpan di cloud agar bisa dipakai lintas perangkat.</p>
+          <p><a href="./privacy.html">Baca kebijakan privasi</a>. Data ruang Kuis Langsung dikelola terpisah.</p>
+        </div>
+        <div class="privacy-actions">
+          <button type="button" class="ds-btn ds-btn--secondary" id="btn-delete-data">Hapus data saya</button>
+          <p id="delete-data-feedback" class="feedback" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <p class="hub-footer">Portal Belajar · Berjalan di browser · <a href="./privacy.html">Kebijakan privasi</a></p>
     </main>
   </section>
 
@@ -255,6 +288,9 @@
   <script src="./js/shared/firebase-config.js"></script>
   <script src="./js/auth.js"></script>
   <script src="./js/portal.js"></script>
+  <script src="./js/shared/motion.js"></script>
+  <script src="./js/shared/hub-nav.js"></script>
+  <script src="./js/shared/dialog-a11y.js"></script>
   <script src="./js/shared/paper-config.js"></script>
   <script src="./js/shared/pdf-export.js"></script>
   <script src="./js/shared/progress-aggregator.js"></script>
@@ -263,15 +299,6 @@
   <script src="./js/portal-analytics.js"></script>
   <script src="./js/shared/cloud-sync.js"></script>
 
-  <!-- PWA: daftarkan service worker (gratis, agar hub bisa dibuka offline) -->
-  <script>
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function() {
-            navigator.serviceWorker.register('sw.js').catch(function(err) {
-                console.warn('Service worker gagal didaftarkan (portal tetap jalan normal seperti web biasa):', err);
-            });
-        });
-    }
-  </script>
+  <script src="./js/shared/sw-register.js"></script>
 </body>
 </html>

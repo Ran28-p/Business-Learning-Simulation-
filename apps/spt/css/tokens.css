@@ -3,7 +3,7 @@
    ==========================================================================
    Sebelumnya setiap sub-modul (dashboard, modul_pajak, tax_career,
    faktur_bupot) mendefinisikan nilai warna --primary sendiri-sendiri secara
-   independen, dan nilainya sempat berbeda-beda (#0b5cab vs #004b87) tanpa
+   independen, dan nilainya sempat berbeda-beda (#172a66 vs #172a66) tanpa
    ada yang sadar. File ini adalah SATU-SATUNYA tempat nilai warna kanonis
    didefinisikan; setiap style.css modul lain hanya boleh MEREFERENSIKAN
    variabel --sp-* di sini via var(), tidak boleh menulis ulang nilai hex.
@@ -17,30 +17,30 @@
    tetap keputusan desain per-modul dan sengaja tidak disentuh.
    ========================================================================== */
 :root{
-  --sp-primary:#0b5cab;
-  --sp-primary-hover:#084480;
-  --sp-primary-soft:#eff6ff;
+  --sp-primary:#172a66;
+  --sp-primary-hover:#0e1c4a;
+  --sp-primary-soft:#eceff8;
   --sp-secondary:#f59e0b;
-  --sp-bg:#f8fafc;
-  --sp-card:#ffffff;
-  --sp-text:#0f172a;
-  --sp-muted:#64748b;
-  --sp-border:#e2e8f0;
+  --sp-bg:#f7f4ed;
+  --sp-card:#fdfcf9;
+  --sp-text:#0b1432;
+  --sp-muted:#5b627f;
+  --sp-border:#e2dccb;
   --sp-success:#10b981;
   --sp-danger:#ef4444;
   --sp-warning:#f59e0b;
 }
 [data-theme="dark"]{
-  --sp-primary:#60a5fa;
-  --sp-primary-hover:#93c5fd;
-  --sp-primary-soft:rgba(96,165,250,0.1);
-  --sp-secondary:#fbbf24;
-  --sp-bg:#0f172a;
-  --sp-card:#1e293b;
-  --sp-text:#f1f5f9;
-  --sp-muted:#94a3b8;
-  --sp-border:#334155;
+  --sp-primary:#e6b84d;
+  --sp-primary-hover:#e6bf63;
+  --sp-primary-soft:rgba(230,184,77,0.1);
+  --sp-secondary:#e9b949;
+  --sp-bg:#0b1432;
+  --sp-card:#101b40;
+  --sp-text:#f1ede3;
+  --sp-muted:#9aa2bf;
+  --sp-border:#2a3562;
   --sp-success:#34d399;
   --sp-danger:#f87171;
-  --sp-warning:#fbbf24;
+  --sp-warning:#e9b949;
 }

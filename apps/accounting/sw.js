@@ -4,23 +4,28 @@
 // lain yang diminta (css/js/data) — jadi tidak perlu daftar file manual yang
 // gampang basi tiap kali ada file baru ditambahkan.
 
-const CACHE_NAME = 'sim-accounting-shell-v13d-cloudsync'; // bumped: redesign UI (design-system.css, ds-modules.css)
+const CACHE_NAME = 'sim-accounting-shell-v23-ui-r151'; // bumped: update shared cloud-sync deletion flow
 
 const APP_SHELL_LOCAL = [
     './',
-    './index.html'
+    './index.html',
+    './css/styles.css',
+    '../../vendor/fonts/fonts.css',
+    '../../vendor/fonts/inter-latin-ext.woff2',
+    '../../vendor/fonts/inter-latin.woff2',
+    '../../vendor/fonts/jetbrains-mono-latin-ext.woff2',
+    '../../vendor/fonts/jetbrains-mono-latin.woff2',
+    '../../vendor/introjs/intro.min.js',
+    '../../vendor/introjs/introjs.min.css',
+    './js/main.js',
+    './data/knowledge-accounting.js',
+    '../../js/shared/bls-dialog.js',
+    '../../js/shared/a11y-tables.js',
+    '../../js/shared/theme.js',
+    '../../js/shared/knowledge-button.js',
+    '../../js/shared/sw-register.js',
+    './js/presentation/cycle-stepper.js'
 ];
-
-// CDN eksternal yang MASIH dipakai modul ini untuk fitur non-kritis
-// (intro.js onboarding tour) — TIDAK di-cache/di-intercept oleh SW ini,
-// biarkan browser yang urus (browser HTTP cache biasa). Fitur kritis
-// (PDF/export) TIDAK lagi bergantung pada CDN: html2pdf sekarang dimuat
-// dari js/shared/pdf-export.js -> vendor/html2pdf/ (same-origin), jadi
-// otomatis ikut ter-cache oleh strategi cache-as-you-go di bawah.
-// (canvas-confetti/cdn.jsdelivr.net sebelumnya juga di sini, tapi library-nya
-// ternyata tidak pernah dipanggil di kodebase — <script> tag-nya sudah
-// dihapus dari index.html, jadi host itu juga dibuang dari daftar ini.)
-const noTouchHosts = ['cdnjs.cloudflare.com'];
 
 self.addEventListener('install', (event) => {
     self.skipWaiting();
@@ -41,10 +46,6 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
     const url = new URL(event.request.url);
-
-    if (noTouchHosts.some((h) => url.hostname.includes(h))) {
-        return;
-    }
 
     const isOwnOrigin = url.origin === self.location.origin;
     if (event.request.method !== 'GET' || !isOwnOrigin) {

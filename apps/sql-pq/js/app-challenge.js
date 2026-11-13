@@ -196,7 +196,7 @@
       pill.classList.add("engine-status--err");
       pill.style.cursor = "pointer";
       pill.onclick = () => { pill.onclick = null; pill.classList.remove("engine-status--err"); bootSqlEngine(); };
-      UI.toast("Gagal memuat SQL engine (lokal maupun CDN). Periksa koneksi internet Anda, atau klik status di kanan atas untuk coba lagi.", "err");
+      UI.toast("Gagal memuat SQL engine lokal: " + e.message + ". Periksa berkas aplikasi, lalu klik status di kanan atas untuk coba lagi.", "err");
     }
   }
 

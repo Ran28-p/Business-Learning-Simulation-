@@ -30,6 +30,10 @@
 #         Juga: tests/test-knowledge-schema.mjs + scripts/check-knowledge.mjs — skema materi
 #         Knowledge Base (sumber/tinjau), ratchet cakupan sumber (tidak boleh turun, subbab baru
 #         wajib bersumber), dan laporan kedalaman pembahasan soal.
+#       Job "lint" kini juga menjalankan scripts/check-csp.mjs (CSP <meta> tiap halaman pas dengan kebutuhannya,
+#         tanpa 'unsafe-eval') dan scripts/check-privacy.mjs (tanpa pelacak/cookie/permintaan luar tak terdaftar).
+#         Job "e2e" menjalankan e2e/csp.spec.mjs: tidak ada pelanggaran CSP saat 13 halaman dibuka.
+#       Lighthouse (aksesibilitas/performa) ada di workflow terpisah: lighthouse.yml. Rujukan: docs/CI-DAN-KUALITAS.md.
 # CD  : auto-deploy seluruh isi repo (situs statis) ke GitHub Pages saat
 #       push ke branch main. Tidak menyentuh apapun kalau salah satu job test
 #       ATAU "lint" gagal — jadi update modul manapun tetap divalidasi dulu
@@ -48,8 +52,9 @@ permissions:
   pages: write
   id-token: write
 
+# Per cabang/PR: run PR tidak lagi membatalkan run main yang sedang jalan. Deploy punya antrean sendiri (lihat job deploy).
 concurrency:
-  group: pages
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -133,7 +138,7 @@ jobs:
         run: node tests/test-gamehub-audio.mjs
 
       - name: Run test suite (UI Kuis Langsung di jsdom — guru & siswa dua jendela, mode lokal)
-        run: npm install --no-save jsdom && node tests/test-livequiz-ui.mjs
+        run: npm install --no-save jsdom && node tests/test-livequiz-ui.mjs && node tests/test-a11y-forms.mjs && node tests/test-bls-dialog.mjs && node tests/test-portal-structure.mjs && node tests/test-ui-helpers.mjs && node tests/test-pengajar-ui.mjs && node tests/test-portal-startguide.mjs
 
       - name: Run test suite (inti sinkron cloud — merge tiga arah, dua perangkat, data cloud tak tepercaya)
         run: node tests/test-cloudsync.mjs && node tests/test-cloudsync-queue.mjs
@@ -185,7 +190,10 @@ jobs:
           node-version: '24'
 
       - name: Cek syntax, JSON, dan link patah di semua modul
-        run: node scripts/ci-lint.mjs
+        run: node scripts/ci-lint.mjs && node scripts/check-colors.mjs && node scripts/check-motion.mjs && node scripts/check-sw.mjs && node scripts/check-scripts.mjs && node scripts/check-csp.mjs && node scripts/check-privacy.mjs
+
+      - name: Test penjaga CSP dan privasi (dengan fixture, penjaga harus GAGAL untuk tiap pelanggaran)
+        run: node tests/test-csp-privacy-guards.mjs
 
       - name: Cek Firebase Rules (tidak ada akses publik, skema sinkron dengan app)
         run: node scripts/check-firebase-rules.mjs
@@ -213,6 +221,9 @@ jobs:
 
   deploy:
     name: Deploy to GitHub Pages
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     needs: [test-excel, test-spt, test-accounting, test-sql-pq, test-portal, e2e, lint]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest

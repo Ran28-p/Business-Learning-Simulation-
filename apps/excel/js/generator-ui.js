@@ -27,17 +27,43 @@ function downloadBuffer(buffer, fileName) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function requireWriter() {
-  if (typeof ExcelJS === 'undefined' || typeof window.ExerciseWorkbookExport === 'undefined') {
-    alert('Engine export belum siap dimuat. Coba muat ulang halaman (Ctrl+Shift+R).');
-    return null;
+let excelJsLoad = null;
+
+function loadExcelJS() {
+  if (window.ExcelJS) return Promise.resolve();
+  if (excelJsLoad) return excelJsLoad;
+
+  excelJsLoad = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = './vendor/exceljs/exceljs.min.js';
+    script.async = false;
+    script.onload = () => {
+      if (!window.ExcelJS) {
+        excelJsLoad = null;
+        reject(new Error('ExcelJS gagal dimuat.'));
+        return;
+      }
+      resolve();
+    };
+    script.onerror = () => {
+      script.remove();
+      excelJsLoad = null;
+      reject(new Error('ExcelJS gagal dimuat. Hubungkan internet jika pustaka belum pernah diunduh, lalu coba lagi.'));
+    };
+    document.head.appendChild(script);
+  });
+  return excelJsLoad;
+}
+
+async function requireWriter() {
+  if (typeof window.ExerciseWorkbookExport === 'undefined') {
+    throw new Error('Modul export workbook belum siap.');
   }
+  await loadExcelJS();
   return window.ExerciseWorkbookExport;
 }
 
 async function onGenerateDataset() {
-  const writer = requireWriter();
-  if (!writer) return;
   const materi = document.getElementById('egMateri').value;
   const entry = EXERCISE_MATERI_GENERATORS[materi];
   if (!entry) return;
@@ -45,32 +71,32 @@ async function onGenerateDataset() {
   const btn = document.getElementById('btnGenerateDatasetXlsx');
   btn.disabled = true;
   try {
+    const writer = await requireWriter();
     const dataset = entry.generate({ count: 30 });
     const buffer = await writer.renderDatasetOnlyWorkbook(dataset, entry.label);
     downloadBuffer(buffer, `dataset-${materi}.xlsx`);
   } catch (err) {
     console.error(err);
-    alert('Gagal membuat dataset: ' + (err?.message || 'kesalahan tidak diketahui'));
+    BLSDialog.alert('Gagal membuat dataset: ' + (err?.message || 'kesalahan tidak diketahui'));
   } finally {
     btn.disabled = false;
   }
 }
 
 async function onGenerateExercise() {
-  const writer = requireWriter();
-  if (!writer) return;
   const level = document.getElementById('egLevel').value;
   const materi = document.getElementById('egMateri').value;
 
   const btn = document.getElementById('btnGenerateExerciseXlsx');
   btn.disabled = true;
   try {
+    const writer = await requireWriter();
     const spec = buildExerciseSpec({ materi, level, rowCount: 15 });
     const buffer = await writer.renderExerciseWorkbook(spec);
     downloadBuffer(buffer, `latihan-excel-${level}-${materi}.xlsx`);
   } catch (err) {
     console.error(err);
-    alert('Gagal membuat workbook latihan: ' + (err?.message || 'kesalahan tidak diketahui'));
+    BLSDialog.alert('Gagal membuat workbook latihan: ' + (err?.message || 'kesalahan tidak diketahui'));
   } finally {
     btn.disabled = false;
   }

@@ -45,12 +45,12 @@ export function handleAddVatRate() {
   showToast('✅ Tarif PPN baru ditambahkan.');
 }
 
-export function handleDeleteVatRate(id) {
+export async function handleDeleteVatRate(id) {
   if (getVatRates().length <= 1) {
     showModal('Tidak Dapat Dihapus', 'Minimal harus ada satu tarif PPN yang tersimpan.');
     return;
   }
-  if (!confirm('Hapus tarif PPN ini?')) return;
+  if (!await BLSDialog.confirm('Hapus tarif PPN ini?')) return;
   deleteVatRate(id);
   renderVatRateTable();
 }
@@ -97,7 +97,7 @@ export async function handleImportFile(e) {
 }
 
 export async function handleResetAllData() {
-  const confirmed = confirm(
+  const confirmed = await BLSDialog.confirm(
     'Reset akan menghapus SELURUH data aplikasi (progres latihan, master data, invoice, pembelian, jurnal, dan pengaturan). Tindakan ini tidak dapat dibatalkan. Lanjutkan?'
   );
   if (!confirmed) return;

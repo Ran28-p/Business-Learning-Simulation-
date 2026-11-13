@@ -8,7 +8,7 @@ window.TAX_CAREER_TRACKS = [
     title: "Tax Compliance",
     subtitle: "Kepatuhan administratif & pelaporan rutin",
     icon: "📋",
-    color: "#004b87",
+    color: "#172a66",
     linkSpt: {
       label: "Lanjut ke Simulator SPT / Modul Pajak",
       href: "../modul_pajak/index.html",
@@ -78,7 +78,7 @@ window.TAX_CAREER_TRACKS = [
     title: "Tax Consultant",
     subtitle: "Analisis kasus klien & rekomendasi",
     icon: "💼",
-    color: "#6a1b9a",
+    color: "#946000",
     linkSpt: {
       label: "Kembali ke SIM-SPT untuk uji kasus formulir",
       href: "../index.html",
@@ -108,7 +108,7 @@ window.TAX_CAREER_TRACKS = [
     title: "Tax Planner",
     subtitle: "Perencanaan pajak legal & efisiensi",
     icon: "🧭",
-    color: "#e65100",
+    color: "#b45309",
     linkSpt: {
       label: "Cek dampak perencanaan ke SPT Tahunan",
       href: "../formulir_spt/1771_induk.html",
@@ -168,7 +168,7 @@ window.TAX_CAREER_TRACKS = [
     title: "Tax Manager / Supervisor",
     subtitle: "Prioritas, review staf, dan manajemen risiko",
     icon: "👔",
-    color: "#00695c",
+    color: "#2f4fa3",
     linkSpt: {
       label: "Pantau alur kepatuhan di SIM-SPT",
       href: "../index.html",

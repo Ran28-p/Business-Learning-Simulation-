@@ -198,15 +198,15 @@ function renderAnswerRow(tx) {
         ${tx.deskripsi}
         ${note}
       </td>
-      <td style="text-align:right;">${masukUnit}</td>
-      <td style="text-align:right;">${masukHarga}</td>
-      <td style="text-align:right;">${masukJumlah}</td>
-      <td style="text-align:right;">${keluarUnit}</td>
-      <td style="text-align:right;">${keluarHarga}</td>
-      <td style="text-align:right;">${keluarJumlah}</td>
-      <td style="text-align:right; font-weight:600;">${formatNumber(totalQty)}</td>
-      <td style="text-align:right;">${totalQty > 0 ? formatNumber(avgUnit) : '-'}</td>
-      <td style="text-align:right; font-weight:600;">${formatNumber(totalValue)}</td>
+      <td class="u-text-right">${masukUnit}</td>
+      <td class="u-text-right">${masukHarga}</td>
+      <td class="u-text-right">${masukJumlah}</td>
+      <td class="u-text-right">${keluarUnit}</td>
+      <td class="u-text-right">${keluarHarga}</td>
+      <td class="u-text-right">${keluarJumlah}</td>
+      <td class="u-text-right u-fw-600">${formatNumber(totalQty)}</td>
+      <td class="u-text-right">${totalQty > 0 ? formatNumber(avgUnit) : '-'}</td>
+      <td class="u-text-right u-fw-600">${formatNumber(totalValue)}</td>
     </tr>`;
 }
 
@@ -265,22 +265,22 @@ function renderJawabanMode(container, movements, examLocked) {
       <table>
         <thead>
           <tr>
-            <th rowspan="2" style="vertical-align:bottom;">Tanggal</th>
-            <th rowspan="2" style="vertical-align:bottom;">Keterangan</th>
-            <th colspan="3" style="text-align:center;">Masuk</th>
-            <th colspan="3" style="text-align:center;">Keluar</th>
-            <th colspan="3" style="text-align:center;">Saldo</th>
+            <th class="u-va-bottom" rowspan="2">Tanggal</th>
+            <th class="u-va-bottom" rowspan="2">Keterangan</th>
+            <th class="u-text-center" colspan="3">Masuk</th>
+            <th class="u-text-center" colspan="3">Keluar</th>
+            <th class="u-text-center" colspan="3">Saldo</th>
           </tr>
           <tr>
-            <th style="text-align:right;">Unit</th>
-            <th style="text-align:right;">Harga/Unit</th>
-            <th style="text-align:right;">Jumlah (Rp)</th>
-            <th style="text-align:right;">Unit</th>
-            <th style="text-align:right;">Harga/Unit</th>
-            <th style="text-align:right;">Jumlah (Rp)</th>
-            <th style="text-align:right;">Unit</th>
-            <th style="text-align:right;">Harga/Unit</th>
-            <th style="text-align:right;">Jumlah (Rp)</th>
+            <th class="u-text-right">Unit</th>
+            <th class="u-text-right">Harga/Unit</th>
+            <th class="u-text-right">Jumlah (Rp)</th>
+            <th class="u-text-right">Unit</th>
+            <th class="u-text-right">Harga/Unit</th>
+            <th class="u-text-right">Jumlah (Rp)</th>
+            <th class="u-text-right">Unit</th>
+            <th class="u-text-right">Harga/Unit</th>
+            <th class="u-text-right">Jumlah (Rp)</th>
           </tr>
         </thead>
         <tbody>${rows}</tbody>
@@ -301,7 +301,7 @@ function renderLatihanRow(tx, idx) {
   const isGraded = !isInbound(m.type);
 
   let masukUnit = '', masukHarga = '', masukJumlah = '';
-  let keluarUnit = '', keluarCell = '<span style="color:var(--text-light);">–</span>';
+  let keluarUnit = '', keluarCell = '<span class="u-text-light">–</span>';
 
   if (isInbound(m.type)) {
     masukUnit = formatNumber(m.qty);
@@ -322,11 +322,11 @@ function renderLatihanRow(tx, idx) {
         ${tx.deskripsi}
         <div data-inv-feedback="${idx}"></div>
       </td>
-      <td style="text-align:right;">${masukUnit}</td>
-      <td style="text-align:right;">${masukHarga}</td>
-      <td style="text-align:right;">${masukJumlah}</td>
-      <td style="text-align:right;">${keluarUnit}</td>
-      <td style="text-align:right;">${isGraded ? keluarCell : ''}</td>
+      <td class="u-text-right">${masukUnit}</td>
+      <td class="u-text-right">${masukHarga}</td>
+      <td class="u-text-right">${masukJumlah}</td>
+      <td class="u-text-right">${keluarUnit}</td>
+      <td class="u-text-right">${isGraded ? keluarCell : ''}</td>
     </tr>`;
 }
 
@@ -348,23 +348,23 @@ function renderLatihanMode(container, movements) {
       <table>
         <thead>
           <tr>
-            <th rowspan="2" style="vertical-align:bottom;">Tanggal</th>
-            <th rowspan="2" style="vertical-align:bottom;">Keterangan</th>
-            <th colspan="3" style="text-align:center;">Masuk (diketahui)</th>
-            <th colspan="2" style="text-align:center;">Keluar / Retur — isi HPP-nya</th>
+            <th class="u-va-bottom" rowspan="2">Tanggal</th>
+            <th class="u-va-bottom" rowspan="2">Keterangan</th>
+            <th class="u-text-center" colspan="3">Masuk (diketahui)</th>
+            <th class="u-text-center" colspan="2">Keluar / Retur — isi HPP-nya</th>
           </tr>
           <tr>
-            <th style="text-align:right;">Unit</th>
-            <th style="text-align:right;">Harga/Unit</th>
-            <th style="text-align:right;">Jumlah (Rp)</th>
-            <th style="text-align:right;">Unit</th>
-            <th style="text-align:right;">Jumlah (Rp)</th>
+            <th class="u-text-right">Unit</th>
+            <th class="u-text-right">Harga/Unit</th>
+            <th class="u-text-right">Jumlah (Rp)</th>
+            <th class="u-text-right">Unit</th>
+            <th class="u-text-right">Jumlah (Rp)</th>
           </tr>
         </thead>
         <tbody>${rows}</tbody>
       </table>
     </div>
-    <div id="invCardResultBanner" style="margin-top:16px;"></div>
+    <div class="u-mt-16" id="invCardResultBanner"></div>
     <div style="margin-top:16px; display:flex; gap:8px;">
       <button type="button" class="btn btn-success" data-inv-check="1" ${gradedCount === 0 ? 'disabled' : ''}>✅ Cek Jawaban</button>
       <button type="button" class="btn btn-danger btn-sm" data-inv-reset="1">↺ Coba Lagi</button>
@@ -446,7 +446,7 @@ function bindLatihanEvents(container, movements) {
 /* ───────────────────────── Mode: Bandingkan Metode ───────────────────────── */
 
 function formatDiff(diff) {
-  if (diff === 0) return '<span style="color:var(--text-light);">—</span>';
+  if (diff === 0) return '<span class="u-text-light">—</span>';
   const sign = diff > 0 ? '+' : '−';
   const color = diff > 0 ? 'var(--danger)' : 'var(--success)';
   return `<span style="color:${color}; font-weight:600;">${sign} Rp ${formatNumber(Math.abs(diff))}</span>`;
@@ -467,10 +467,10 @@ function renderComparisonRow(tx) {
         <span class="badge-pill ${badge.cls}" style="margin-right:8px;">${badge.label}</span>
         ${tx.deskripsi}
       </td>
-      <td style="text-align:right;">${formatNumber(m.qty)}</td>
-      <td style="text-align:right; font-weight:600;">${formatNumber(primaryVal)}</td>
-      <td style="text-align:right; font-weight:600;">${formatNumber(altVal)}</td>
-      <td style="text-align:right;">${formatDiff(diff)}</td>
+      <td class="u-text-right">${formatNumber(m.qty)}</td>
+      <td class="u-text-right u-fw-600">${formatNumber(primaryVal)}</td>
+      <td class="u-text-right u-fw-600">${formatNumber(altVal)}</td>
+      <td class="u-text-right">${formatDiff(diff)}</td>
     </tr>`;
 }
 
@@ -549,10 +549,10 @@ function renderComparisonMode(container, movements) {
           <tr>
             <th>Tanggal</th>
             <th>Keterangan</th>
-            <th style="text-align:right;">Unit</th>
-            <th style="text-align:right;">HPP — ${method}</th>
-            <th style="text-align:right;">HPP — ${altMethod}</th>
-            <th style="text-align:right;">Selisih</th>
+            <th class="u-text-right">Unit</th>
+            <th class="u-text-right">HPP — ${method}</th>
+            <th class="u-text-right">HPP — ${altMethod}</th>
+            <th class="u-text-right">Selisih</th>
           </tr>
         </thead>
         <tbody>${rows}</tbody>
@@ -613,7 +613,7 @@ export function renderInventoryCardPage() {
   if (!allMovements.length) {
     currentMode = 'jawaban';
     currentTrack = null;
-    container.innerHTML = `<p style="color:var(--text-light);">${BELUM_ADA_MSG}</p>`;
+    container.innerHTML = `<p class="u-text-light">${BELUM_ADA_MSG}</p>`;
     return;
   }
 

@@ -7,6 +7,36 @@
 
   const SESSION_KEY = "unified_portal_session";
   const EMAIL_KEY = "emailForSignIn";
+  const LOCAL_DATA_KEYS = [
+    "cloudsync_v1", "cloudsync_device_v1", "emailForSignIn", "portal_display_name",
+    "spt_pending_email", "spt_pending_name", "excel_question_history", "progress",
+    "gamehub_state_v1", "livequiz_host_v1", "livequiz_name_v1"
+  ];
+  const SESSION_DATA_KEYS = ["portal_user_name", "unified_last_module", "livequiz_local_uid"];
+
+  function localDataKeys() {
+    const modules = window.PortalProgress && window.PortalProgress.MODULES;
+    if (!Array.isArray(modules)) {
+      throw new Error("Daftar data lokal belum siap. Muat ulang halaman, lalu coba lagi.");
+    }
+    const keys = new Set(["unified_portal_session"].concat(LOCAL_DATA_KEYS));
+    modules.forEach((module) => {
+      if (!module || !Array.isArray(module.keys)) {
+        throw new Error("Daftar data modul tidak valid. Data belum dihapus.");
+      }
+      module.keys.forEach((key) => keys.add(key));
+    });
+    return [...keys];
+  }
+
+  function clearLocalData(keys) {
+    try {
+      keys.forEach((key) => window.localStorage.removeItem(key));
+      SESSION_DATA_KEYS.forEach((key) => window.sessionStorage.removeItem(key));
+    } catch (error) {
+      throw new Error("Sebagian data mungkin masih tersimpan di browser: " + String(error && error.message || error));
+    }
+  }
 
   window.PortalAuth = {
     ready: false,
@@ -146,7 +176,7 @@
         }
       } catch (e) {
         console.error("Gagal menyelesaikan login link:", e);
-        alert("Link login tidak valid atau sudah kedaluwarsa. Silakan minta link baru.");
+        BLSDialog.alert("Link login tidak valid atau sudah kedaluwarsa. Silakan minta link baru.");
       }
     },
 
@@ -160,6 +190,51 @@
       };
       this._persistLocal(this.user);
       this._emit();
+    },
+
+    async deleteMyData() {
+      const keys = localDataKeys();
+      const account = this.user && !this.user.isGuest;
+      if (account) {
+        if (!this.auth || !this.auth.currentUser || this.auth.currentUser.uid !== this.user.uid) {
+          throw new Error("Sesi akun belum siap atau sudah berubah. Muat ulang halaman sebelum menghapus data.");
+        }
+        if (!window.CloudSync || typeof window.CloudSync.deleteAccountData !== "function") {
+          throw new Error("Layanan hapus data cloud belum siap. Muat ulang halaman, lalu coba lagi.");
+        }
+        await window.CloudSync.deleteAccountData(this.user.uid);
+      }
+
+      let localError = null;
+      try {
+        clearLocalData(keys);
+      } catch (error) {
+        localError = error;
+      }
+
+      if (account) {
+        try {
+          await this.auth.signOut();
+        } catch (error) {
+          this.user = null;
+          this.isGuest = true;
+          this._emit();
+          throw new Error(
+            (localError ? localError.message + " " : "") +
+            "Data cloud sudah dihapus, tetapi sesi Firebase belum tertutup: " +
+            String(error && error.message || error)
+          );
+        }
+      }
+
+      this.user = null;
+      this.isGuest = true;
+      this._emit();
+      if (localError) {
+        throw new Error(account
+          ? "Data cloud berhasil dihapus, tetapi " + localError.message
+          : localError.message);
+      }
     },
 
     async logout() {

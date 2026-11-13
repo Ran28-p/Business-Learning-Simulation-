@@ -31,7 +31,6 @@
   'use strict';
   if (global.PDFExport) return; // idempotent guard
 
-  var CDN_URL = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
   var HOST_ID = 'pdfExportHost';
   var OVERLAY_ID = 'pdfExportOverlay';
 
@@ -53,9 +52,7 @@
   var PORTAL_BASE = resolvePortalBase();
 
   /* ────────────────────────────────────────────────────────────────
-     1. Load html2pdf: vendor lokal dulu, CDN hanya sebagai fallback
-        (bukan sebaliknya) — supaya fitur kritis (PDF) tetap bisa
-        dipakai offline/lokal.
+     1. Load html2pdf dari vendor lokal agar ekspor tetap offline.
      ──────────────────────────────────────────────────────────────── */
   var _libPromise = null;
   function ensureLib() {
@@ -66,14 +63,8 @@
       local.src = PORTAL_BASE + 'vendor/html2pdf/html2pdf.bundle.min.js';
       local.onload = function () { resolve(); };
       local.onerror = function () {
-        console.warn('[pdf-export] Vendor lokal html2pdf tidak ditemukan, mencoba CDN sebagai fallback…');
-        var cdn = document.createElement('script');
-        cdn.src = CDN_URL;
-        cdn.onload = function () { resolve(); };
-        cdn.onerror = function () {
-          reject(new Error('Library PDF (html2pdf) gagal dimuat, baik dari vendor lokal maupun CDN. Periksa koneksi atau gunakan opsi "Cetak → Simpan sebagai PDF".'));
-        };
-        document.head.appendChild(cdn);
+        _libPromise = null;
+        reject(new Error('Library PDF (html2pdf) lokal gagal dimuat. Periksa berkas vendor/html2pdf atau gunakan opsi "Cetak → Simpan sebagai PDF".'));
       };
       document.head.appendChild(local);
     });
@@ -144,7 +135,7 @@
     host.setAttribute('style', [
       'position:fixed', 'top:0', 'left:0',
       'width:' + widthPx + 'px', 'min-height:10px',
-      'background:#ffffff', 'color:#0f172a',
+      'background:#fdfcf9', 'color:#0b1432',
       'overflow:visible', 'visibility:visible', 'opacity:1',
       'z-index:2147483000'
     ].join(';'));
@@ -153,7 +144,7 @@
     overlay.id = OVERLAY_ID;
     overlay.setAttribute('style', [
       'position:fixed', 'inset:0', 'width:100%', 'height:100%',
-      'background:rgba(15,23,42,0.92)', 'color:#fff',
+      'background:rgba(11,20,50,0.92)', 'color:#fff',
       'display:flex', 'align-items:center', 'justify-content:center',
       'flex-direction:column', 'gap:10px',
       'font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif',
@@ -279,7 +270,7 @@
               scale: scale,
               useCORS: true,
               allowTaint: true,
-              backgroundColor: '#ffffff',
+              backgroundColor: '#fdfcf9',
               logging: false,
               width: widthPx,
               windowWidth: widthPx
@@ -369,7 +360,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('link[rel="stylesheet"]'), function (link) {
       doc.write('<link rel="stylesheet" href="' + link.href + '">');
     });
-    doc.write('<style>' + pageCss + ' body{margin:0;padding:0;background:#fff;color:#0f172a;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;} ' +
+    doc.write('<style>' + pageCss + ' body{margin:0;padding:0;background:#fff;color:#0b1432;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;} ' +
       (options.extraCss || '') + '</style></head><body></body></html>');
     doc.close();
     doc.body.appendChild(clone);

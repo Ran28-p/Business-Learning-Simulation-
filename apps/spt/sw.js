@@ -7,7 +7,6 @@
 // 3. SDK Firebase di gstatic.com (firebase-app / auth / database-compat.js) → TIDAK di-cache /
 //    TIDAK di-intercept. Browser memuat script langsung dari CDN supaya `typeof firebase`
 //    stabil "object" dan login email tidak bolak-balik gagal.
-// 4. Feed berita eksternal (rss2json, dll.).
 //
 // Hanya app shell lokal (HTML, manifest, ikon) yang di-cache untuk PWA / offline shell.
 
@@ -18,13 +17,18 @@
 //   v11 — tambah semua halaman entri sub-modul ke precache install supaya app benar-benar
 //         bisa dibuka offline sejak pertama kali install, bukan baru ter-cache setelah
 //         user pernah online membuka modul tersebut satu kali
-const CACHE_NAME = 'sim-spt-shell-v24e-gamehub'; // bumped: progress-merge.js baru (tag <script> baru di index.html; merge progres SPT + batas riwayat)
+const CACHE_NAME = 'sim-spt-shell-v35-ui-r151'; // bumped: refresh cached shared app resources
 
 // File dari domain sendiri — wajib berhasil di-cache saat install.
 const APP_SHELL_LOCAL = [
     './',
     './index.html',
     './manifest.json',
+    '../../vendor/fonts/fonts.css',
+    '../../vendor/fonts/inter-latin-ext.woff2',
+    '../../vendor/fonts/inter-latin.woff2',
+    '../../vendor/fonts/jetbrains-mono-latin-ext.woff2',
+    '../../vendor/fonts/jetbrains-mono-latin.woff2',
     './icons/icon-192.png',
     './icons/icon-512.png',
     './icons/icon-512-maskable.png',
@@ -37,7 +41,33 @@ const APP_SHELL_LOCAL = [
     './formulir_spt/1771_Lampiran_I.html',
     './formulir_spt/1771_Lampiran_II.html',
     './formulir_spt/1771_Lampiran_III.html',
-    './formulir_spt/1771_Lampiran_IV.html'
+    './formulir_spt/1771_Lampiran_IV.html',
+    './formulir_spt/style_formulir.css',
+    './formulir_spt/formulir-steps.js',
+    './formulir_spt/formulir-actions.js',
+    '../../js/shared/table-scroll.js',
+    './css/tokens.css',
+    './css/styles.css',
+    './js/firebase-config.js',
+    './js/shared/tax-engine.js',
+    './js/shared/backup-utils.js',
+    './js/shared/html-utils.js',
+    './js/shared/progress-merge.js',
+    './js/data/kasus-spt.js',
+    './js/data/form-pembahasan.js',
+    './js/app-main.js',
+    './js/app-ui.js',
+    './js/app-form1770.js',
+    './js/app-form1770-ss-s.js',
+    './js/app-form1771.js',
+    './js/app-simulation.js',
+    './js/calculators.js',
+    './js/sw-register.js',
+    './data/knowledge-spt.js',
+    './js/knowledge-init.js',
+    './js/action-dispatcher.js',
+    '../../js/shared/bls-dialog.js',
+    '../../js/shared/a11y-tables.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -66,8 +96,7 @@ self.addEventListener('fetch', (event) => {
         'firebaseio.com',
         'firebasedatabase.app',
         'googleapis.com',
-        'gstatic.com',
-        'rss2json.com'
+        'gstatic.com'
     ];
     if (noTouchHosts.some((h) => url.hostname.includes(h))) {
         return;

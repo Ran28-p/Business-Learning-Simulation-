@@ -40,7 +40,7 @@
       "judul": "Harmonisasi Peraturan Perpajakan (HPP)",
       "status": "berlaku",
       "verifikasi": "sumber-sekunder",
-      "terakhirDicek": "2026-10",
+      "terakhirDicek": "2026-11",
       "topik": [
         "SPT",
         "Accounting"
@@ -139,12 +139,12 @@
       "judul": "Perubahan atas PP 55/2022 (PPh final UMKM)",
       "status": "berlaku",
       "verifikasi": "sumber-sekunder",
-      "terakhirDicek": "2026-10",
+      "terakhirDicek": "2026-11",
       "siklusCekBulan": 1,
       "topik": [
         "SPT"
       ],
-      "catatan": "PENTING: ditetapkan 22 April 2026. Teks resmi belum dibuka (situs PDF menolak akses otomatis). Cocokkan batas waktu OP/PT Perorangan dan Pasal II peralihan dengan teks resmi.",
+      "catatan": "Ditetapkan 22 April 2026, berlaku sejak itu. Dikonfirmasi lewat pajak.go.id, opini.kemenkeu.go.id, IKPI (Nov 2026): tarif 0,5% tetap; Pasal 59 PP 55/2022 dihapus (batas waktu OP & PT Perorangan hilang); subjek OP, PT Perorangan, Koperasi; peredaran maks Rp4,8 miliar; Rp500 juta bebas khusus OP. Teks resmi belum dibuka (PDF menolak akses otomatis): cocokkan Pasal II peralihan dan jangka waktu koperasi dengan teks resmi.",
       "url": "https://peraturan.bpk.go.id/Details/349415/pp-no-20-tahun-2026"
     },
     {
@@ -187,7 +187,7 @@
       "judul": "PPh final atas pengalihan dan sewa tanah/bangunan (10%)",
       "status": "berlaku",
       "verifikasi": "sumber-sekunder",
-      "terakhirDicek": "2026-10",
+      "terakhirDicek": "2026-11",
       "topik": [
         "SPT"
       ]
@@ -197,7 +197,7 @@
       "judul": "Tarif PPh Pasal 21 (TER)",
       "status": "berlaku",
       "verifikasi": "sumber-sekunder",
-      "terakhirDicek": "2026-10",
+      "terakhirDicek": "2026-11",
       "siklusCekBulan": 1,
       "topik": [
         "SPT",
@@ -278,7 +278,7 @@
       "judul": "Pelaksanaan PP 58/2023 (PPh 21 TER, biaya jabatan)",
       "status": "berlaku",
       "verifikasi": "sumber-sekunder",
-      "terakhirDicek": "2026-10",
+      "terakhirDicek": "2026-11",
       "siklusCekBulan": 1,
       "topik": [
         "SPT",
@@ -291,19 +291,19 @@
       "judul": "Pengawasan Kepatuhan Wajib Pajak (SP2DK), efektif 1 Januari 2026",
       "status": "berlaku",
       "verifikasi": "sumber-sekunder",
-      "terakhirDicek": "2026-10",
+      "terakhirDicek": "2026-11",
       "siklusCekBulan": 1,
       "topik": [
         "SPT"
       ],
-      "catatan": "Tenggat tanggapan 14+7 hari dari pemberitaan, bukan teks PMK."
+      "catatan": "Ditetapkan 30 Des 2025, berlaku 1 Jan 2026 (abstrak JDIH). Tanggapan SP2DK 14 hari, dapat diperpanjang 7 hari dengan pemberitahuan tertulis (Pajakku/DDTC/Ortax); belum dicocokkan ke pasal di naskah resmi."
     },
     {
       "id": "PMK 81/2024",
       "judul": "Ketentuan perpajakan Coretax (pengganti banyak PMK pelaksana KUP/PPN)",
       "status": "berlaku",
       "verifikasi": "sumber-sekunder",
-      "terakhirDicek": "2026-10",
+      "terakhirDicek": "2026-11",
       "siklusCekBulan": 1,
       "topik": [
         "SPT"
@@ -312,15 +312,15 @@
     },
     {
       "id": "PMK 1/2026",
-      "judul": "Perubahan atas PMK 81/2024 tentang ketentuan perpajakan Coretax",
+      "judul": "Perubahan Keempat atas PMK 81/2024 tentang ketentuan perpajakan Coretax",
       "status": "berlaku",
       "verifikasi": "sumber-sekunder",
-      "terakhirDicek": "2026-10",
+      "terakhirDicek": "2026-11",
       "siklusCekBulan": 1,
       "topik": [
         "SPT"
       ],
-      "catatan": "Dirujuk sebagai perubahan terakhir PMK 81/2024; tautan mengarah ke katalog resmi BPK.",
+      "catatan": "Ditetapkan 22 Januari 2026, berlaku sejak itu; fokus: nilai buku pada restrukturisasi dan syarat kepatuhan. Dicek lewat JDIH/BPK dan ulasan (Nov 2026). PMK 81/2024 sebelumnya diubah PMK 54/2025 (perubahan ketiga). Aturan turunan DJP terkait Coretax terus terbit (mis. PER-8/PJ/2026 soal pembayaran/penyetoran, PER-12/PJ/2026 soal pembetulan SPT Masa PPh 21/26 berlaku 1 Okt 2026) — cek bila materi menyebut tata cara teknis.",
       "url": "https://peraturan.bpk.go.id/Details/342160/pmk-no-1-tahun-2026"
     },
     {
@@ -342,12 +342,12 @@
       "judul": "Penyesuaian PTKP (TK/0 Rp54 juta)",
       "status": "berlaku",
       "verifikasi": "sumber-sekunder",
-      "terakhirDicek": "2026-10",
+      "terakhirDicek": "2026-11",
       "topik": [
         "SPT",
         "Excel"
       ],
-      "catatan": "WASPADA: per 11 Okt 2026 pemerintah menyatakan akan menyesuaikan PTKP (rencana 2027; besaran dan tanggal berlaku BELUM ditetapkan; belum ada PMK pengganti). Saat aturan baru terbit: ubah PTKP di apps/spt/js/shared/tax-engine.js, jalankan scripts/gen-excel-payroll-data.mjs, perbarui bab 11.6 Modul Pengetahuan Excel dan contoh bernilai PTKP di materi lain."
+      "catatan": "WASPADA: per 11 Okt 2026 pemerintah menyatakan akan menyesuaikan PTKP (rencana 2027; besaran dan tanggal berlaku BELUM ditetapkan; belum ada PMK pengganti). Saat aturan baru terbit: ubah PTKP di apps/spt/js/shared/tax-engine.js, jalankan scripts/gen-excel-payroll-data.mjs, perbarui bab 11.6 Modul Pengetahuan Excel dan contoh bernilai PTKP di materi lain. Nov 2026: PTKP belum berubah (TK/0 Rp54 juta, +Rp4,5 juta kawin/tanggungan maks 3)."
     },
     {
       "id": "PMK 141/PMK.03/2015",
@@ -605,6 +605,123 @@
         "Excel"
       ],
       "catatan": "Dasar ROUNDDOWN pada latihan Penggajian; diverifikasi lewat ringkasan DJP/DDTC, bukan naskah SE. Catatan: mesin SPT (tax-engine.js hitungTER) memakai Math.round — selisih Rp1 pada kasus pecahan tepat .5 (±1,6% nilai uji); belum diselaraskan karena aturan pembulatan TER spesifik di Coretax belum terverifikasi."
+    },
+    {
+      "id": "PMK 51/2025",
+      "dipantau": true,
+      "judul": "Pemungutan PPh Pasal 22 atas penyerahan barang dan kegiatan di bidang impor atau usaha lain",
+      "status": "berlaku",
+      "verifikasi": "sumber-sekunder",
+      "terakhirDicek": "2026-11",
+      "topik": [
+        "SPT"
+      ],
+      "catatan": "Berlaku 1 Agustus 2025; menggantikan PMK 34/PMK.010/2017 beserta perubahannya (termasuk PMK 41/PMK.010/2022). Tarif dipakai materi: impor ber-API 2,5%, tanpa API 7,5%, bendahara/BUMN 1,5%, industri ke distributor: semen 0,25%, kertas 0,1%, baja 0,3%, farmasi 0,3%, otomotif 0,45%. Barang tertentu Lampiran A/B/C (10%/7,5%/0,5%) belum dimasukkan ke mesin hitung. Cocokkan ke naskah resmi.",
+      "url": "https://jdih.kemenkeu.go.id/dok/pmk-51-tahun-2025/overview"
+    },
+    {
+      "id": "PMK 34/PMK.010/2017",
+      "judul": "Pemungutan PPh Pasal 22 (versi lama)",
+      "status": "historis",
+      "verifikasi": "sumber-sekunder",
+      "terakhirDicek": "2026-11",
+      "topik": [
+        "SPT"
+      ],
+      "digantiOleh": "PMK 51/2025",
+      "catatan": "Digantikan PMK 51/2025 mulai 1 Agustus 2025.",
+      "alias": [
+        "PMK 34/2017"
+      ]
+    },
+    {
+      "id": "PMK 41/PMK.010/2022",
+      "judul": "Perubahan PMK 34/PMK.010/2017 (tarif impor barang tertentu)",
+      "status": "historis",
+      "verifikasi": "sumber-sekunder",
+      "terakhirDicek": "2026-11",
+      "topik": [
+        "SPT"
+      ],
+      "digantiOleh": "PMK 51/2025",
+      "catatan": "Digantikan PMK 51/2025 mulai 1 Agustus 2025.",
+      "alias": [
+        "PMK 41/2022"
+      ]
+    },
+    {
+      "id": "PMK 37/2025",
+      "dipantau": true,
+      "judul": "Penunjukan marketplace (PMSE) sebagai pemungut PPh Pasal 22 0,5%",
+      "status": "berlaku",
+      "verifikasi": "sumber-sekunder",
+      "terakhirDicek": "2026-11",
+      "topik": [
+        "SPT"
+      ],
+      "catatan": "Diundangkan 14 Juli 2025. Pedagang OP beromzet sampai Rp500 juta/tahun dikecualikan dengan surat pernyataan. Jadwal pemungutan operasional oleh marketplace bergeser sepanjang 2026 (pemberitaan Juli 2026 menyebut 1 Juli/1 Agustus, lalu ada kabar penundaan): belum dimasukkan ke materi."
+    },
+    {
+      "id": "PMK 11/2025",
+      "dipantau": true,
+      "judul": "Ketentuan nilai lain sebagai DPP dan besaran tertentu PPN (omnibus pelengkap PMK 131/2024)",
+      "status": "berlaku",
+      "verifikasi": "sumber-sekunder",
+      "terakhirDicek": "2026-11",
+      "topik": [
+        "SPT"
+      ],
+      "catatan": "Diubah PMK 53/2025. Mengatur DPP nilai lain/besaran tertentu untuk transaksi khusus (pulsa, film, LPG, emas perhiasan, dll.); PMK 131/2024 tetap berlaku untuk BKP/JKP umum dan barang mewah."
+    },
+    {
+      "id": "PP 34/2016",
+      "dipantau": true,
+      "judul": "PPh atas penghasilan dari pengalihan hak atas tanah/bangunan dan PPJB (2,5%, 1%, 0%)",
+      "status": "berlaku",
+      "verifikasi": "sumber-sekunder",
+      "terakhirDicek": "2026-11",
+      "topik": [
+        "SPT"
+      ],
+      "catatan": "Dikonfirmasi lewat pajak.go.id/ortax (Nov 2026). Sewa tanah/bangunan 10% ada di PP 34/2017."
+    },
+    {
+      "id": "PMK 92/PMK.03/2019",
+      "dipantau": true,
+      "judul": "PPh Pasal 22 atas penjualan barang sangat mewah (5%)",
+      "status": "berlaku",
+      "verifikasi": "pengetahuan-umum",
+      "terakhirDicek": "2026-11",
+      "topik": [
+        "SPT"
+      ],
+      "catatan": "Masih dirujuk ulasan 2026 sebagai dasar PPh 22 barang sangat mewah; belum dibuka teks resminya."
+    },
+    {
+      "id": "PMK 112/2022",
+      "dipantau": true,
+      "judul": "NPWP bagi WP OP, badan, dan instansi pemerintah (NIK sebagai NPWP), diubah PMK 136/2023",
+      "status": "diubah",
+      "verifikasi": "sumber-sekunder",
+      "terakhirDicek": "2026-11",
+      "topik": [
+        "SPT"
+      ],
+      "catatan": "Implementasi NPWP 16 digit sejak 1 Juli 2024. Cek apakah sebagian telah diserap PMK 81/2024 (Coretax) sebelum dipakai untuk kasus teknis.",
+      "alias": [
+        "PMK 112/PMK.03/2022"
+      ]
+    },
+    {
+      "id": "PSAK 118",
+      "judul": "Penyajian dan Pengungkapan dalam Laporan Keuangan (adopsi IFRS 18), pengganti PSAK 201",
+      "status": "berlaku",
+      "verifikasi": "sumber-sekunder",
+      "terakhirDicek": "2026-11",
+      "topik": [
+        "Accounting"
+      ],
+      "catatan": "Disahkan DSAK IAI 28 Mei 2025; efektif 1 Januari 2027. Untuk periode 2026 PSAK 201 masih berlaku. Struktur laba rugi baru (kategori operasi/investasi/pendanaan, ukuran kinerja yang ditetapkan manajemen)."
     }
   ]
 }

@@ -16,6 +16,7 @@ Thumbs.db
 coverage/
 dist/
 .tmp/
+.lighthouseci/
 
 # E2E (Playwright)
 e2e/test-results/

@@ -79,6 +79,7 @@ for (const [vpName, vp] of [['mobile', { width: 390, height: 844 }], ['mobile-ke
     await expect(T.locator('#v-host .lq-table').nth(1).locator('tbody tr')).toHaveCount(6);
     await expect(S.locator('#v-play .lq-table')).toHaveCount(2);
     await T.locator('#v-host .lq-btn--ghost', { hasText: /Akhiri/ }).click();
+    await T.locator('.bls-dlg__btn--ok').click(); // konfirmasi BLSDialog (bukan dialog native)
     await expect(T.locator('#v-host')).toContainText('Hasil akhir'); await expect(S.locator('#v-play')).toContainText('Kuis selesai');
     await noOverflow(T, 'hasil akhir guru'); await noOverflow(S, 'hasil akhir siswa');
     expect(errors, 'error JavaScript').toEqual([]);
@@ -103,6 +104,9 @@ for (const [route, label] of [[HUB, 'utama']]) {
     await expect(T.locator('#v-setup')).toBeVisible();
     await T.click('[data-theme-id="pajak"]'); await expect(T.locator('#lq-editor .lq-q')).toHaveCount(20);
     await T.check('input[name="quiz-mode"][value="essay"]');
+    // Ganti mode saat soal sudah ada → BLSDialog.confirm (dulu dialog native yang di-accept otomatis).
+    await expect(T.locator('.bls-dlg[role="dialog"]')).toBeVisible();
+    await T.locator('.bls-dlg__btn--ok').click();
     await expect(T.locator('#lq-editor .lq-q')).toHaveCount(5);
     await expect(T.locator('#lq-mode-note')).toBeVisible();
     await T.locator('#in-count').fill('1'); await T.locator('#in-count').press('Tab');

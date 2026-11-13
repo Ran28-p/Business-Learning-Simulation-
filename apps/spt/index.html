@@ -2,6 +2,7 @@
 <html lang="id" data-app="spt">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com wss://*.firebasedatabase.app wss://*.firebaseio.com; frame-src https://simulator-spt-db.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Simulator Latihan SPT Pajak Indonesia</title>
 
@@ -16,9 +17,7 @@
     <meta name="apple-mobile-web-app-title" content="Simulator SPT">
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../vendor/fonts/fonts.css">
 
     <!-- Shared + module styles -->
     <link rel="stylesheet" href="../../css/knowledge-base.css">
@@ -37,7 +36,7 @@
                     <div class="brand-mark">D</div>
                     <div class="brand-name">SIM-SPT DJP</div>
                 </div>
-                <button class="collapse-btn" id="sidebar-toggle" aria-label="Toggle sidebar" onclick="toggleSidebar()">
+                <button class="collapse-btn" id="sidebar-toggle" aria-label="Toggle sidebar" data-action-event="click" data-action="toggleSidebar">
                     <span>≡</span>
                 </button>
             </div>
@@ -47,15 +46,15 @@
                 <div class="profile-badge">Progress belajar</div>
             </div>
             <nav class="sidebar-nav" aria-label="Main navigation">
-                <button class="nav-item active" data-view="dashboard" onclick="navigate('dashboard')">
+                <button class="nav-item active" data-view="dashboard" data-action-event="click" data-action="navigate" data-action-args='["dashboard"]'>
                     <span class="icon">📊</span>
                     <span class="nav-label">Dashboard</span>
                 </button>
-                <button class="nav-item" data-view="history" onclick="navigate('history')">
+                <button class="nav-item" data-view="history" data-action-event="click" data-action="navigate" data-action-args='["history"]'>
                     <span class="icon">📜</span>
                     <span class="nav-label">Riwayat Latihan</span>
                 </button>
-                <button class="nav-item" data-view="tabloid" onclick="navigate('tabloid')">
+                <button class="nav-item" data-view="tabloid" data-action-event="click" data-action="navigate" data-action-args='["tabloid"]'>
                     <span class="icon">📚</span>
                     <span class="nav-label">Tabloid Pajak</span>
                 </button>
@@ -63,19 +62,19 @@
                     <span class="icon">📘</span>
                     <span class="nav-label">Pengetahuan</span>
                 </button>
-                <button class="nav-item" data-view="calculator" onclick="navigate('calculator')">
+                <button class="nav-item" data-view="calculator" data-action-event="click" data-action="navigate" data-action-args='["calculator"]'>
                     <span class="icon">🧮</span>
                     <span class="nav-label">Kalkulator Pajak</span>
                 </button>
-                <button class="nav-item" data-view="coretax" onclick="navigate('coretax')">
+                <button class="nav-item" data-view="coretax" data-action-event="click" data-action="navigate" data-action-args='["coretax"]'>
                     <span class="icon">🧾</span>
                     <span class="nav-label">Panduan Coretax</span>
                 </button>
-                <button class="nav-item" onclick="exportData()" data-view="backup">
+                <button class="nav-item" data-action-event="click" data-action="exportData" data-view="backup">
                     <span class="icon">💾</span>
                     <span class="nav-label">Backup Semua Data</span>
                 </button>
-                <button class="nav-item" onclick="document.getElementById('import-file').click()" data-view="load">
+                <button class="nav-item" data-action-event="click" data-action="open-import-picker" data-view="load">
                     <span class="icon">📂</span>
                     <span class="nav-label">Pulihkan Data</span>
                 </button>
@@ -83,7 +82,7 @@
             <div class="sidebar-footer">
                 <span>Bukan Aplikasi Resmi DJP untuk Edukasi</span>
             </div>
-            <input type="file" id="import-file" style="display:none" accept=".json" onchange="importData(event)">
+            <input type="file" id="import-file" style="display:none" accept=".json" data-action-event="change" data-action="importData" data-action-event-first="true">
         </aside>
 
         <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
@@ -91,7 +90,7 @@
         <main class="main-content">
             <header class="topbar">
                 <div class="topbar-left">
-                    <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Buka menu navigasi">☰</button>
+                    <button class="mobile-menu-btn" data-action-event="click" data-action="toggleSidebar" aria-label="Buka menu navigasi">☰</button>
                     <div class="page-meta">
                         <span class="page-label">Dashboard</span>
                         <h1 id="page-title">Dashboard Pembelajaran</h1>
@@ -99,7 +98,7 @@
                     </div>
                 </div>
                 <div class="topbar-right">
-                    <button class="btn-icon" onclick="toggleTheme()" aria-label="Toggle theme">🌗</button>
+                    <button class="btn-icon" data-action-event="click" data-action="toggleTheme" aria-label="Toggle theme">🌗</button>
                     <div class="profile-chip">
                         <div class="profile-avatar">A</div>
                         <div>
@@ -123,8 +122,8 @@
                         <h2>Platform pembelajaran pajak yang lebih profesional dan terstruktur.</h2>
                         <p>Latih kemampuan pengisian SPT Anda dengan pengalaman yang lebih modern, ikuti perkembangan pembelajaran, dan akses panduan Coretax dengan lebih nyaman.</p>
                         <div class="hero-actions">
-                            <button class="btn" onclick="navigate('coretax')">Lihat Panduan Coretax</button>
-                            <button class="btn btn-outline" onclick="navigate('tabloid')">Baca Update Pajak</button>
+                            <button class="btn" data-action-event="click" data-action="navigate" data-action-args='["coretax"]'>Lihat Panduan Coretax</button>
+                            <button class="btn btn-outline" data-action-event="click" data-action="navigate" data-action-args='["tabloid"]'>Baca Update Pajak</button>
                         </div>
                     </div>
                 </div>
@@ -190,55 +189,55 @@
                         <h3 style="margin-bottom: 8px;">Panduan Coretax untuk Pemula</h3>
                         <p style="margin:0; color: var(--text-main); line-height:1.6;">Pelajari alur penggunaan Coretax, langkah persiapan akun, dan hal yang perlu dipahami sebelum mengisi SPT secara digital.</p>
                     </div>
-                    <button class="btn" onclick="navigate('coretax')">Buka Panduan Coretax</button>
+                    <button class="btn" data-action-event="click" data-action="navigate" data-action-args='["coretax"]'>Buka Panduan Coretax</button>
                 </div>
             </div>
 
             <div class="module-grid">
-                <div class="card" onclick="openForm1770Picker()">
-                    <button class="card-info" onclick="toggleCardInfo(event, '1770')">i</button>
+                <div class="card" data-action-event="click" data-action="openForm1770Picker">
+                    <button class="card-info" data-action-event="click" data-action="toggleCardInfo" data-action-args='["1770"]' data-action-event-first="true">i</button>
                     <h3>⭐ SPT 1770 — Isi Formulir Lengkap</h3>
                     <p>Orang Pribadi. Pekerjaan Bebas / Pengusaha / UMKM / Karyawan dengan penghasilan campuran. Latihan mengisi SELURUH alur: Bukti Potong Pekerjaan, Usaha (Pembukuan/NPPN/Koreksi Fiskal), PTKP, PPh Terutang, Kredit Pajak, Kurang/Lebih Bayar, Harta/Utang, hingga Angsuran PPh 25 tahun berikutnya. <strong>Mode Isi Formulir — seperti di DJP Online/Coretax.</strong></p>
                     <span class="tag">Sulit</span>
                     <div class="card-extra"></div>
                 </div>
-                <div class="card" onclick="openForm1770SSPicker()">
-                    <button class="card-info" onclick="toggleCardInfo(event, '1770SS')">i</button>
+                <div class="card" data-action-event="click" data-action="openForm1770SSPicker">
+                    <button class="card-info" data-action-event="click" data-action="toggleCardInfo" data-action-args='["1770SS"]' data-action-event-first="true">i</button>
                     <h3>SPT 1770 SS</h3>
                     <p>Orang Pribadi. Karyawan dengan penghasilan bruto <= Rp 60 Juta setahun dari 1 pemberi kerja. <strong>Mode Isi Formulir — seperti di DJP Online/Coretax.</strong></p>
                     <span class="tag">Mudah</span>
                     <div class="card-extra"></div>
                 </div>
-                <div class="card" onclick="openForm1770SPicker()">
-                    <button class="card-info" onclick="toggleCardInfo(event, '1770S')">i</button>
+                <div class="card" data-action-event="click" data-action="openForm1770SPicker">
+                    <button class="card-info" data-action-event="click" data-action="toggleCardInfo" data-action-args='["1770S"]' data-action-event-first="true">i</button>
                     <h3>SPT 1770 S</h3>
                     <p>Orang Pribadi. Karyawan dengan penghasilan bruto > Rp 60 Juta setahun, boleh lebih dari 1 pemberi kerja, dengan penghasilan DN lainnya. <strong>Mode Isi Formulir — seperti di DJP Online/Coretax.</strong></p>
                     <span class="tag">Sedang</span>
                     <div class="card-extra"></div>
                 </div>
-                <div class="card" onclick="openModeSelect('PajakProgresif')">
-                    <button class="card-info" onclick="toggleCardInfo(event, 'pajak progresif')">i</button>
+                <div class="card" data-action-event="click" data-action="openModeSelect" data-action-args='["PajakProgresif"]'>
+                    <button class="card-info" data-action-event="click" data-action="toggleCardInfo" data-action-args='["pajak progresif"]' data-action-event-first="true">i</button>
                     <h3>Pajak Progresif</h3>
                     <p>Pelajari konsep dan perhitungan Pajak Progresif sesuai UU HPP terbaru. Dilengkapi dengan ringkasan dan kuis latihan.</p>
                     <span class="tag">Tambahan</span>
                     <div class="card-extra"></div>
                 </div>
-                <div class="card" onclick="openModeSelect('PPh21')">
-                    <button class="card-info" onclick="toggleCardInfo(event, 'PPh21')">i</button>
+                <div class="card" data-action-event="click" data-action="openModeSelect" data-action-args='["PPh21"]'>
+                    <button class="card-info" data-action-event="click" data-action="toggleCardInfo" data-action-args='["PPh21"]' data-action-event-first="true">i</button>
                     <h3>SPT Masa PPh 21</h3>
                     <p>Pemotongan Pajak atas Gaji, Upah, Honorarium (Karyawan & Non-Karyawan).</p>
                     <span class="tag">Sedang</span>
                     <div class="card-extra"></div>
                 </div>
-                <div class="card" onclick="openModeSelect('PPhFinal')">
-                    <button class="card-info" onclick="toggleCardInfo(event, 'PPhFinal')">i</button>
+                <div class="card" data-action-event="click" data-action="openModeSelect" data-action-args='["PPhFinal"]'>
+                    <button class="card-info" data-action-event="click" data-action="toggleCardInfo" data-action-args='["PPhFinal"]' data-action-event-first="true">i</button>
                     <h3>SPT Masa PPh 4(2)</h3>
                     <p>Pajak Final: UMKM, Sewa Bangunan, Jasa Konstruksi, Dividen.</p>
                     <span class="tag">Mudah</span>
                     <div class="card-extra"></div>
                 </div>
-                <div class="card" onclick="openForm1771()">
-                    <button class="card-info" onclick="toggleCardInfo(event, '1771')">i</button>
+                <div class="card" data-action-event="click" data-action="openForm1771">
+                    <button class="card-info" data-action-event="click" data-action="toggleCardInfo" data-action-args='["1771"]' data-action-event-first="true">i</button>
                     <h3>SPT Badan 1771</h3>
                     <p>Laporan Laba Rugi, Rekonsiliasi Fiskal, Koreksi Positif/Negatif, Fasilitas Pasal 31E (penuh/sebagian/tanpa fasilitas), Kompensasi Kerugian, Kredit Pajak Dalam &amp; Luar Negeri, hingga Angsuran PPh 25. <strong>Mode Isi Formulir Lengkap.</strong></p>
                     <span class="tag">Sangat Sulit</span>
@@ -246,36 +245,36 @@
                 </div>
                 <!-- Tambahkan kode ini di bagian menu/navigasi modul Anda -->
 <!-- KARTU BARU: FORMULIR SPT 1771 (REAL FORM) -->
-            <div class="card" onclick="window.open('formulir_spt/1771_induk.html','_blank')">
-                <button class="card-info" onclick="event.stopPropagation(); window.open('formulir_spt/1771_induk.html','_blank')">i</button>
+            <div class="card" data-action-event="click" data-action="open-window" data-action-url="formulir_spt/1771_induk.html" data-action-target="_blank">
+                <button class="card-info" data-action-event="click" data-action="open-window" data-action-url="formulir_spt/1771_induk.html" data-action-target="_blank" data-action-stop-propagation="true">i</button>
                 <h3>Praktik Formulir 1771</h3>
                 <p>Simulasi pengisian langsung form SPT 1771 Induk dengan tampilan fisik (Real Form) layaknya Excel.</p>
                 <span class="tag">Interaktif</span>
             <div class="card-extra"></div>
 </div>
-                <div class="card" onclick="openModeSelect('PPN')">
-                    <button class="card-info" onclick="toggleCardInfo(event, 'PPN')">i</button>
+                <div class="card" data-action-event="click" data-action="openModeSelect" data-action-args='["PPN"]'>
+                    <button class="card-info" data-action-event="click" data-action="toggleCardInfo" data-action-args='["PPN"]' data-action-event-first="true">i</button>
                     <h3>SPT Masa PPN</h3>
                     <p>Faktur Pajak, PPN Masukan, PPN Keluaran, Retur.</p>
                     <span class="tag">Sulit</span>
                     <div class="card-extra"></div>
                 </div>
-                <div class="card" onclick="window.open('modul_pajak/index.html','_blank')">
-                    <button class="card-info" onclick="event.stopPropagation(); window.open('modul_pajak/index.html','_blank')">i</button>
+                <div class="card" data-action-event="click" data-action="open-window" data-action-url="modul_pajak/index.html" data-action-target="_blank">
+                    <button class="card-info" data-action-event="click" data-action="open-window" data-action-url="modul_pajak/index.html" data-action-target="_blank" data-action-stop-propagation="true">i</button>
                     <h3>Modul Pajak Lengkap (Ringkasan & Kuis)</h3>
                     <p>Modul interaktif berisi ringkasan setiap jenis pajak yang umum dan soal latihan singkat per topik.</p>
                     <span class="tag">Tambahan</span>
                     <div class="card-extra"></div>
                 </div>
-                <div class="card" onclick="window.open('faktur_bupot/index.html','_blank')">
-                    <button class="card-info" onclick="event.stopPropagation(); window.open('faktur_bupot/index.html','_blank')">i</button>
+                <div class="card" data-action-event="click" data-action="open-window" data-action-url="faktur_bupot/index.html" data-action-target="_blank">
+                    <button class="card-info" data-action-event="click" data-action="open-window" data-action-url="faktur_bupot/index.html" data-action-target="_blank" data-action-stop-propagation="true">i</button>
                     <h3>Pembuatan Faktur Pajak &amp; Bukti Potong</h3>
                     <p>Simulasi pengisian Faktur Pajak (PPN) dan Bukti Pemotongan/Pemungutan PPh Unifikasi (PPh 21/22/23/26/4(2)/15) mengikuti struktur Coretax DJP, lengkap dengan kalkulator otomatis dan dasar hukum.</p>
                     <span class="tag">Interaktif</span>
                     <div class="card-extra"></div>
                 </div>
-                <div class="card" onclick="window.open('tax_career/index.html','_blank')">
-                    <button class="card-info" onclick="event.stopPropagation(); window.open('tax_career/index.html','_blank')">i</button>
+                <div class="card" data-action-event="click" data-action="open-window" data-action-url="tax_career/index.html" data-action-target="_blank">
+                    <button class="card-info" data-action-event="click" data-action="open-window" data-action-url="tax_career/index.html" data-action-target="_blank" data-action-stop-propagation="true">i</button>
                     <h3>Tax Career &amp; Practice</h3>
                     <p>Latihan pekerjaan nyata: Compliance, Accountant, Consultant, Planner, Auditor, Manager — Learn → Practice → Result, terhubung ke SPT 1771.</p>
                     <span class="tag">Karier Pajak</span>
@@ -286,18 +285,18 @@
 
         <!-- VIEW: MODE SELECT -->
         <div id="view-modeselect" class="view">
-            <button class="btn btn-outline mb-3" onclick="navigate('dashboard')">← Kembali</button>
+            <button class="btn btn-outline mb-3" data-action-event="click" data-action="navigate" data-action-args='["dashboard"]'>← Kembali</button>
             <h2 class="mb-3">Pilih Mode Latihan</h2>
             <div id="generator-toggle-box" style="display:none; margin-bottom: 16px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; display:flex; align-items:center; gap:10px;">
-                <input type="checkbox" id="chk-use-generator" onchange="appState.useGenerator = this.checked;" style="width:auto;">
+                <input type="checkbox" id="chk-use-generator" data-action-event="change" data-action="set-generator-mode" style="width:auto;">
                 <label for="chk-use-generator" style="margin:0; cursor:pointer;">🎲 Pakai Kasus Acak (Generator) — angka & profil dibuat otomatis dan dihitung oleh TaxEngine, bukan dari bank soal tetap.</label>
             </div>
             <div class="grid">
-                <div class="card" onclick="startSimulation('latihan')">
+                <div class="card" data-action-event="click" data-action="startSimulation" data-action-args='["latihan"]'>
                     <h3>Mode Latihan (Learning)</h3>
                     <p>✅ AI memberikan petunjuk/hint<br>✅ Validasi langsung per input<br>✅ Penjelasan Dasar Hukum (UU HPP/KUP)<br>Cocok untuk pemula.</p>
                 </div>
-                <div class="card" onclick="startSimulation('ujian')">
+                <div class="card" data-action-event="click" data-action="startSimulation" data-action-args='["ujian"]'>
                     <h3>Mode Ujian (Assessment)</h3>
                     <p>❌ Tanpa bantuan AI<br>❌ Tanpa validasi langsung<br>✅ Skor, Waktu, & Penilaian di akhir<br>Uji kemampuan riil Anda.</p>
                 </div>
@@ -306,7 +305,7 @@
 
         <!-- VIEW: PEMILIHAN KASUS (dipakai bersama oleh SPT 1770 / 1770 SS / 1770 S) -->
         <div id="view-formcaselist" class="view">
-            <button class="btn btn-outline mb-3" onclick="navigate('dashboard')">← Kembali</button>
+            <button class="btn btn-outline mb-3" data-action-event="click" data-action="navigate" data-action-args='["dashboard"]'>← Kembali</button>
             <h2 class="mb-3" id="formcaselist-title">Pilih Kasus</h2>
             <div class="card mb-3" id="formcaselist-random-box" style="display:none; background: rgba(0,75,135,0.05); border: 1px solid var(--primary);">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
@@ -323,7 +322,7 @@
         <!-- VIEW: SIMULATION FORM -->
         <div id="view-simulation" class="view">
             <div class="d-flex" style="justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <button class="btn btn-outline" onclick="navigate('dashboard')">Batal</button>
+                <button class="btn btn-outline" data-action-event="click" data-action="navigate" data-action-args='["dashboard"]'>Batal</button>
                 <div id="sim-badge-mode" class="tag" style="background: var(--info); color: white;">MODE LATIHAN</div>
             </div>
 
@@ -333,11 +332,11 @@
             </div>
 
             <div class="card">
-                <form id="simulation-form" onsubmit="event.preventDefault(); submitSimulation();">
+                <form id="simulation-form" data-action-event="submit" data-action="submit-simulation">
                     <div id="dynamic-form-container"></div>
                     
                     <div class="mt-3 text-right">
-                        <button type="button" id="btn-cek-jawaban" class="btn btn-outline" onclick="checkAnswers()" style="display: none;">Cek Jawaban Sementara</button>
+                        <button type="button" id="btn-cek-jawaban" class="btn btn-outline" data-action-event="click" data-action="checkAnswers" style="display: none;">Cek Jawaban Sementara</button>
                         <button type="submit" class="btn">Selesai & Kumpulkan Form</button>
                     </div>
                 </form>
@@ -347,7 +346,7 @@
         <!-- VIEW: FORM 1770 (mode isi formulir sungguhan, bukan Q&A) -->
         <div id="view-form1770" class="view">
             <div class="d-flex" style="justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <button class="btn btn-outline" onclick="navigate('dashboard')">Batal</button>
+                <button class="btn btn-outline" data-action-event="click" data-action="navigate" data-action-args='["dashboard"]'>Batal</button>
                 <div class="tag" style="background: var(--primary); color: white;">MODE ISI FORMULIR — SPT 1770</div>
             </div>
 
@@ -357,11 +356,11 @@
             </div>
 
             <div class="form1770-tabs">
-                <button type="button" class="form1770-tab-btn active" id="f1770-tabbtn-1" onclick="switchForm1770Tab(1)">① Lampiran I — Usaha/Pekerjaan Bebas</button>
-                <button type="button" class="form1770-tab-btn" id="f1770-tabbtn-2" onclick="switchForm1770Tab(2)">② Lampiran II — Bukti Potong</button>
-                <button type="button" class="form1770-tab-btn" id="f1770-tabbtn-3" onclick="switchForm1770Tab(3)">③ Lampiran III — Final &amp; Bukan Objek</button>
-                <button type="button" class="form1770-tab-btn" id="f1770-tabbtn-4" onclick="switchForm1770Tab(4)">④ Lampiran IV — Harta, Utang &amp; Keluarga</button>
-                <button type="button" class="form1770-tab-btn" id="f1770-tabbtn-5" onclick="switchForm1770Tab(5)">⑤ Induk SPT 1770</button>
+                <button type="button" class="form1770-tab-btn active" id="f1770-tabbtn-1" data-action-event="click" data-action="switchForm1770Tab" data-action-args='[1]'>① Lampiran I — Usaha/Pekerjaan Bebas</button>
+                <button type="button" class="form1770-tab-btn" id="f1770-tabbtn-2" data-action-event="click" data-action="switchForm1770Tab" data-action-args='[2]'>② Lampiran II — Bukti Potong</button>
+                <button type="button" class="form1770-tab-btn" id="f1770-tabbtn-3" data-action-event="click" data-action="switchForm1770Tab" data-action-args='[3]'>③ Lampiran III — Final &amp; Bukan Objek</button>
+                <button type="button" class="form1770-tab-btn" id="f1770-tabbtn-4" data-action-event="click" data-action="switchForm1770Tab" data-action-args='[4]'>④ Lampiran IV — Harta, Utang &amp; Keluarga</button>
+                <button type="button" class="form1770-tab-btn" id="f1770-tabbtn-5" data-action-event="click" data-action="switchForm1770Tab" data-action-args='[5]'>⑤ Induk SPT 1770</button>
             </div>
 
             <!-- TAB 1: LAMPIRAN I -->
@@ -370,7 +369,7 @@
 
                 <div class="form1770-row">
                     <div class="form1770-row-label">Metode Penghitungan Penghasilan Neto Usaha</div>
-                    <select class="form1770-input" id="f1770-usahaMode" onchange="toggleUsahaMode1770(); recalcForm1770();">
+                    <select class="form1770-input" id="f1770-usahaMode" data-action-event="change" data-action="toggle-usaha-mode-1770">
                         <option value="none">Tidak ada usaha/pekerjaan bebas</option>
                         <option value="pembukuan">Pembukuan (Peredaran Bruto − HPP − Biaya)</option>
                         <option value="nppn">Norma Penghitungan Penghasilan Neto (NPPN)</option>
@@ -381,15 +380,15 @@
                 <div id="f1770-usaha-pembukuan">
                     <div class="form1770-row">
                         <div class="form1770-row-label">1. Peredaran Bruto Usaha (Rp)</div>
-                        <input type="text" inputmode="numeric" class="form1770-input" id="f1770-peredaranBruto" oninput="recalcForm1770()" placeholder="0">
+                        <input type="text" inputmode="numeric" class="form1770-input" id="f1770-peredaranBruto" data-action-event="input" data-action="recalcForm1770" placeholder="0">
                     </div>
                     <div class="form1770-row">
                         <div class="form1770-row-label">2. Harga Pokok Penjualan / HPP (Rp)</div>
-                        <input type="text" inputmode="numeric" class="form1770-input" id="f1770-hpp" oninput="recalcForm1770()" placeholder="0">
+                        <input type="text" inputmode="numeric" class="form1770-input" id="f1770-hpp" data-action-event="input" data-action="recalcForm1770" placeholder="0">
                     </div>
                     <div class="form1770-row">
                         <div class="form1770-row-label">3. Biaya Usaha Lainnya (gaji, sewa, listrik, dll) (Rp)</div>
-                        <input type="text" inputmode="numeric" class="form1770-input" id="f1770-biayaUsaha" oninput="recalcForm1770()" placeholder="0">
+                        <input type="text" inputmode="numeric" class="form1770-input" id="f1770-biayaUsaha" data-action-event="input" data-action="recalcForm1770" placeholder="0">
                     </div>
                 </div>
 
@@ -397,11 +396,11 @@
                     <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Untuk pekerjaan bebas/usaha dengan peredaran bruto &lt; Rp 4,8 Miliar setahun yang memilih tidak menyelenggarakan pembukuan (Lampiran 2/3B).</p>
                     <div class="form1770-row">
                         <div class="form1770-row-label">Peredaran Bruto (Rp)</div>
-                        <input type="text" inputmode="numeric" class="form1770-input" id="f1770-nppnBruto" oninput="recalcForm1770()" placeholder="0">
+                        <input type="text" inputmode="numeric" class="form1770-input" id="f1770-nppnBruto" data-action-event="input" data-action="recalcForm1770" placeholder="0">
                     </div>
                     <div class="form1770-row">
                         <div class="form1770-row-label">Persentase Norma (%)</div>
-                        <input type="text" inputmode="numeric" class="form1770-input" id="f1770-nppnPersen" oninput="recalcForm1770()" placeholder="cth. 50">
+                        <input type="text" inputmode="numeric" class="form1770-input" id="f1770-nppnPersen" data-action-event="input" data-action="recalcForm1770" placeholder="cth. 50">
                     </div>
                 </div>
 
@@ -409,11 +408,11 @@
                     <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Untuk usaha dengan pembukuan yang laporan laba-ruginya masih perlu direkonsiliasi fiskal (biaya yang secara komersial dibebankan tetapi tidak boleh menjadi pengurang secara fiskal, sesuai Pasal 9 UU PPh, harus dikoreksi positif kembali).</p>
                     <div class="form1770-row">
                         <div class="form1770-row-label">Laba (Rugi) Komersial Usaha (Rp)</div>
-                        <input type="text" inputmode="numeric" class="form1770-input" id="f1770-labaKomersial" oninput="recalcForm1770()" placeholder="0">
+                        <input type="text" inputmode="numeric" class="form1770-input" id="f1770-labaKomersial" data-action-event="input" data-action="recalcForm1770" placeholder="0">
                     </div>
                     <h5 style="margin-top: 18px;">Koreksi Fiskal Positif</h5>
                     <div id="f1770-koreksipositif-rows"></div>
-                    <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addKoreksiPositifRow1770()">+ Tambah Koreksi Positif</button>
+                    <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addKoreksiPositifRow1770">+ Tambah Koreksi Positif</button>
                     <div class="form1770-row form1770-row-computed" style="margin-top: 12px;">
                         <div class="form1770-row-label"><strong>Total Koreksi Fiskal Positif</strong></div>
                         <div class="form1770-computed-value" id="f1770-totalKoreksiPositif">Rp 0</div>
@@ -432,7 +431,7 @@
                 <h4 class="form1770-sheet-title">LAMPIRAN II — Bagian A: Bukti Potong 1721-A1/A2 (Pekerjaan)</h4>
                 <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Diisi jika Wajib Pajak juga berstatus karyawan (satu atau lebih pemberi kerja). Tambahkan satu baris untuk tiap Bukti Potong 1721-A1/A2 yang disebutkan pada kasus.</p>
                 <div id="f1770-pekerjaan-rows"></div>
-                <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addPekerjaanRow1770()">+ Tambah Bukti Potong 1721-A1</button>
+                <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addPekerjaanRow1770">+ Tambah Bukti Potong 1721-A1</button>
                 <div class="form1770-row form1770-row-computed" style="margin-top: 16px;">
                     <div class="form1770-row-label"><strong>Total Penghasilan Neto dari Pekerjaan</strong></div>
                     <div class="form1770-computed-value" id="f1770-totalNetoPekerjaan">Rp 0</div>
@@ -446,7 +445,7 @@
                 <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Contoh: PPh 22/23/24/Pasal 15 yang dipotong/dipungut pihak lain atas kegiatan usaha.</p>
 
                 <div id="f1770-buktipotong-rows"></div>
-                <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addBuktiPotongRow()">+ Tambah Bukti Potong</button>
+                <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addBuktiPotongRow">+ Tambah Bukti Potong</button>
 
                 <div class="form1770-row form1770-row-computed" style="margin-top: 16px;">
                     <div class="form1770-row-label"><strong>Total Kredit Pajak Bagian B (Σ Bukti Potong Usaha)</strong></div>
@@ -462,7 +461,7 @@
                 <h5 style="margin-top: 10px;">A. Penghasilan yang Dikenakan PPh Final/Bersifat Final</h5>
                 <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Contoh: sewa tanah/bangunan (final 10%), bunga deposito/tabungan (final 20%), hadiah undian, dll. <strong>Tidak digabung ke Penghasilan Neto di Induk</strong> — sudah selesai pajaknya di sini (final).</p>
                 <div id="f1770-final-rows"></div>
-                <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addPenghasilanFinalRow()">+ Tambah Penghasilan Final</button>
+                <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addPenghasilanFinalRow">+ Tambah Penghasilan Final</button>
                 <div class="form1770-row form1770-row-computed" style="margin-top: 16px;">
                     <div class="form1770-row-label"><strong>Total PPh Final Terutang</strong></div>
                     <div class="form1770-computed-value" id="f1770-totalPphFinal">Rp 0</div>
@@ -471,7 +470,7 @@
                 <h5 style="margin-top: 30px;">B. Penghasilan yang Tidak Termasuk Objek Pajak</h5>
                 <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Contoh: warisan, bantuan/sumbangan/hibah, klaim asuransi, beasiswa. <strong>Tidak dikenakan pajak sama sekali</strong> dan tidak masuk perhitungan mana pun.</p>
                 <div id="f1770-bukanobjek-rows"></div>
-                <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addBukanObjekRow()">+ Tambah Penghasilan Bukan Objek</button>
+                <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addBukanObjekRow">+ Tambah Penghasilan Bukan Objek</button>
                 <div class="form1770-row form1770-row-computed" style="margin-top: 16px;">
                     <div class="form1770-row-label"><strong>Total Penghasilan Bukan Objek Pajak</strong></div>
                     <div class="form1770-computed-value" id="f1770-totalBukanObjek">Rp 0</div>
@@ -484,7 +483,7 @@
 
                 <h5 style="margin-top: 10px;">Daftar Harta pada Akhir Tahun</h5>
                 <div id="f1770-harta-rows"></div>
-                <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addHartaRow()">+ Tambah Harta</button>
+                <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addHartaRow">+ Tambah Harta</button>
                 <div class="form1770-row form1770-row-computed" style="margin-top: 16px;">
                     <div class="form1770-row-label"><strong>Total Harta</strong></div>
                     <div class="form1770-computed-value" id="f1770-totalHarta">Rp 0</div>
@@ -492,7 +491,7 @@
 
                 <h5 style="margin-top: 30px;">Daftar Kewajiban / Utang pada Akhir Tahun</h5>
                 <div id="f1770-utang-rows"></div>
-                <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addUtangRow()">+ Tambah Utang</button>
+                <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addUtangRow">+ Tambah Utang</button>
                 <div class="form1770-row form1770-row-computed" style="margin-top: 16px;">
                     <div class="form1770-row-label"><strong>Total Utang</strong></div>
                     <div class="form1770-computed-value" id="f1770-totalUtang">Rp 0</div>
@@ -501,7 +500,7 @@
                 <h5 style="margin-top: 30px;">Daftar Susunan Anggota Keluarga</h5>
                 <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Isi sesuai keluarga yang ditanggung — jumlahnya harus konsisten dengan Status PTKP yang dipilih di Induk (tab ⑤).</p>
                 <div id="f1770-keluarga-rows"></div>
-                <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addKeluargaRow()">+ Tambah Anggota Keluarga</button>
+                <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addKeluargaRow">+ Tambah Anggota Keluarga</button>
                 <div class="form1770-row form1770-row-computed" style="margin-top: 16px;">
                     <div class="form1770-row-label"><strong>Jumlah Anggota Keluarga Terdaftar</strong></div>
                     <div class="form1770-computed-value" id="f1770-jumlahKeluarga">0</div>
@@ -522,11 +521,11 @@
                 </div>
                 <div class="form1770-row">
                     <div class="form1770-row-label">2. Penghasilan Neto Dalam Negeri Lainnya (bunga, royalti, sewa non-final, dll — Rp)</div>
-                    <input type="text" inputmode="numeric" class="form1770-input" id="f1770-netoDNLainnya" oninput="recalcForm1770()" placeholder="0">
+                    <input type="text" inputmode="numeric" class="form1770-input" id="f1770-netoDNLainnya" data-action-event="input" data-action="recalcForm1770" placeholder="0">
                 </div>
                 <div class="form1770-row">
                     <div class="form1770-row-label">3. Zakat / Sumbangan Wajib Keagamaan (pengurang) (Rp)</div>
-                    <input type="text" inputmode="numeric" class="form1770-input" id="f1770-zakat" oninput="recalcForm1770()" placeholder="0">
+                    <input type="text" inputmode="numeric" class="form1770-input" id="f1770-zakat" data-action-event="input" data-action="recalcForm1770" placeholder="0">
                 </div>
                 <div class="form1770-row form1770-row-computed">
                     <div class="form1770-row-label"><strong>4. Jumlah Penghasilan Neto (1a + 1b + 2 − 3)</strong></div>
@@ -534,7 +533,7 @@
                 </div>
                 <div class="form1770-row">
                     <div class="form1770-row-label">5. Kompensasi Kerugian Tahun Sebelumnya (Rp)</div>
-                    <input type="text" inputmode="numeric" class="form1770-input" id="f1770-kompensasiKerugian" oninput="recalcForm1770()" placeholder="0">
+                    <input type="text" inputmode="numeric" class="form1770-input" id="f1770-kompensasiKerugian" data-action-event="input" data-action="recalcForm1770" placeholder="0">
                 </div>
                 <div class="form1770-row form1770-row-computed">
                     <div class="form1770-row-label"><strong>6. Penghasilan Neto Setelah Kompensasi (4 − 5)</strong></div>
@@ -542,7 +541,7 @@
                 </div>
                 <div class="form1770-row">
                     <div class="form1770-row-label">7. Status PTKP</div>
-                    <select class="form1770-input" id="f1770-ptkpStatus" onchange="recalcForm1770()">
+                    <select class="form1770-input" id="f1770-ptkpStatus" data-action-event="change" data-action="recalcForm1770">
                         <option value="">— Pilih —</option>
                         <option value="TK/0">TK/0</option>
                         <option value="TK/1">TK/1</option>
@@ -572,7 +571,7 @@
                 </div>
                 <div class="form1770-row">
                     <div class="form1770-row-label">10.b PPh Pasal 25 Dibayar Sendiri Sepanjang Tahun (Rp)</div>
-                    <input type="text" inputmode="numeric" class="form1770-input" id="f1770-angsuranSendiri" oninput="recalcForm1770()" placeholder="0">
+                    <input type="text" inputmode="numeric" class="form1770-input" id="f1770-angsuranSendiri" data-action-event="input" data-action="recalcForm1770" placeholder="0">
                 </div>
                 <div class="form1770-row form1770-row-computed">
                     <div class="form1770-row-label"><strong>11. Jumlah Kredit Pajak (10.a + 10.b)</strong></div>
@@ -585,7 +584,7 @@
 
                 <div class="form1770-row" style="margin-top: 20px;">
                     <div class="form1770-row-label">13. Hanya Menerima Penghasilan Teratur dari Pekerjaan?</div>
-                    <select class="form1770-input" id="f1770-hanyaTeratur" onchange="recalcForm1770()">
+                    <select class="form1770-input" id="f1770-hanyaTeratur" data-action-event="change" data-action="recalcForm1770">
                         <option value="">— Pilih —</option>
                         <option value="Ya">Ya</option>
                         <option value="Tidak">Tidak</option>
@@ -604,15 +603,15 @@
             </div>
 
             <div class="mt-3 d-flex" style="justify-content: flex-end; gap: 10px; flex-wrap: wrap;">
-                <button type="button" class="btn btn-outline no-print" onclick="downloadForm1770PDF()">Download PDF Formulir</button>
-                <button type="button" class="btn" onclick="checkForm1770Answers()">Selesai &amp; Cek Jawaban</button>
+                <button type="button" class="btn btn-outline no-print" data-action-event="click" data-action="downloadForm1770PDF">Download PDF Formulir</button>
+                <button type="button" class="btn" data-action-event="click" data-action="checkForm1770Answers">Selesai &amp; Cek Jawaban</button>
             </div>
         </div>
 
         <!-- VIEW: FORM 1770 SS (mode isi formulir sungguhan) -->
         <div id="view-form1770ss" class="view">
             <div class="d-flex" style="justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <button class="btn btn-outline" onclick="navigate('dashboard')">Batal</button>
+                <button class="btn btn-outline" data-action-event="click" data-action="navigate" data-action-args='["dashboard"]'>Batal</button>
                 <div class="tag" style="background: var(--primary); color: white;">MODE ISI FORMULIR — SPT 1770 SS</div>
             </div>
 
@@ -625,11 +624,11 @@
                 <h4 class="form1770-sheet-title">BAGIAN A — PAJAK PENGHASILAN (sesuai Bukti Potong 1721-A1/A2)</h4>
                 <div class="form1770-row">
                     <div class="form1770-row-label">1. Penghasilan Bruto Dalam Negeri Sehubungan dengan Pekerjaan (Rp)</div>
-                    <input type="text" inputmode="numeric" class="form1770-input" id="f1770ss-bruto" oninput="recalcForm1770SS()" placeholder="0">
+                    <input type="text" inputmode="numeric" class="form1770-input" id="f1770ss-bruto" data-action-event="input" data-action="recalcForm1770SS" placeholder="0">
                 </div>
                 <div class="form1770-row">
                     <div class="form1770-row-label">2. Pengurang (Biaya Jabatan 5%, maks. Rp 500.000/bulan) (Rp)</div>
-                    <input type="text" inputmode="numeric" class="form1770-input" id="f1770ss-biayaJabatan" oninput="recalcForm1770SS()" placeholder="0">
+                    <input type="text" inputmode="numeric" class="form1770-input" id="f1770ss-biayaJabatan" data-action-event="input" data-action="recalcForm1770SS" placeholder="0">
                 </div>
                 <div class="form1770-row form1770-row-computed">
                     <div class="form1770-row-label"><strong>3. Penghasilan Neto (1 − 2)</strong></div>
@@ -637,7 +636,7 @@
                 </div>
                 <div class="form1770-row">
                     <div class="form1770-row-label">4. Status PTKP</div>
-                    <select class="form1770-input" id="f1770ss-ptkpStatus" onchange="recalcForm1770SS()">
+                    <select class="form1770-input" id="f1770ss-ptkpStatus" data-action-event="change" data-action="recalcForm1770SS">
                         <option value="">— Pilih —</option>
                         <option value="TK/0">TK/0</option>
                         <option value="TK/1">TK/1</option>
@@ -663,7 +662,7 @@
                 </div>
                 <div class="form1770-row">
                     <div class="form1770-row-label">7. PPh yang Dipotong Pemberi Kerja (sesuai Bukti Potong 1721-A1/A2) (Rp)</div>
-                    <input type="text" inputmode="numeric" class="form1770-input" id="f1770ss-pphDipotong" oninput="recalcForm1770SS()" placeholder="0">
+                    <input type="text" inputmode="numeric" class="form1770-input" id="f1770ss-pphDipotong" data-action-event="input" data-action="recalcForm1770SS" placeholder="0">
                 </div>
                 <div class="form1770-row form1770-row-computed form1770-row-final">
                     <div class="form1770-row-label"><strong>8. PPh Kurang / Lebih Bayar (6 − 7)</strong></div>
@@ -675,24 +674,24 @@
                 <h4 class="form1770-sheet-title">BAGIAN B — HARTA DAN KEWAJIBAN PADA AKHIR TAHUN PAJAK</h4>
                 <div class="form1770-row">
                     <div class="form1770-row-label">Total Harta (Rp)</div>
-                    <input type="text" inputmode="numeric" class="form1770-input" id="f1770ss-totalHarta" oninput="recalcForm1770SS()" placeholder="0">
+                    <input type="text" inputmode="numeric" class="form1770-input" id="f1770ss-totalHarta" data-action-event="input" data-action="recalcForm1770SS" placeholder="0">
                 </div>
                 <div class="form1770-row">
                     <div class="form1770-row-label">Total Kewajiban/Utang (Rp)</div>
-                    <input type="text" inputmode="numeric" class="form1770-input" id="f1770ss-totalUtang" oninput="recalcForm1770SS()" placeholder="0">
+                    <input type="text" inputmode="numeric" class="form1770-input" id="f1770ss-totalUtang" data-action-event="input" data-action="recalcForm1770SS" placeholder="0">
                 </div>
             </div>
 
             <div class="mt-3 d-flex" style="justify-content: flex-end; gap: 10px; flex-wrap: wrap;">
-                <button type="button" class="btn btn-outline no-print" onclick="downloadForm1770SSPDF()">Download PDF Formulir</button>
-                <button type="button" class="btn" onclick="checkForm1770SSAnswers()">Selesai &amp; Cek Jawaban</button>
+                <button type="button" class="btn btn-outline no-print" data-action-event="click" data-action="downloadForm1770SSPDF">Download PDF Formulir</button>
+                <button type="button" class="btn" data-action-event="click" data-action="checkForm1770SSAnswers">Selesai &amp; Cek Jawaban</button>
             </div>
         </div>
 
         <!-- VIEW: FORM 1770 S (mode isi formulir sungguhan) -->
         <div id="view-form1770s" class="view">
             <div class="d-flex" style="justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <button class="btn btn-outline" onclick="navigate('dashboard')">Batal</button>
+                <button class="btn btn-outline" data-action-event="click" data-action="navigate" data-action-args='["dashboard"]'>Batal</button>
                 <div class="tag" style="background: var(--primary); color: white;">MODE ISI FORMULIR — SPT 1770 S</div>
             </div>
 
@@ -702,10 +701,10 @@
             </div>
 
             <div class="form1770-tabs">
-                <button type="button" class="form1770-tab-btn active" id="f1770s-tabbtn-1" onclick="switchForm1770STab(1)">① Lampiran I-A — Bukti Potong 1721-A1</button>
-                <button type="button" class="form1770-tab-btn" id="f1770s-tabbtn-2" onclick="switchForm1770STab(2)">② Lampiran I-B/C — DN Lainnya &amp; Final</button>
-                <button type="button" class="form1770-tab-btn" id="f1770s-tabbtn-3" onclick="switchForm1770STab(3)">③ Lampiran II — Harta, Utang &amp; Keluarga</button>
-                <button type="button" class="form1770-tab-btn" id="f1770s-tabbtn-4" onclick="switchForm1770STab(4)">④ Induk SPT 1770 S</button>
+                <button type="button" class="form1770-tab-btn active" id="f1770s-tabbtn-1" data-action-event="click" data-action="switchForm1770STab" data-action-args='[1]'>① Lampiran I-A — Bukti Potong 1721-A1</button>
+                <button type="button" class="form1770-tab-btn" id="f1770s-tabbtn-2" data-action-event="click" data-action="switchForm1770STab" data-action-args='[2]'>② Lampiran I-B/C — DN Lainnya &amp; Final</button>
+                <button type="button" class="form1770-tab-btn" id="f1770s-tabbtn-3" data-action-event="click" data-action="switchForm1770STab" data-action-args='[3]'>③ Lampiran II — Harta, Utang &amp; Keluarga</button>
+                <button type="button" class="form1770-tab-btn" id="f1770s-tabbtn-4" data-action-event="click" data-action="switchForm1770STab" data-action-args='[4]'>④ Induk SPT 1770 S</button>
             </div>
 
             <!-- TAB 1: LAMPIRAN I-A -->
@@ -713,7 +712,7 @@
                 <h4 class="form1770-sheet-title">LAMPIRAN I BAGIAN A — Daftar Pemotongan PPh Pasal 21 oleh Pemberi Kerja (Bukti Potong 1721-A1/A2)</h4>
                 <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Tambahkan satu baris untuk tiap pemberi kerja/Bukti Potong yang disebutkan pada kasus.</p>
                 <div id="f1770s-pekerjaan-rows"></div>
-                <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addPekerjaanRowS()">+ Tambah Bukti Potong 1721-A1</button>
+                <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addPekerjaanRowS">+ Tambah Bukti Potong 1721-A1</button>
                 <div class="form1770-row form1770-row-computed" style="margin-top: 16px;">
                     <div class="form1770-row-label"><strong>Total Penghasilan Neto dari Pekerjaan</strong></div>
                     <div class="form1770-computed-value" id="f1770s-totalNetoPekerjaan">Rp 0</div>
@@ -730,7 +729,7 @@
                 <h4 class="form1770-sheet-title">LAMPIRAN I BAGIAN B — Penghasilan Neto Dalam Negeri Lainnya</h4>
                 <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Contoh: bunga (non-final), royalti, sewa non-final, penghargaan, dll — DIGABUNG ke penghasilan neto di Induk.</p>
                 <div id="f1770s-dnlainnya-rows"></div>
-                <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addDNLainnyaRowS()">+ Tambah Penghasilan DN Lainnya</button>
+                <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addDNLainnyaRowS">+ Tambah Penghasilan DN Lainnya</button>
                 <div class="form1770-row form1770-row-computed" style="margin-top: 16px;">
                     <div class="form1770-row-label"><strong>Total Penghasilan DN Lainnya</strong></div>
                     <div class="form1770-computed-value" id="f1770s-totalDNLainnya">Rp 0</div>
@@ -740,7 +739,7 @@
                 <h5 style="margin-top: 10px;">Penghasilan yang Dikenakan PPh Final/Bersifat Final</h5>
                 <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Contoh: bunga deposito/tabungan (final 20%), sewa tanah/bangunan (final 10%), hadiah undian, dll. <strong>Tidak digabung ke Penghasilan Neto di Induk.</strong></p>
                 <div id="f1770s-final-rows"></div>
-                <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addFinalRowS()">+ Tambah Penghasilan Final</button>
+                <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addFinalRowS">+ Tambah Penghasilan Final</button>
                 <div class="form1770-row form1770-row-computed" style="margin-top: 16px;">
                     <div class="form1770-row-label"><strong>Total PPh Final Terutang</strong></div>
                     <div class="form1770-computed-value" id="f1770s-totalPphFinal">Rp 0</div>
@@ -749,7 +748,7 @@
                 <h5 style="margin-top: 30px;">Penghasilan yang Tidak Termasuk Objek Pajak</h5>
                 <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Contoh: warisan, bantuan/sumbangan/hibah, klaim asuransi, beasiswa. Tidak dikenakan pajak sama sekali.</p>
                 <div id="f1770s-bukanobjek-rows"></div>
-                <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addBukanObjekRowS()">+ Tambah Penghasilan Bukan Objek</button>
+                <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addBukanObjekRowS">+ Tambah Penghasilan Bukan Objek</button>
                 <div class="form1770-row form1770-row-computed" style="margin-top: 16px;">
                     <div class="form1770-row-label"><strong>Total Penghasilan Bukan Objek Pajak</strong></div>
                     <div class="form1770-computed-value" id="f1770s-totalBukanObjek">Rp 0</div>
@@ -762,7 +761,7 @@
 
                 <h5 style="margin-top: 10px;">Daftar Harta pada Akhir Tahun</h5>
                 <div id="f1770s-harta-rows"></div>
-                <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addHartaRowS()">+ Tambah Harta</button>
+                <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addHartaRowS">+ Tambah Harta</button>
                 <div class="form1770-row form1770-row-computed" style="margin-top: 16px;">
                     <div class="form1770-row-label"><strong>Total Harta</strong></div>
                     <div class="form1770-computed-value" id="f1770s-totalHarta">Rp 0</div>
@@ -770,7 +769,7 @@
 
                 <h5 style="margin-top: 30px;">Daftar Kewajiban / Utang pada Akhir Tahun</h5>
                 <div id="f1770s-utang-rows"></div>
-                <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addUtangRowS()">+ Tambah Utang</button>
+                <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addUtangRowS">+ Tambah Utang</button>
                 <div class="form1770-row form1770-row-computed" style="margin-top: 16px;">
                     <div class="form1770-row-label"><strong>Total Utang</strong></div>
                     <div class="form1770-computed-value" id="f1770s-totalUtang">Rp 0</div>
@@ -779,7 +778,7 @@
                 <h5 style="margin-top: 30px;">Daftar Susunan Anggota Keluarga</h5>
                 <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Isi sesuai keluarga yang ditanggung — jumlahnya harus konsisten dengan Status PTKP yang dipilih di Induk (tab ④).</p>
                 <div id="f1770s-keluarga-rows"></div>
-                <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addKeluargaRowS()">+ Tambah Anggota Keluarga</button>
+                <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addKeluargaRowS">+ Tambah Anggota Keluarga</button>
                 <div class="form1770-row form1770-row-computed" style="margin-top: 16px;">
                     <div class="form1770-row-label"><strong>Jumlah Anggota Keluarga Terdaftar</strong></div>
                     <div class="form1770-computed-value" id="f1770s-jumlahKeluarga">0</div>
@@ -800,7 +799,7 @@
                 </div>
                 <div class="form1770-row">
                     <div class="form1770-row-label">3. Penghasilan Neto Luar Negeri (jika ada, Rp)</div>
-                    <input type="text" inputmode="numeric" class="form1770-input" id="f1770s-netoLN" oninput="recalcForm1770S()" placeholder="0">
+                    <input type="text" inputmode="numeric" class="form1770-input" id="f1770s-netoLN" data-action-event="input" data-action="recalcForm1770S" placeholder="0">
                 </div>
                 <div class="form1770-row form1770-row-computed">
                     <div class="form1770-row-label"><strong>4. Jumlah Penghasilan Neto (1 + 2 + 3)</strong></div>
@@ -808,7 +807,7 @@
                 </div>
                 <div class="form1770-row">
                     <div class="form1770-row-label">5. Zakat / Sumbangan Wajib Keagamaan (pengurang) (Rp)</div>
-                    <input type="text" inputmode="numeric" class="form1770-input" id="f1770s-zakat" oninput="recalcForm1770S()" placeholder="0">
+                    <input type="text" inputmode="numeric" class="form1770-input" id="f1770s-zakat" data-action-event="input" data-action="recalcForm1770S" placeholder="0">
                 </div>
                 <div class="form1770-row form1770-row-computed">
                     <div class="form1770-row-label"><strong>6. Jumlah Penghasilan Neto Setelah Pengurang (4 − 5)</strong></div>
@@ -816,7 +815,7 @@
                 </div>
                 <div class="form1770-row">
                     <div class="form1770-row-label">7. Status PTKP</div>
-                    <select class="form1770-input" id="f1770s-ptkpStatus" onchange="recalcForm1770S()">
+                    <select class="form1770-input" id="f1770s-ptkpStatus" data-action-event="change" data-action="recalcForm1770S">
                         <option value="">— Pilih —</option>
                         <option value="TK/0">TK/0</option>
                         <option value="TK/1">TK/1</option>
@@ -860,15 +859,15 @@
             </div>
 
             <div class="mt-3 d-flex" style="justify-content: flex-end; gap: 10px; flex-wrap: wrap;">
-                <button type="button" class="btn btn-outline no-print" onclick="downloadForm1770SPDF()">Download PDF Formulir</button>
-                <button type="button" class="btn" onclick="checkForm1770SAnswers()">Selesai &amp; Cek Jawaban</button>
+                <button type="button" class="btn btn-outline no-print" data-action-event="click" data-action="downloadForm1770SPDF">Download PDF Formulir</button>
+                <button type="button" class="btn" data-action-event="click" data-action="checkForm1770SAnswers">Selesai &amp; Cek Jawaban</button>
             </div>
         </div>
 
         <!-- VIEW: FORM 1771 (Badan) — mode isi formulir sungguhan -->
         <div id="view-form1771" class="view">
             <div class="d-flex" style="justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <button class="btn btn-outline" onclick="navigate('dashboard')">Batal</button>
+                <button class="btn btn-outline" data-action-event="click" data-action="navigate" data-action-args='["dashboard"]'>Batal</button>
                 <div class="tag" id="f1771-scheme-badge" style="background: var(--primary); color: white;">MODE ISI FORMULIR — SPT 1771 (BADAN)</div>
             </div>
 
@@ -878,12 +877,12 @@
             </div>
 
             <div class="form1770-tabs">
-                <button type="button" class="form1770-tab-btn active" id="f1771-tabbtn-1" onclick="switchForm1771Tab(1)">① Lampiran I — Rekonsiliasi Fiskal</button>
-                <button type="button" class="form1770-tab-btn" id="f1771-tabbtn-2" onclick="switchForm1771Tab(2)">② Lampiran II — Rincian HPP &amp; Biaya</button>
-                <button type="button" class="form1770-tab-btn" id="f1771-tabbtn-3" onclick="switchForm1771Tab(3)">③ Lampiran III — Kredit Pajak</button>
-                <button type="button" class="form1770-tab-btn" id="f1771-tabbtn-4" onclick="switchForm1771Tab(4)">④ Lampiran IV — Final &amp; Bukan Objek</button>
-                <button type="button" class="form1770-tab-btn" id="f1771-tabbtn-5" onclick="switchForm1771Tab(5)">⑤ Lampiran V &amp; VI — Pemegang Saham, Pengurus &amp; Cabang</button>
-                <button type="button" class="form1770-tab-btn" id="f1771-tabbtn-6" onclick="switchForm1771Tab(6)">⑥ Induk SPT 1771</button>
+                <button type="button" class="form1770-tab-btn active" id="f1771-tabbtn-1" data-action-event="click" data-action="switchForm1771Tab" data-action-args='[1]'>① Lampiran I — Rekonsiliasi Fiskal</button>
+                <button type="button" class="form1770-tab-btn" id="f1771-tabbtn-2" data-action-event="click" data-action="switchForm1771Tab" data-action-args='[2]'>② Lampiran II — Rincian HPP &amp; Biaya</button>
+                <button type="button" class="form1770-tab-btn" id="f1771-tabbtn-3" data-action-event="click" data-action="switchForm1771Tab" data-action-args='[3]'>③ Lampiran III — Kredit Pajak</button>
+                <button type="button" class="form1770-tab-btn" id="f1771-tabbtn-4" data-action-event="click" data-action="switchForm1771Tab" data-action-args='[4]'>④ Lampiran IV — Final &amp; Bukan Objek</button>
+                <button type="button" class="form1770-tab-btn" id="f1771-tabbtn-5" data-action-event="click" data-action="switchForm1771Tab" data-action-args='[5]'>⑤ Lampiran V &amp; VI — Pemegang Saham, Pengurus &amp; Cabang</button>
+                <button type="button" class="form1770-tab-btn" id="f1771-tabbtn-6" data-action-event="click" data-action="switchForm1771Tab" data-action-args='[6]'>⑥ Induk SPT 1771</button>
             </div>
 
             <!-- TAB 1: LAMPIRAN I — REKONSILIASI FISKAL -->
@@ -894,7 +893,7 @@
                 <div id="f1771-lampiran1-normal">
                     <div class="form1770-row">
                         <div class="form1770-row-label">1. Peredaran Usaha (Rp)</div>
-                        <input type="text" inputmode="numeric" class="form1770-input" id="f1771-peredaranUsaha" oninput="recalcForm1771()" placeholder="0">
+                        <input type="text" inputmode="numeric" class="form1770-input" id="f1771-peredaranUsaha" data-action-event="input" data-action="recalcForm1771" placeholder="0">
                     </div>
                     <div class="form1770-row form1770-row-computed">
                         <div class="form1770-row-label">2. Harga Pokok Penjualan / HPP (otomatis dari Lampiran II)</div>
@@ -913,11 +912,11 @@
                     <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Contoh: jasa konsultasi tambahan, sewa, laba penjualan aset tetap, jasa manajemen ke anak usaha, dll — di luar kegiatan usaha utama.</p>
                     <div class="form1770-row">
                         <div class="form1770-row-label">Penghasilan Bruto Luar Usaha (Rp)</div>
-                        <input type="text" inputmode="numeric" class="form1770-input" id="f1771-luarUsahaBruto" oninput="recalcForm1771()" placeholder="0">
+                        <input type="text" inputmode="numeric" class="form1770-input" id="f1771-luarUsahaBruto" data-action-event="input" data-action="recalcForm1771" placeholder="0">
                     </div>
                     <div class="form1770-row">
                         <div class="form1770-row-label">Biaya Terkait Luar Usaha (Rp)</div>
-                        <input type="text" inputmode="numeric" class="form1770-input" id="f1771-biayaLuarUsaha" oninput="recalcForm1771()" placeholder="0">
+                        <input type="text" inputmode="numeric" class="form1770-input" id="f1771-biayaLuarUsaha" data-action-event="input" data-action="recalcForm1771" placeholder="0">
                     </div>
                     <div class="form1770-row form1770-row-computed">
                         <div class="form1770-row-label"><strong>Penghasilan Neto Luar Usaha</strong></div>
@@ -928,7 +927,7 @@
                     <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Diisi dari Lampiran Khusus 7A — penghasilan neto komersial dari cabang/usaha di luar negeri. Kredit pajak luar negeri (Pasal 24) atas penghasilan ini diisi terpisah di Lampiran III.</p>
                     <div class="form1770-row">
                         <div class="form1770-row-label">Penghasilan Neto Komersial Luar Negeri (Rp)</div>
-                        <input type="text" inputmode="numeric" class="form1770-input" id="f1771-penghasilanLN" oninput="recalcForm1771()" placeholder="0">
+                        <input type="text" inputmode="numeric" class="form1770-input" id="f1771-penghasilanLN" data-action-event="input" data-action="recalcForm1771" placeholder="0">
                     </div>
                     <div class="form1770-row form1770-row-computed">
                         <div class="form1770-row-label"><strong>Jumlah Penghasilan Neto Komersial (Usaha + Luar Usaha + Luar Negeri)</strong></div>
@@ -938,7 +937,7 @@
                     <h5 style="margin-top: 24px;">Koreksi Fiskal Positif</h5>
                     <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Contoh: sumbangan tidak dapat dikurangkan, sanksi administrasi pajak, biaya kepentingan pribadi pemegang saham, dll — menambah penghasilan fiskal.</p>
                     <div id="f1771-koreksipositif-rows"></div>
-                    <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addKoreksiPositifRow()">+ Tambah Koreksi Positif</button>
+                    <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addKoreksiPositifRow">+ Tambah Koreksi Positif</button>
                     <div class="form1770-row form1770-row-computed" style="margin-top: 12px;">
                         <div class="form1770-row-label"><strong>Total Koreksi Fiskal Positif</strong></div>
                         <div class="form1770-computed-value" id="f1771-totalKoreksiPositif">Rp 0</div>
@@ -947,7 +946,7 @@
                     <h5 style="margin-top: 24px;">Koreksi Fiskal Negatif</h5>
                     <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Contoh: penghasilan yang sudah dikenakan PPh final, penghasilan bukan objek pajak yang masih tercatat di komersial — mengurangi penghasilan fiskal.</p>
                     <div id="f1771-koreksinegatif-rows"></div>
-                    <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addKoreksiNegatifRow()">+ Tambah Koreksi Negatif</button>
+                    <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addKoreksiNegatifRow">+ Tambah Koreksi Negatif</button>
                     <div class="form1770-row form1770-row-computed" style="margin-top: 12px;">
                         <div class="form1770-row-label"><strong>Total Koreksi Fiskal Negatif</strong></div>
                         <div class="form1770-computed-value" id="f1771-totalKoreksiNegatif">Rp 0</div>
@@ -963,7 +962,7 @@
                     <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Bagian dari Penghasilan Neto Fiskal di atas yang sifatnya insidental/tidak rutin (mis. laba penjualan aset tetap) — HARUS dikeluarkan dari dasar penghitungan Angsuran PPh 25 tahun depan (Angka 14 di Induk), karena angsuran hanya dihitung dari penghasilan yang bersifat teratur.</p>
                     <div class="form1770-row">
                         <div class="form1770-row-label">Penghasilan Tidak Teratur / Insidental (Rp)</div>
-                        <input type="text" inputmode="numeric" class="form1770-input" id="f1771-penghasilanTidakTeratur" oninput="recalcForm1771()" placeholder="0">
+                        <input type="text" inputmode="numeric" class="form1770-input" id="f1771-penghasilanTidakTeratur" data-action-event="input" data-action="recalcForm1771" placeholder="0">
                     </div>
                 </div>
 
@@ -972,7 +971,7 @@
                     <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px;">Badan ini memakai skema <strong>PPh Final UMKM (PP 55/2022)</strong> — rekonsiliasi fiskal, koreksi positif/negatif, dan fasilitas Pasal 31E <strong>tidak berlaku</strong> untuk skema ini. Cukup isi peredaran usaha bruto.</p>
                     <div class="form1770-row">
                         <div class="form1770-row-label">1. Peredaran Usaha Bruto Setahun (Rp)</div>
-                        <input type="text" inputmode="numeric" class="form1770-input" id="f1771-umkmPeredaranUsaha" oninput="recalcForm1771()" placeholder="0">
+                        <input type="text" inputmode="numeric" class="form1770-input" id="f1771-umkmPeredaranUsaha" data-action-event="input" data-action="recalcForm1771" placeholder="0">
                     </div>
                     <div class="form1770-row form1770-row-computed form1770-row-final">
                         <div class="form1770-row-label"><strong>PPh Final Terutang (0,5% × Peredaran Usaha)</strong></div>
@@ -988,7 +987,7 @@
 
                     <h5 style="margin-top: 10px;">Rincian Harga Pokok Penjualan (HPP)</h5>
                     <div id="f1771-hpprincian-rows"></div>
-                    <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addHppRincianRow()">+ Tambah Komponen HPP</button>
+                    <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addHppRincianRow">+ Tambah Komponen HPP</button>
                     <div class="form1770-row form1770-row-computed" style="margin-top: 12px;">
                         <div class="form1770-row-label"><strong>Total HPP</strong></div>
                         <div class="form1770-computed-value" id="f1771-totalHppRincian">Rp 0</div>
@@ -996,7 +995,7 @@
 
                     <h5 style="margin-top: 30px;">Rincian Biaya Usaha Lainnya</h5>
                     <div id="f1771-biayarincian-rows"></div>
-                    <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addBiayaRincianRow()">+ Tambah Komponen Biaya</button>
+                    <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addBiayaRincianRow">+ Tambah Komponen Biaya</button>
                     <div class="form1770-row form1770-row-computed" style="margin-top: 12px;">
                         <div class="form1770-row-label"><strong>Total Biaya Usaha Lainnya</strong></div>
                         <div class="form1770-computed-value" id="f1771-totalBiayaRincian">Rp 0</div>
@@ -1014,7 +1013,7 @@
                 <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Masukkan PPh 22/23/24, PPh 25, atau setoran PPh Final UMKM. Jenis kredit yang tidak sesuai skema tidak mengurangi pajak terutang.</p>
 
                 <div id="f1771-kreditpajak-rows"></div>
-                <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addKreditPajakRow1771()">+ Tambah Kredit Pajak</button>
+                <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addKreditPajakRow1771">+ Tambah Kredit Pajak</button>
                 <p id="f1771-kredit-warning" role="status" hidden style="font-size: 0.85rem; color: var(--danger); margin-top: 10px;"></p>
 
                 <div class="form1770-row form1770-row-computed" style="margin-top: 16px;">
@@ -1030,7 +1029,7 @@
 
                 <h5 style="margin-top: 10px;">A. Penghasilan yang Dikenakan PPh Final/Bersifat Final</h5>
                 <div id="f1771-final-rows"></div>
-                <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addPenghasilanFinalRow1771()">+ Tambah Penghasilan Final</button>
+                <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addPenghasilanFinalRow1771">+ Tambah Penghasilan Final</button>
                 <div class="form1770-row form1770-row-computed" style="margin-top: 16px;">
                     <div class="form1770-row-label"><strong>Total PPh Final Terutang</strong></div>
                     <div class="form1770-computed-value" id="f1771-totalPphFinal">Rp 0</div>
@@ -1038,7 +1037,7 @@
 
                 <h5 style="margin-top: 30px;">B. Penghasilan yang Tidak Termasuk Objek Pajak</h5>
                 <div id="f1771-bukanobjek-rows"></div>
-                <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addBukanObjekRow1771()">+ Tambah Penghasilan Bukan Objek</button>
+                <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addBukanObjekRow1771">+ Tambah Penghasilan Bukan Objek</button>
                 <div class="form1770-row form1770-row-computed" style="margin-top: 16px;">
                     <div class="form1770-row-label"><strong>Total Penghasilan Bukan Objek Pajak</strong></div>
                     <div class="form1770-computed-value" id="f1771-totalBukanObjek">Rp 0</div>
@@ -1051,7 +1050,7 @@
 
                 <h5 style="margin-top: 10px;">Daftar Pemegang Saham / Pemilik Modal</h5>
                 <div id="f1771-pemegangsaham-rows"></div>
-                <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addPemegangSahamRow()">+ Tambah Pemegang Saham</button>
+                <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addPemegangSahamRow">+ Tambah Pemegang Saham</button>
                 <div class="form1770-row form1770-row-computed" style="margin-top: 16px;">
                     <div class="form1770-row-label"><strong>Jumlah Pemegang Saham Terdaftar</strong></div>
                     <div class="form1770-computed-value" id="f1771-jumlahPemegangSaham">0</div>
@@ -1059,7 +1058,7 @@
 
                 <h5 style="margin-top: 30px;">Susunan Pengurus &amp; Komisaris</h5>
                 <div id="f1771-pengurus-rows"></div>
-                <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addPengurusRow()">+ Tambah Pengurus/Komisaris</button>
+                <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addPengurusRow">+ Tambah Pengurus/Komisaris</button>
                 <div class="form1770-row form1770-row-computed" style="margin-top: 16px;">
                     <div class="form1770-row-label"><strong>Jumlah Pengurus/Komisaris Terdaftar</strong></div>
                     <div class="form1770-computed-value" id="f1771-jumlahPengurus">0</div>
@@ -1068,7 +1067,7 @@
                 <h5 style="margin-top: 30px;">Daftar Cabang Utama Perusahaan</h5>
                 <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Kosongkan kalau perusahaan tidak punya cabang.</p>
                 <div id="f1771-cabang-rows"></div>
-                <button type="button" class="btn btn-outline" style="margin-top: 8px;" onclick="addCabangRow()">+ Tambah Cabang</button>
+                <button type="button" class="btn btn-outline" style="margin-top: 8px;" data-action-event="click" data-action="addCabangRow">+ Tambah Cabang</button>
                 <div class="form1770-row form1770-row-computed" style="margin-top: 16px;">
                     <div class="form1770-row-label"><strong>Jumlah Cabang Terdaftar</strong></div>
                     <div class="form1770-computed-value" id="f1771-jumlahCabang">0</div>
@@ -1091,7 +1090,7 @@
                     </div>
                     <div class="form1770-row">
                         <div class="form1770-row-label">3. Kompensasi Kerugian Fiskal Tahun Sebelumnya (Rp)</div>
-                        <input type="text" inputmode="numeric" class="form1770-input" id="f1771-kompensasiKerugian" oninput="recalcForm1771()" placeholder="0">
+                        <input type="text" inputmode="numeric" class="form1770-input" id="f1771-kompensasiKerugian" data-action-event="input" data-action="recalcForm1771" placeholder="0">
                     </div>
                     <div class="form1770-row form1770-row-computed">
                         <div class="form1770-row-label"><strong>4. Penghasilan Kena Pajak / PKP (2 − 3)</strong></div>
@@ -1148,8 +1147,8 @@
             </div>
 
             <div class="mt-3 d-flex" style="justify-content: flex-end; gap: 10px; flex-wrap: wrap;">
-                <button type="button" class="btn btn-outline no-print" onclick="downloadForm1771PDF()">Download PDF Formulir</button>
-                <button type="button" class="btn" onclick="checkForm1771Answers()">Selesai &amp; Cek Jawaban</button>
+                <button type="button" class="btn btn-outline no-print" data-action-event="click" data-action="downloadForm1771PDF">Download PDF Formulir</button>
+                <button type="button" class="btn" data-action-event="click" data-action="checkForm1771Answers">Selesai &amp; Cek Jawaban</button>
             </div>
         </div>
 
@@ -1167,9 +1166,9 @@
                 </div>
 
                 <div class="mt-3 d-flex no-print" style="justify-content: center; margin-top: 30px; gap: 10px; flex-wrap: wrap;">
-                    <button class="btn btn-outline" onclick="window.print()">Cetak (Print)</button>
-                    <button class="btn btn-outline" id="btnDownloadResultPdf" onclick="downloadResultPDF()">Download PDF</button>
-                    <button class="btn" onclick="navigate('dashboard')">Kembali ke Dashboard</button>
+                    <button class="btn btn-outline" data-action-event="click" data-action="print">Cetak (Print)</button>
+                    <button class="btn btn-outline" id="btnDownloadResultPdf" data-action-event="click" data-action="downloadResultPDF">Download PDF</button>
+                    <button class="btn" data-action-event="click" data-action="navigate" data-action-args='["dashboard"]'>Kembali ke Dashboard</button>
                 </div>
                 <p class="no-print" id="resultPdfStatus" style="font-size: 0.85rem; margin-top: 8px; min-height: 18px;"></p>
             </div>
@@ -1177,7 +1176,7 @@
 
         <!-- VIEW: HISTORY -->
         <div id="view-history" class="view">
-            <button class="btn btn-outline mb-3" onclick="navigate('dashboard')">← Kembali</button>
+            <button class="btn btn-outline mb-3" data-action-event="click" data-action="navigate" data-action-args='["dashboard"]'>← Kembali</button>
             <div class="card">
                 <h3>Riwayat Latihan</h3>
                 <table style="width: 100%; text-align: left; border-collapse: collapse; margin-top: 15px;">
@@ -1210,7 +1209,7 @@
 
         <!-- VIEW: PANDUAN CORETAX -->
         <div id="view-coretax" class="view">
-            <button class="btn btn-outline mb-3" onclick="navigate('dashboard')">← Kembali</button>
+            <button class="btn btn-outline mb-3" data-action-event="click" data-action="navigate" data-action-args='["dashboard"]'>← Kembali</button>
             <div class="card">
                 <div class="guide-hero">
                     <h3 style="margin: 0;">Panduan Coretax</h3>
@@ -1279,28 +1278,20 @@
 
                 <div class="actions">
                     <a class="btn" href="https://www.pajak.go.id/index.php/id/reformdjp/coretax/" target="_blank" rel="noopener">Buka Coretax</a>
-                    <button class="btn btn-outline" onclick="navigate('dashboard')">Kembali ke Dashboard</button>
+                    <button class="btn btn-outline" data-action-event="click" data-action="navigate" data-action-args='["dashboard"]'>Kembali ke Dashboard</button>
                 </div>
             </div>
         </div>
 
         <!-- VIEW: TABLOID PAJAK -->
         <div id="view-tabloid" class="view">
-            <button class="btn btn-outline mb-3" onclick="navigate('dashboard')">← Kembali</button>
+            <button class="btn btn-outline mb-3" data-action-event="click" data-action="navigate" data-action-args='["dashboard"]'>← Kembali</button>
             <div class="card">
                 <h3>Tabloid Pajak</h3>
                 <p style="margin-bottom: 18px; color: var(--text-main); line-height: 1.7;">Info peraturan pajak terbaru selalu berasal dari sumber resmi Direktorat Jenderal Pajak. Klik link berikut untuk membuka halaman resmi dan memperoleh update langsung dari pemerintah.</p>
                 <div class="card" style="background: rgba(0, 75, 135, 0.04); border: 1px solid rgba(0, 75, 135, 0.15); margin-bottom: 18px;">
-                    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center;">
-                        <div>
-                            <h4 style="margin:0 0 8px 0;">Feed Update Realtime (Mockup)</h4>
-                            <p style="margin:0; color: var(--text-muted); line-height:1.5;">Memuat data dari API publik gratis sebagai demo fitur update otomatis.</p>
-                        </div>
-                        <button class="btn btn-outline" type="button" onclick="fetchRegulationUpdates(true)">Refresh Sekarang</button>
-                    </div>
-                    <div id="tabloid-status" style="margin-top: 16px; color: var(--text-main); font-weight: 600;">Menunggu update...</div>
-                    <div id="tabloid-feed" style="margin-top: 16px; display: grid; gap: 14px;"></div>
-                    <div id="tabloid-last-updated" style="margin-top: 14px; color: var(--text-muted); font-size: 0.95rem;"></div>
+                    <h4 style="margin:0 0 8px 0;">Pembaruan dari sumber resmi</h4>
+                    <p style="margin:0; color: var(--text-muted); line-height:1.5;">Aplikasi tidak mengambil feed berita pihak ketiga. Gunakan tautan resmi di bawah untuk melihat informasi terbaru.</p>
                 </div>
                 <div id="tabloid-links-container" style="display: grid; gap: 14px;"></div>
                 <div class="feedback success" style="margin-top: 18px; display: block;">
@@ -1347,7 +1338,7 @@
                             <input type="number" id="ter-bruto1" class="form-control" min="0" step="100000" value="15000000">
                         </div>
                     </div>
-                    <button type="button" class="btn" onclick="runSimulasiTER()">Simulasikan Dampak TER</button>
+                    <button type="button" class="btn" data-action-event="click" data-action="runSimulasiTER">Simulasikan Dampak TER</button>
                     <div class="calc-result" id="result-ter" hidden></div>
                 </div>
             </div>
@@ -1379,7 +1370,7 @@
                             <input type="number" id="thr-lain" class="form-control" min="0" step="100000" value="0">
                         </div>
                     </div>
-                    <button type="button" class="btn" onclick="runAnalisisTHR()">Analisis Dampak THR</button>
+                    <button type="button" class="btn" data-action-event="click" data-action="runAnalisisTHR">Analisis Dampak THR</button>
                     <div class="calc-result" id="result-thr" hidden></div>
                 </div>
             </div>
@@ -1404,7 +1395,7 @@
                             <input type="number" id="bd-thr" class="form-control" min="0" step="100000" value="12000000">
                         </div>
                     </div>
-                    <button type="button" class="btn" onclick="runBandingTERvsProgresif()">Bandingkan</button>
+                    <button type="button" class="btn" data-action-event="click" data-action="runBandingTERvsProgresif">Bandingkan</button>
                     <div class="calc-result" id="result-banding" hidden></div>
                 </div>
             </div>
@@ -1429,6 +1420,7 @@
     <script src="js/shared/progress-merge.js"></script>
     <script src="js/data/kasus-spt.js"></script>
     <script src="js/data/form-pembahasan.js"></script>
+    <script src="../../js/shared/bls-dialog.js"></script>
     <script src="js/app-main.js"></script>
     <script src="js/app-ui.js"></script>
     <script src="js/app-form1770.js"></script>
@@ -1445,5 +1437,6 @@
     <script src="data/knowledge-spt.js"></script>
     <script src="js/knowledge-init.js"></script>
   <script src="../../js/shared/app-shell.js"></script>
+  <script src="js/action-dispatcher.js"></script>
 </body>
 </html>

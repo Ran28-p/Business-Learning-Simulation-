@@ -1,0 +1,25 @@
+{
+  "_": "Jumlah warna hardcoded per file CSS (di luar deklarasi --token). Hanya boleh turun. Perbarui: node scripts/check-colors.mjs --update",
+  "files": {
+    "apps/accounting/css/styles.css": 77,
+    "apps/excel/css/responsive.css": 0,
+    "apps/excel/css/style.css": 15,
+    "apps/excel/interactive/css/style.css": 4,
+    "apps/game-hub/css/live.css": 12,
+    "apps/game-hub/css/quiz-theme.css": 20,
+    "apps/game-hub/css/style.css": 15,
+    "apps/pengajar/css/style.css": 4,
+    "apps/spt/css/styles.css": 51,
+    "apps/spt/css/tokens.css": 0,
+    "apps/spt/faktur_bupot/style.css": 21,
+    "apps/spt/formulir_spt/style_formulir.css": 16,
+    "apps/spt/modul_pajak/style.css": 7,
+    "apps/spt/tax_career/style.css": 50,
+    "apps/sql-pq/css/style.css": 28,
+    "css/design-system.css": 8,
+    "css/ds-modules.css": 1,
+    "css/knowledge-base.css": 17,
+    "css/portal.css": 7,
+    "css/responsive-foundation.css": 8
+  }
+}

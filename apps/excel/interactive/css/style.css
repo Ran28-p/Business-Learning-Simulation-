@@ -1,7 +1,7 @@
 .xl-shell { width: min(1260px, 100%); margin: 0 auto; padding: 28px 20px 52px; color: var(--efpg-ink-900); }
 .xl-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
 .xl-back { color: var(--efpg-green-700); font-size: 13px; font-weight: 700; text-decoration: none; }
-.xl-back:hover { text-decoration: underline; }
+@media (hover: hover) { .xl-back:hover { text-decoration: underline; } }
 .xl-header h1 { margin: 7px 0; color: var(--efpg-green-700); font-size: clamp(24px, 3vw, 32px); letter-spacing: -.03em; }
 .xl-header p { max-width: 700px; margin: 0; color: var(--efpg-ink-500); font-size: 14px; line-height: 1.65; }
 .xl-header-actions { justify-content: flex-end; }
@@ -11,11 +11,11 @@
 .xl-course-nav h2 { margin: 0 0 12px; color: var(--efpg-ink-700); font-size: 14px; }
 .xl-course-nav ol { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .xl-course-nav button { width: 100%; padding: 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--efpg-ink-700); font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
-.xl-course-nav button:hover { background: var(--efpg-canvas); }
+@media (hover: hover) { .xl-course-nav button:hover { background: var(--efpg-canvas); } }
 .xl-course-nav button[aria-current="step"] { border-color: var(--efpg-green-500); background: var(--efpg-green-50); color: var(--efpg-green-700); font-weight: 800; }
 .xl-lesson-done { float: right; color: var(--efpg-green-700); font-weight: 800; }
 .xl-workspace { min-width: 0; }
-.xl-card { padding: 20px; border: 1px solid var(--efpg-line); border-radius: 12px; margin-bottom: 16px; background: var(--efpg-paper); box-shadow: 0 6px 20px rgba(15, 23, 42, .04); }
+.xl-card { padding: 20px; border: 1px solid var(--efpg-line); border-radius: 12px; margin-bottom: 16px; background: var(--efpg-paper); box-shadow: 0 6px 20px rgba(11,20,50, .04); }
 .xl-card h2 { margin: 0 0 8px; font-size: 18px; }
 .xl-card p { color: var(--efpg-ink-500); font-size: 13px; line-height: 1.6; }
 .xl-lesson-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
@@ -42,14 +42,14 @@
 .xl-editor-heading p { margin: 0; }
 .xl-language-tag { padding: 5px 8px; border-radius: 6px; background: var(--efpg-canvas); white-space: nowrap; }
 .xl-label { display: block; margin: 14px 0 0; color: var(--efpg-ink-700); font-size: 12px; font-weight: 800; }
-.xl-label textarea { display: block; width: 100%; min-height: 210px; padding: 13px; border: 1px solid var(--efpg-line-strong); border-radius: 8px; margin-top: 7px; background: #17202b; color: #e5edf5; font: 13px/1.6 var(--font-mono, Consolas, monospace); tab-size: 4; resize: vertical; }
+.xl-label textarea { display: block; width: 100%; min-height: 210px; padding: 13px; border: 1px solid var(--efpg-line-strong); border-radius: 8px; margin-top: 7px; background: #0b1432; color: #e6eaf6; font: 13px/1.6 var(--font-mono, Consolas, monospace); tab-size: 4; resize: vertical; }
 .xl-hint { padding: 10px 12px; border-radius: 7px; margin: 10px 0 0; background: var(--efpg-canvas); color: var(--efpg-ink-700) !important; font-size: 12px !important; }
 .xl-hint[hidden], .xl-output[hidden] { display: none; }
 .xl-actions, .xl-course-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .xl-button { min-height: 38px; padding: 8px 12px; border: 1px solid var(--efpg-line-strong); border-radius: 7px; background: var(--efpg-paper); color: var(--efpg-green-700); font-size: 12px; font-weight: 700; cursor: pointer; }
-.xl-button:hover:not(:disabled) { background: var(--efpg-green-50); }
-.xl-button--primary { border-color: var(--efpg-green-700); background: var(--efpg-green-700); color: #fff; }
-.xl-button--primary:hover:not(:disabled) { background: var(--efpg-green-600); }
+@media (hover: hover) { .xl-button:hover:not(:disabled) { background: var(--efpg-green-50); } }
+.xl-button--primary { border-color: var(--efpg-green-700); background: var(--efpg-green-700); color: var(--ds-white); }
+@media (hover: hover) { .xl-button--primary:hover:not(:disabled) { background: var(--efpg-green-600); } }
 .xl-button:disabled { opacity: .5; cursor: not-allowed; }
 .xl-feedback { min-height: 1.5em; margin: 12px 0 0 !important; font-size: 12px !important; font-weight: 700; }
 .xl-feedback--success { color: var(--efpg-green-700) !important; }
@@ -71,3 +71,12 @@
   .xl-course-nav ol { grid-template-columns: 1fr; }
   .xl-language-tag { white-space: normal; }
 }
+
+/* Formula bar (hanya-baca) + sel terpilih */
+.xl-formula-bar { position: sticky; left: 0; display: flex; align-items: stretch; gap: 0; border-bottom: 1px solid var(--efpg-line); background: var(--efpg-canvas); font-size: 13px; }
+.xl-fx-name { min-width: 56px; padding: 8px 10px; border-right: 1px solid var(--efpg-line); font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.xl-fx-label { padding: 8px 10px; border-right: 1px solid var(--efpg-line); font-style: italic; color: var(--efpg-ink-500); }
+.xl-fx-value { flex: 1; min-width: 0; padding: 8px 10px; overflow-wrap: anywhere; }
+.xl-grid td { cursor: cell; }
+.xl-grid td.xl-cell--selected { outline: 2px solid var(--ds-primary); outline-offset: -2px; }
+.xl-grid td:focus-visible { outline: 2px solid var(--ds-primary); outline-offset: -2px; }

@@ -1,0 +1,90 @@
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--ds-bg);
+  color: var(--ds-text);
+}
+
+.privacy-header {
+  padding: 18px clamp(16px, 4vw, 32px);
+  background: var(--ds-navy-900);
+}
+
+.privacy-back {
+  color: var(--ds-white);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.privacy-back:focus-visible {
+  outline: 2px solid var(--ds-white);
+  outline-offset: 4px;
+}
+
+.privacy-page {
+  display: grid;
+  gap: var(--ds-sp-4);
+  max-width: 840px;
+  margin: 0 auto;
+  padding: var(--ds-sp-8) clamp(16px, 4vw, 32px) 56px;
+}
+
+.privacy-page h1,
+.privacy-page h2,
+.privacy-page p {
+  margin-top: 0;
+}
+
+.privacy-page h1 {
+  margin-bottom: 0;
+  font-size: var(--ds-fs-2xl);
+}
+
+.privacy-page h2 {
+  margin-bottom: var(--ds-sp-2);
+  font-size: var(--ds-fs-lg);
+}
+
+.privacy-page p,
+.privacy-page li {
+  line-height: 1.65;
+}
+
+.privacy-lead {
+  max-width: 70ch;
+  color: var(--ds-muted);
+}
+
+.privacy-page section {
+  padding: var(--ds-sp-5);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-r-lg);
+  background: var(--ds-surface);
+}
+
+.privacy-page section p:last-child {
+  margin-bottom: 0;
+}
+
+.privacy-page a {
+  color: var(--ds-primary);
+}
+
+.privacy-page code {
+  overflow-wrap: anywhere;
+}
+
+.privacy-notice {
+  border-left: 4px solid var(--ds-warning);
+}
+
+@media (max-width: 600px) {
+  .privacy-page {
+    gap: var(--ds-sp-3);
+    padding-top: var(--ds-sp-5);
+  }
+
+  .privacy-page section {
+    padding: var(--ds-sp-4);
+  }
+}

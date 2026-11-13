@@ -16,21 +16,21 @@
     --danger: var(--sp-danger);
     --warning: var(--sp-warning);
     --info: var(--sp-primary);
-    --sidebar-bg: #0f172a;
-    --sidebar-text: #f8fafc;
+    --sidebar-bg: #0b1432;
+    --sidebar-text: #f7f4ed;
     --sidebar-width: 260px;
     --sidebar-collapsed-width: 72px;
     --radius: 12px;
     --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
     --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
-    --transition: all 0.2s ease;
+    --transition: color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease, opacity .2s ease;
 }
 
 /* --primary dkk. sudah otomatis ikut berubah saat [data-theme="dark"] aktif (lihat tokens.css).
    Di sini hanya token yang memang butuh nilai gelap khusus dan tidak berasal dari tokens.css. */
 [data-theme="dark"] {
-    --sidebar-bg: #020617;
-    --sidebar-text: #f8fafc;
+    --sidebar-bg: #050b1f;
+    --sidebar-text: #f7f4ed;
     --shadow: 0 1px 3px rgba(0,0,0,0.3);
     --shadow-md: 0 4px 6px rgba(0,0,0,0.4);
 }
@@ -115,7 +115,7 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    color: #fff;
+    color: var(--ds-white);
 }
 
 .brand-mark {
@@ -123,7 +123,7 @@ body {
     height: 36px;
     border-radius: 12px;
     background: var(--secondary);
-    color: #111;
+    color: #0b1330;
     display: grid;
     place-items: center;
     font-weight: 800;
@@ -148,16 +148,16 @@ body {
     border-radius: 50%;
     background: rgba(255,255,255,0.08);
     border: 1px solid rgba(255,255,255,0.14);
-    color: #fff;
+    color: var(--ds-white);
     cursor: pointer;
     display: grid;
     place-items: center;
     transition: var(--transition);
 }
 
-.collapse-btn:hover {
+@media (hover: hover) { .collapse-btn:hover {
     background: rgba(255,255,255,0.14);
-}
+} }
 
 .user-card {
     background: rgba(255,255,255,0.06);
@@ -171,7 +171,7 @@ body {
 
 .user-card strong {
     display: block;
-    color: #fff;
+    color: var(--ds-white);
     font-size: 0.95rem;
     margin-bottom: 2px;
 }
@@ -189,7 +189,7 @@ body {
     background: rgba(255,255,255,0.1);
     border-radius: 999px;
     padding: 6px 10px;
-    color: #fff;
+    color: var(--ds-white);
     font-size: 0.8rem;
 }
 
@@ -214,11 +214,14 @@ body {
     text-align: left;
 }
 
-.nav-item:hover,
 .nav-item.active {
     background: rgba(255,255,255,0.1);
-    color: #fff;
+    color: var(--ds-white);
 }
+@media (hover: hover) { .nav-item:hover {
+    background: rgba(255,255,255,0.1);
+    color: var(--ds-white);
+} }
 
 .nav-item .icon {
     width: 34px;
@@ -318,10 +321,10 @@ body {
     transition: var(--transition);
 }
 
-.btn-icon:hover {
+@media (hover: hover) { .btn-icon:hover {
     transform: translateY(-1px);
     box-shadow: var(--shadow);
-}
+} }
 
 /* Tombol menu (☰) di topbar — cuma dipakai/terlihat di mobile, karena hamburger
    yang lama ada DI DALAM sidebar itu sendiri, jadi ikut hilang kalau sidebar
@@ -348,7 +351,7 @@ body {
     display: grid;
     place-items: center;
     background: var(--primary);
-    color: #fff;
+    color: var(--ds-white);
     font-weight: 700;
     font-size: 0.95rem;
 }
@@ -434,7 +437,7 @@ body {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: #fff;
+    background: var(--ds-white);
     position: absolute;
     top: 2px;
     left: 2px;
@@ -464,7 +467,7 @@ body {
     padding: 28px 30px;
     border-radius: 16px;
     background: var(--primary);
-    color: #fff;
+    color: var(--ds-white);
     box-shadow: var(--shadow-md);
 }
 
@@ -507,7 +510,7 @@ body {
     padding: 7px 12px;
     border-radius: 999px;
     background: rgba(255,255,255,0.14);
-    color: #fff;
+    color: var(--ds-white);
     font-size: 0.8rem;
     font-weight: 600;
     backdrop-filter: blur(6px);
@@ -521,24 +524,24 @@ body {
 }
 
 .hero-actions .btn {
-    background: #fff;
+    background: var(--ds-white);
     color: var(--primary);
 }
 
-.hero-actions .btn:hover {
+@media (hover: hover) { .hero-actions .btn:hover {
     background: rgba(255,255,255,0.9);
-}
+} }
 
 .hero-actions .btn-outline {
     background: transparent;
     border-color: rgba(255,255,255,0.55);
-    color: #fff;
+    color: var(--ds-white);
 }
 
-.hero-actions .btn-outline:hover {
+@media (hover: hover) { .hero-actions .btn-outline:hover {
     background: rgba(255,255,255,0.16);
-    color: #fff;
-}
+    color: var(--ds-white);
+} }
 
 .dashboard-grid {
     display: grid;
@@ -568,7 +571,7 @@ body {
     border-radius: 14px;
     display: grid;
     place-items: center;
-    background: rgba(0,75,135,0.1);
+    background: rgba(23,42,102,0.1);
     color: var(--primary);
     font-size: 1rem;
     font-weight: 700;
@@ -646,19 +649,19 @@ body {
     min-height: 8px;
     border-radius: 18px 18px 0 0;
     background: var(--primary);
-    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), filter 0.35s cubic-bezier(0.4, 0, 0.2, 1), height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
 }
 
-.chart-rect:hover {
+@media (hover: hover) { .chart-rect:hover {
     transform: scaleY(1.08);
     filter: brightness(1.25);
-    box-shadow: 0 -4px 12px rgba(96, 165, 250, 0.3);
-}
+    box-shadow: 0 -4px 12px rgba(230,184,77, 0.3);
+} }
 
-.chart-bar:hover .chart-rect {
+@media (hover: hover) { .chart-bar:hover .chart-rect {
     transform: scaleY(1.05);
-}
+} }
 
 .chart-label {
     font-size: 0.78rem;
@@ -684,11 +687,11 @@ body {
     overflow: hidden;
 }
 
-.card:hover {
+@media (hover: hover) { .card:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-md);
     border-color: var(--primary);
-}
+} }
 
 .card .card-info {
     position: absolute;
@@ -705,7 +708,7 @@ body {
     transition: var(--transition);
 }
 
-.card .card-info:hover { transform: scale(1.08); }
+@media (hover: hover) { .card .card-info:hover { transform: scale(1.08); } }
 
 .card .card-extra { margin-top: 16px; color: var(--text-muted); font-size: 0.92rem; display: none; }
 .card.expanded .card-extra { display: block; }
@@ -762,7 +765,7 @@ input:focus, select:focus {
 /* BUTTONS */
 .btn {
     background: var(--primary);
-    color: #fff;
+    color: var(--ds-white);
     border: none;
     padding: 10px 20px;
     border-radius: 8px;
@@ -774,9 +777,9 @@ input:focus, select:focus {
     gap: 8px;
 }
 
-.btn:hover { background: var(--primary-hover); }
+@media (hover: hover) { .btn:hover { background: var(--primary-hover); } }
 .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
-.btn-outline:hover { background: var(--primary); color: #fff; }
+@media (hover: hover) { .btn-outline:hover { background: var(--primary); color: var(--ds-white); } }
 
 .actions {
     display: flex;
@@ -876,7 +879,7 @@ input:focus, select:focus {
     width: 18px;
     height: 18px;
     background: var(--info);
-    color: #fff;
+    color: var(--ds-white);
     border-radius: 50%;
     text-align: center;
     line-height: 18px;
@@ -889,8 +892,8 @@ input:focus, select:focus {
 .tooltip-text {
     visibility: hidden;
     width: 250px;
-    background-color: #333;
-    color: #fff;
+    background-color: #1f2748;
+    color: var(--ds-white);
     text-align: center;
     border-radius: 6px;
     padding: 8px;
@@ -905,10 +908,10 @@ input:focus, select:focus {
     font-weight: normal;
 }
 
-.tooltip-icon:hover .tooltip-text {
+@media (hover: hover) { .tooltip-icon:hover .tooltip-text {
     visibility: visible;
     opacity: 1;
-}
+} }
 
 /* RESULT SCREEN */
 .result-card {
@@ -1359,8 +1362,8 @@ select.form1770-input {
     border-radius:999px; padding:8px 16px; font-size:13px; font-weight:600; cursor:pointer;
     transition: var(--transition);
 }
-.calc-tab:hover { border-color:var(--primary); color:var(--primary); }
-.calc-tab.active { background:var(--primary); border-color:var(--primary); color:#fff; }
+@media (hover: hover) { .calc-tab:hover { border-color:var(--primary); color:var(--primary); } }
+.calc-tab.active { background:var(--primary); border-color:var(--primary); color:var(--ds-white); }
 .calc-panel[hidden] { display:none !important; }
 .calc-grid {
     display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
@@ -1398,9 +1401,9 @@ select.form1770-input {
 .layer-jump {
     display:flex; align-items:center; gap:10px; flex-wrap:wrap;
     padding:12px 14px; border-radius:10px; margin:12px 0;
-    background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; font-size:13.5px;
+    background:#fdf7e6; border:1px solid #f0d98a; color:#9a3412; font-size:13.5px;
 }
-.layer-jump.same { background:#f0fdf4; border-color:#bbf7d0; color:#065f46; }
+.layer-jump.same { background:#f0fdf4; border-color:#f0d98a; color:#065f46; }
 .layer-pill {
     display:inline-block; padding:3px 10px; border-radius:999px;
     background:rgba(0,0,0,.06); font-weight:800; font-size:12px;
@@ -1418,7 +1421,7 @@ select.form1770-input {
 .bracket-table th, .bracket-table td { border:1px solid var(--border); padding:7px 9px; }
 .bracket-table th { background:var(--bg-body); text-align:left; }
 .bracket-table td.num { text-align:right; font-variant-numeric:tabular-nums; }
-.bracket-table tr.hl td { background:rgba(0,75,135,.08); font-weight:700; }
+.bracket-table tr.hl td { background:rgba(23,42,102,.08); font-weight:700; }
 .calc-note { font-size:12.5px; color:var(--text-muted); margin-top:10px; line-height:1.5; }
 .calc-disclaimer { margin-top:18px; font-size:12.5px; color:var(--text-muted); }
 
@@ -1440,7 +1443,7 @@ select.form1770-input {
     .toast,
     .modal-overlay:not(.active) { display: none !important; }
 
-    body, .app-shell { background: #fff !important; color: #0f172a !important; }
+    body, .app-shell { background: var(--ds-white) !important; color: #0b1432 !important; }
 
     .app-shell { display: block !important; }
 
@@ -1460,14 +1463,14 @@ select.form1770-input {
 
     .card, .result-card {
         box-shadow: none !important;
-        border: 1px solid #e2e8f0 !important;
+        border: 1px solid #e2dccb !important;
         page-break-inside: avoid;
     }
 
     table { page-break-inside: auto; border-collapse: collapse !important; width: 100% !important; }
     tr { page-break-inside: avoid; }
-    th, td { border: 1px solid #e2e8f0 !important; }
-    th { background: #0f172a !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    th, td { border: 1px solid #e2dccb !important; }
+    th { background: #0b1432 !important; color: var(--ds-white) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
     a[href]::after { content: ""; }
 }
@@ -1479,16 +1482,16 @@ select.form1770-input {
 .sidebar { border-right: 1px solid rgba(255,255,255,0.07); }
 .sidebar-top { padding-bottom: 4px; }
 .nav-item { transition: background .15s ease, color .15s ease, transform .15s ease; }
-.nav-item:hover:not(.active) { background: rgba(255,255,255,.075); }
+@media (hover: hover) { .nav-item:hover:not(.active) { background: rgba(255,255,255,.075); } }
 .nav-item.active { box-shadow: inset 3px 0 0 var(--secondary); }
 .topbar {
   background: color-mix(in srgb, var(--bg-body) 92%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
-.hero-card { box-shadow: 0 12px 30px rgba(11,92,171,.16); }
+.hero-card { box-shadow: 0 12px 30px rgba(23,42,102,.16); }
 .stat, .chart-card, .card {
-  box-shadow: 0 1px 2px rgba(15,23,42,.03), 0 8px 24px rgba(15,23,42,.035);
+  box-shadow: 0 1px 2px rgba(11,20,50,.03), 0 8px 24px rgba(11,20,50,.035);
 }
 .btn:focus-visible, .btn-icon:focus-visible, .nav-item:focus-visible, .collapse-btn:focus-visible {
   outline: 2px solid var(--secondary);
@@ -1508,10 +1511,13 @@ input:focus, select:focus, textarea:focus {
 /* Pembahasan per titik cek (mode Isi Formulir) */
 .fp-list { list-style: none; padding-left: 0; margin: 10px 0 0; }
 .fp-list > li { padding: 6px 0; }
-.fp-note { margin-top: 8px; font-size: 0.9rem; color: var(--text-muted, #64748b); }
+.fp-note { margin-top: 8px; font-size: 0.9rem; color: var(--text-muted, #5b627f); }
 .fp-detail { margin: 6px 0 4px 24px; border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; background: var(--bg-card, transparent); font-size: 0.88rem; line-height: 1.55; }
 .fp-detail summary { cursor: pointer; font-weight: 600; padding: 2px 0; }
 .fp-row { padding: 5px 0; border-top: 1px dashed var(--border); }
-.fp-label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted, #64748b); }
+.fp-label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted, #5b627f); }
 .fp-warn .fp-label { color: #b45309; }
 
+
+/* Angka uang di form: rata kanan + digit sejajar (tampilan saja, nilai tidak berubah) */
+input[inputmode="numeric"] { text-align: right; font-variant-numeric: tabular-nums; }

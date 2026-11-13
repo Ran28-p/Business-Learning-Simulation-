@@ -243,7 +243,7 @@ document.getElementById('btnSimpan').addEventListener('click', function() {
     const hasilAkhir = document.getElementById('d19').value;
     
     if(!namaWP) {
-        alert("Mohon isi Nama Wajib Pajak terlebih dahulu!");
+        BLSDialog.alert("Mohon isi Nama Wajib Pajak terlebih dahulu!");
         return;
     }
     
@@ -252,7 +252,7 @@ document.getElementById('btnSimpan').addEventListener('click', function() {
     if (nilai > 0) statusPajak = "Kurang Bayar";
     if (nilai < 0) statusPajak = "Lebih Bayar";
 
-    alert(`Data ${namaWP} berhasil disimpan!\nStatus SPT: ${statusPajak}\nNilai: ${hasilAkhir}`);
+    BLSDialog.toast(`Data ${namaWP} berhasil disimpan!\nStatus SPT: ${statusPajak}\nNilai: ${hasilAkhir}`, { type: 'success', duration: 7000 });
 });
 
 // --- MODE KASUS: aktifkan/nonaktifkan, muat kasus acak, cek jawaban ---
@@ -298,7 +298,7 @@ function aktifkanModeBebas() {
     document.getElementById('btnCekJawaban').style.display = 'none';
     document.getElementById('hasilPengecekan').style.display = 'none';
     document.getElementById('btnModeBebas').classList.add('btn-save');
-    document.getElementById('btnModeKasus').style.backgroundColor = '#6f42c1';
+    document.getElementById('btnModeKasus').style.backgroundColor = '#946000';
 }
 
 function aktifkanModeKasus() {
@@ -329,10 +329,10 @@ function cekJawabanInduk() {
     html += '<table style="width:100%; border-collapse: collapse; font-size: 13px;">';
     rincian.forEach(r => {
         const warna = r.ok ? '#2e7d32' : '#c62828';
-        const bg = r.ok ? 'rgba(46,125,50,0.08)' : 'rgba(198,40,40,0.08)';
+        const bg = r.ok ? 'rgba(148,96,0,0.08)' : 'rgba(198,40,40,0.08)';
         html += `<tr style="background:${bg};">
-            <td style="padding:6px; border-bottom:1px solid #eee;">${r.ok ? '✅' : '❌'} ${r.label}</td>
-            <td style="padding:6px; border-bottom:1px solid #eee; text-align:right; color:${warna};">${formatNumber(r.nilaiUser)}${r.ok ? '' : ' <span style="color:#555;">(seharusnya: ' + formatNumber(r.nilaiBenar) + ')</span>'}</td>
+            <td style="padding:6px; border-bottom:1px solid #eae6da;">${r.ok ? '✅' : '❌'} ${r.label}</td>
+            <td style="padding:6px; border-bottom:1px solid #eae6da; text-align:right; color:${warna};">${formatNumber(r.nilaiUser)}${r.ok ? '' : ' <span style="color:#4a5278;">(seharusnya: ' + formatNumber(r.nilaiBenar) + ')</span>'}</td>
         </tr>`;
     });
     html += '</table>';
@@ -340,7 +340,7 @@ function cekJawabanInduk() {
     const hasilEl = document.getElementById('hasilPengecekan');
     hasilEl.innerHTML = html;
     hasilEl.style.display = 'block';
-    hasilEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    hasilEl.scrollIntoView({ behavior: (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'), block: 'nearest' });
 }
 
 document.getElementById('btnModeBebas').addEventListener('click', aktifkanModeBebas);
@@ -425,13 +425,14 @@ window.addEventListener('DOMContentLoaded', function() {
     const btnResetDraf = document.getElementById('btnResetDraf');
     if (btnResetDraf) {
         btnResetDraf.addEventListener('click', function() {
-            if (confirm('Kosongkan semua isian di Formulir Induk ini? Draf yang tersimpan akan dihapus.')) {
+            BLSDialog.confirm('Kosongkan semua isian di Formulir Induk ini? Draf yang tersimpan akan dihapus.', { danger: true, okText: 'Kosongkan' }).then(function (ya) {
+                if (!ya) return;
                 localStorage.removeItem('draft_spt_1771_induk');
                 localStorage.removeItem('spt_nama_wp');
                 localStorage.removeItem('spt_npwp');
                 localStorage.removeItem('spt_1771_induk_kasus_id');
                 window.location.reload();
-            }
+            });
         });
     }
 });

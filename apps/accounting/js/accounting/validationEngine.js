@@ -994,8 +994,8 @@ export function renderValidationHTML(result) {
     if (item.expected !== null && item.actual !== null && item.severity !== 'success') {
       html += `
         <div style="font-size:0.85rem; margin-bottom:4px;">
-          <span style="color:var(--text-light);">Diharapkan:</span> <strong>${item.expected}</strong><br>
-          <span style="color:var(--text-light);">Anda menulis:</span> <strong>${item.actual}</strong>
+          <span class="u-text-light">Diharapkan:</span> <strong>${item.expected}</strong><br>
+          <span class="u-text-light">Anda menulis:</span> <strong>${item.actual}</strong>
         </div>`;
     }
 

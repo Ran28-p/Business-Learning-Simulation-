@@ -45,7 +45,7 @@ export function _recalcPurchaseVat() {
   document.getElementById('pchVatAmount').value = Math.round(dpp * (rate / 100));
 }
 
-export function handleSavePurchase() {
+export async function handleSavePurchase() {
   const supplierId = document.getElementById('pchSupplier').value;
   const supplier = getPartners().find(p => p.id === supplierId);
   const documentDate = document.getElementById('pchDate').value;
@@ -61,7 +61,7 @@ export function handleSavePurchase() {
   }
 
   if (supplier.taxStatus === TAX_STATUS.NON_PKP && vatAmount > 0) {
-    const proceed = confirm(
+    const proceed = await BLSDialog.confirm(
       'Pemasok berstatus Non-PKP namun Anda memasukkan nilai PPN. Transaksi Non-PKP umumnya tidak menerbitkan PPN. Lanjutkan menyimpan transaksi ini?'
     );
     if (!proceed) return;
@@ -115,10 +115,10 @@ function _resetPurchaseForm() {
   document.getElementById('pchNotes').value = '';
 }
 
-export function handleCancelPurchase(id) {
+export async function handleCancelPurchase(id) {
   const p = getPurchases().find(x => x.id === id);
   if (!p) return;
-  if (!confirm(`Batalkan transaksi pembelian ${p.documentNumber}?`)) return;
+  if (!await BLSDialog.confirm(`Batalkan transaksi pembelian ${p.documentNumber}?`)) return;
   updatePurchase(id, { cancelled: true });
   cancelPurchaseJournal(id);
   renderPurchaseTable();

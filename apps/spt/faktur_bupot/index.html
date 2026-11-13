@@ -2,7 +2,10 @@
 <html lang="id" data-app="spt">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#060c1f" media="(prefers-color-scheme: dark)">
   <title>Modul Pembuatan Faktur Pajak &amp; Bukti Potong — SIM-SPT</title>
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="style.css">
@@ -16,6 +19,7 @@
     <p>Simulasi pengisian Faktur Pajak (PPN) dan Bukti Pemotongan/Pemungutan PPh Unifikasi mengikuti struktur data resmi sistem Coretax DJP — lengkap dengan perhitungan otomatis dan dasar hukum tiap kolom.</p>
     <nav><a href="../index.html">← Kembali ke SIM-SPT</a></nav>
   </header>
+  <div role="main" id="faktur-main">
 
   <div class="disclaimer">⚠️ Ini adalah <strong>simulator edukasi</strong>, bukan aplikasi resmi DJP. Nomor faktur/bukti potong yang dihasilkan di sini <strong>hanya ilustrasi format</strong> — nomor yang sah hanya diterbitkan oleh sistem Coretax DJP setelah faktur/bukti potong diunggah dan disetujui.</div>
 
@@ -35,35 +39,35 @@
 
             <h3>1. Identitas Penjual (PKP Penerbit)</h3>
             <div class="field">
-              <label>Nama PKP Penjual</label>
+              <label for="fk-penjual-nama">Nama PKP Penjual</label>
               <input type="text" id="fk-penjual-nama" placeholder="PT Sumber Makmur Sejahtera">
             </div>
             <div class="row">
               <div class="field">
-                <label>NPWP Penjual (16 digit)</label>
+                <label for="fk-penjual-npwp">NPWP Penjual (16 digit)</label>
                 <input type="text" id="fk-penjual-npwp" placeholder="0016000000123000" maxlength="16">
                 <small class="npwp-hint" id="fk-penjual-npwp-hint"></small>
               </div>
               <div class="field">
-                <label>Tanggal Faktur</label>
+                <label for="fk-tanggal">Tanggal Faktur</label>
                 <input type="date" id="fk-tanggal">
               </div>
             </div>
 
             <h3>2. Identitas Pembeli</h3>
             <div class="field">
-              <label>Nama Pembeli (Perusahaan/Perorangan)</label>
+              <label for="fk-pembeli-nama">Nama Pembeli (Perusahaan/Perorangan)</label>
               <input type="text" id="fk-pembeli-nama" placeholder="PT Mitra Jaya Abadi">
             </div>
             <div class="field">
-              <label>NPWP / NIK Pembeli</label>
+              <label for="fk-pembeli-npwp">NPWP / NIK Pembeli</label>
               <input type="text" id="fk-pembeli-npwp" placeholder="16 digit NPWP atau 16 digit NIK">
                 <small class="npwp-hint" id="fk-pembeli-npwp-hint"></small>
             </div>
 
             <h3>3. Kode &amp; Status Transaksi <span class="hint">— PER-11/PJ/2025</span></h3>
             <div class="field">
-              <label>Kode Transaksi</label>
+              <label for="fk-kode-transaksi">Kode Transaksi</label>
               <select id="fk-kode-transaksi">
                 <option value="01">01 — Penyerahan BKP/JKP, PPN dipungut sendiri oleh PKP penjual</option>
                 <option value="02">02 — Penyerahan kepada pemungut PPN Instansi Pemerintah</option>
@@ -80,14 +84,14 @@
             </div>
             <div class="row">
               <div class="field">
-                <label>Status Faktur</label>
+                <label for="fk-status">Status Faktur</label>
                 <select id="fk-status">
                   <option value="normal">Normal</option>
                   <option value="pengganti">Pengganti</option>
                 </select>
               </div>
               <div class="field">
-                <label>Format Nomor Seri</label>
+                <label for="fk-format-nsfp">Format Nomor Seri</label>
                 <select id="fk-format-nsfp">
                   <option value="baru">Format Coretax 17 digit (PER-11/PJ/2025, berlaku sejak 2025)</option>
                   <option value="lama">Format lama 16 digit (PER-03/PJ/2022, s.d. 2024)</option>
@@ -107,11 +111,11 @@
             <h3>5. Potongan &amp; Uang Muka</h3>
             <div class="row">
               <div class="field">
-                <label>Potongan Harga (Rp)</label>
+                <label for="fk-potongan">Potongan Harga (Rp)</label>
                 <input type="number" id="fk-potongan" value="0" min="0">
               </div>
               <div class="field">
-                <label>Uang Muka Diterima (Rp)</label>
+                <label for="fk-uangmuka">Uang Muka Diterima (Rp)</label>
                 <input type="number" id="fk-uangmuka" value="0" min="0">
               </div>
             </div>
@@ -119,7 +123,7 @@
             <h3>6. Skema PPN</h3>
             <label class="checkline"><input type="checkbox" id="fk-barang-mewah"> BKP mewah yang dikenai PPnBM (tarif PPN 12%)</label>
             <div class="field" style="margin-top:8px" id="fk-ppnbm-wrap">
-              <label>Tarif PPnBM (%)</label>
+              <label for="fk-ppnbm-rate">Tarif PPnBM (%)</label>
               <input type="number" id="fk-ppnbm-rate" value="0" min="0" max="200" step="0.5">
               <span class="hint">Berlaku 10%–200% menurut kelompok barang mewah, Pasal 8 UU PPN &amp; PPnBM.</span>
             </div>
@@ -162,7 +166,7 @@
             <h2>Data Pemotongan / Pemungutan</h2>
 
             <div class="field">
-              <label>Jenis Bukti Potong / Pungut</label>
+              <label for="bp-jenis">Jenis Bukti Potong / Pungut</label>
               <select id="bp-jenis">
                 <option value="pph21-tetap">PPh 21 — Pegawai Tetap (bulanan, skema TER)</option>
                 <option value="pph21-bukan-pegawai">PPh 21 — Bukan Pegawai (tenaga ahli/jasa perorangan)</option>
@@ -176,28 +180,28 @@
 
             <h3>1. Identitas Pemotong / Pemungut</h3>
             <div class="field">
-              <label>Nama Pemotong/Pemungut</label>
+              <label for="bp-pemotong-nama">Nama Pemotong/Pemungut</label>
               <input type="text" id="bp-pemotong-nama" placeholder="PT Sumber Makmur Sejahtera">
             </div>
             <div class="field">
-              <label>NPWP Pemotong/Pemungut</label>
+              <label for="bp-pemotong-npwp">NPWP Pemotong/Pemungut</label>
               <input type="text" id="bp-pemotong-npwp" placeholder="16 digit NPWP">
                 <small class="npwp-hint" id="bp-pemotong-npwp-hint"></small>
             </div>
 
             <h3>2. Identitas Pihak yang Dipotong</h3>
             <div class="field">
-              <label>Nama Wajib Pajak Dipotong</label>
+              <label for="bp-terima-nama">Nama Wajib Pajak Dipotong</label>
               <input type="text" id="bp-terima-nama" placeholder="Nama penerima penghasilan">
             </div>
             <div class="row">
               <div class="field">
-                <label>NPWP / NIK</label>
+                <label for="bp-terima-npwp">NPWP / NIK</label>
                 <input type="text" id="bp-terima-npwp" placeholder="16 digit NPWP/NIK">
                 <small class="npwp-hint" id="bp-terima-npwp-hint"></small>
               </div>
               <div class="field">
-                <label>Tanggal Pemotongan</label>
+                <label for="bp-tanggal">Tanggal Pemotongan</label>
                 <input type="date" id="bp-tanggal">
               </div>
             </div>
@@ -232,8 +236,10 @@
     <small>Referensi utama: UU PPN &amp; PPnBM, UU PPh (UU HPP), PMK 81/2024 sebagaimana diubah terakhir dengan PMK 1/2026 &amp; PER-11/PJ/2025 (Coretax), PER-03/PJ/2022 (Faktur Pajak), PER-24/PJ/2021 (Bukti Pemotongan/Pemungutan Unifikasi), PP 58/2023 &amp; PMK 168/2023 (TER PPh 21). Bukan Aplikasi Resmi DJP untuk Edukasi.</small>
   </footer>
 
+  </div><!-- /main -->
   <script src="../js/shared/tax-engine.js"></script>
   <script src="../js/shared/npwp-utils.js"></script>
   <script src="script.js"></script>
+<script src="../../../js/shared/a11y-tables.js"></script>
 </body>
 </html>

@@ -245,8 +245,46 @@
     return ['SapaPengguna', 'HitungTotalBarisPertama', 'HitungSemuaTotal', 'TandaiTargetPenjualan'][index];
   }
 
+  // Formula bar sederhana (hanya-baca): menampilkan alamat sel & isinya untuk sel yang dipilih (klik / panah keyboard).
+  function setupFormulaBar() {
+    const panel = document.getElementById('xlSheetData');
+    const table = document.getElementById('xlDataGrid');
+    if (!panel || !table || document.getElementById('xlFormulaBar')) return;
+    const bar = document.createElement('div');
+    bar.className = 'xl-formula-bar'; bar.id = 'xlFormulaBar';
+    const name = document.createElement('span'); name.className = 'xl-fx-name'; name.id = 'xlCellName'; name.textContent = '–';
+    name.setAttribute('role', 'status'); name.setAttribute('aria-label', 'Alamat sel terpilih');
+    const fx = document.createElement('span'); fx.className = 'xl-fx-label'; fx.setAttribute('aria-hidden', 'true'); fx.textContent = 'fx';
+    const value = document.createElement('output'); value.className = 'xl-fx-value'; value.id = 'xlCellValue';
+    value.textContent = 'Pilih sel untuk melihat isinya.';
+    bar.append(name, fx, value);
+    panel.insertBefore(bar, panel.firstChild);
+
+    const rows = [...table.querySelectorAll('tbody tr')].map((tr) => [...tr.querySelectorAll('td')]);
+    const cells = rows.flat();
+    cells.forEach((td, i) => { td.tabIndex = i === 0 ? 0 : -1; });
+    function select(td) {
+      cells.forEach((c) => { c.classList.remove('xl-cell--selected'); c.removeAttribute('aria-selected'); c.tabIndex = -1; });
+      td.classList.add('xl-cell--selected'); td.setAttribute('aria-selected', 'true'); td.tabIndex = 0;
+      const rowNumber = td.parentElement.querySelector('th').textContent;
+      name.textContent = td.dataset.column + rowNumber;
+      value.textContent = td.textContent.trim() || '(kosong — diisi oleh makro)';
+    }
+    table.addEventListener('click', (e) => { const td = e.target.closest('td'); if (td && cells.includes(td)) select(td); });
+    table.addEventListener('focusin', (e) => { const td = e.target.closest('td'); if (td && cells.includes(td)) select(td); });
+    table.addEventListener('keydown', (e) => {
+      const td = e.target.closest('td'); if (!td || !cells.includes(td)) return;
+      const r = rows.findIndex((row) => row.includes(td)); const c = rows[r].indexOf(td);
+      const move = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+      if (!move) return;
+      const next = rows[r + move[0]] && rows[r + move[0]][c + move[1]];
+      if (next) { e.preventDefault(); next.focus(); }
+    });
+  }
+
   function init() {
     renderWorkbook();
+    setupFormulaBar();
     renderLesson();
 
     document.getElementById('xlCheckVba').addEventListener('click', checkAnswer);

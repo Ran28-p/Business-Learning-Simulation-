@@ -4,14 +4,42 @@
 // ikut tercache otomatis begitu dipakai pertama kali, jadi kunjungan
 // berikutnya tidak perlu network untuk mengaktifkan SQL engine-nya.
 
-const CACHE_NAME = 'sim-sqlpq-shell-v12e-cloudsync'; // bumped: js/app.js dipecah jadi app-*.js (tag <script> baru di index.html)
+const CACHE_NAME = 'sim-sqlpq-shell-v20-ui-r151'; // bumped: update shared cloud-sync deletion flow
 
 const APP_SHELL_LOCAL = [
     './',
-    './index.html'
+    './index.html',
+    './css/style.css',
+    '../../vendor/fonts/fonts.css',
+    '../../vendor/fonts/inter-latin-ext.woff2',
+    '../../vendor/fonts/inter-latin.woff2',
+    '../../vendor/fonts/jetbrains-mono-latin-ext.woff2',
+    '../../vendor/fonts/jetbrains-mono-latin.woff2',
+    './vendor/xlsx/xlsx.full.min.js',
+    './data/knowledge-sqlpq.js',
+    './js/dataset-generator.js',
+    './js/relational-dataset.js',
+    './js/sql-engine.js',
+    './js/grading-engine.js',
+    './js/question-bank.js',
+    './js/sql-pembahasan.js',
+    './js/curriculum-sql.js',
+    './js/curriculum-pq.js',
+    './js/powerquery-engine.js',
+    './js/cheatsheet-data.js',
+    './js/projects-data.js',
+    './js/pq-practice-data.js',
+    './js/progress-manager.js',
+    './js/ui-helpers.js',
+    './js/app.js',
+    './js/app-dataset.js',
+    './js/app-sql.js',
+    './js/app-pq.js',
+    './js/app-challenge.js',
+    '../../js/shared/mobile-tabs.js',
+    '../../js/shared/knowledge-button.js',
+    '../../js/shared/sw-register.js'
 ];
-
-const noTouchHosts = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', (event) => {
     self.skipWaiting();
@@ -32,10 +60,6 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
     const url = new URL(event.request.url);
-
-    if (noTouchHosts.some((h) => url.hostname.includes(h))) {
-        return;
-    }
 
     const isOwnOrigin = url.origin === self.location.origin;
     if (event.request.method !== 'GET' || !isOwnOrigin) {

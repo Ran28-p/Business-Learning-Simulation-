@@ -2,7 +2,10 @@
 <html lang="id" data-app="excel">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#060c1f" media="(prefers-color-scheme: dark)">
   <title>Belajar VBA Interaktif — Excel</title>
   <meta name="description" content="Belajar VBA Excel dengan latihan makro, lembar kerja contoh, petunjuk, dan koreksi otomatis.">
   <link rel="stylesheet" href="../css/style.css">
@@ -31,8 +34,8 @@
         <ol id="xlLessonList"></ol>
       </aside>
 
-      <section class="xl-workspace">
-        <article class="xl-card xl-lesson-card" id="xlLesson">
+      <section class="xl-workspace" data-mobile-tabs data-mobile-tabs-max="820" aria-label="Bagian latihan VBA">
+        <article class="xl-card xl-lesson-card" id="xlLesson" data-tab-label="Pelajaran" data-tab-order="1" data-tab-default>
           <div class="xl-lesson-meta">
             <span id="xlLessonNumber"></span>
             <span id="xlLessonTopic"></span>
@@ -42,7 +45,7 @@
           <div class="xl-learning-note" id="xlLessonNote"></div>
         </article>
 
-        <section class="xl-card xl-workbook" aria-labelledby="xlWorkbookTitle">
+        <section class="xl-card xl-workbook" aria-labelledby="xlWorkbookTitle" data-tab-label="Buku kerja" data-tab-order="2">
           <div class="xl-workbook-title">
             <h2 id="xlWorkbookTitle">Buku Kerja Praktik</h2>
             <span>Penjualan.xlsx</span>
@@ -63,7 +66,7 @@
           </div>
         </section>
 
-        <section class="xl-card xl-editor-card" aria-labelledby="xlEditorTitle">
+        <section class="xl-card xl-editor-card" aria-labelledby="xlEditorTitle" data-tab-label="Editor VBA" data-tab-order="3">
           <div class="xl-editor-heading">
             <div>
               <h2 id="xlEditorTitle">Editor VBA</h2>
@@ -92,6 +95,8 @@
 
   </main>
   <script src="js/app.js"></script>
+  <script src="../../../js/shared/mobile-tabs.js"></script>
   <script src="../../../js/shared/app-shell.js"></script>
+<script src="../../../js/shared/a11y-tables.js"></script>
 </body>
 </html>

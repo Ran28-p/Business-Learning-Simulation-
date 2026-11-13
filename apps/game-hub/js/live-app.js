@@ -184,14 +184,17 @@
   document.querySelectorAll('input[name="quiz-mode"]').forEach(function (input) {
     input.addEventListener('change', function () {
       if (!input.checked) return;
-      if (quiz.length && !confirm('Mengganti mode akan mengganti semua soal, termasuk soal yang sudah diedit. Lanjutkan?')) {
-        document.querySelectorAll('input[name="quiz-mode"]').forEach(function (radio) { radio.checked = radio.value === cfg.mode; });
-        return;
-      }
-      cfg.mode = input.value; generateAll();
+      if (!quiz.length) { cfg.mode = input.value; generateAll(); return; }
+      BLSDialog.confirm('Mengganti mode akan mengganti semua soal, termasuk soal yang sudah diedit. Lanjutkan?').then(function (ya) {
+        if (!ya) {
+          document.querySelectorAll('input[name="quiz-mode"]').forEach(function (radio) { radio.checked = radio.value === cfg.mode; });
+          return;
+        }
+        cfg.mode = input.value; generateAll();
+      });
     });
   });
-  $('btn-regen-all').addEventListener('click', function () { if (quiz.length && !confirm('Semua soal (termasuk hasil edit Anda) akan diganti dengan soal baru. Lanjutkan?')) return; generateAfterSources(); });
+  $('btn-regen-all').addEventListener('click', function () { if (!quiz.length) { generateAfterSources(); return; } BLSDialog.confirm('Semua soal (termasuk hasil edit Anda) akan diganti dengan soal baru. Lanjutkan?').then(function (ya) { if (ya) generateAfterSources(); }); });
   $('in-count').addEventListener('change', function () { var min = cfg.mode === 'essay' ? 1 : 5, max = cfg.mode === 'essay' ? essayLimit() : 50; cfg.count = Math.max(min, Math.min(max, Math.round(Number($('in-count').value) || min))); $('in-count').value = cfg.count; if (cfg.theme) generateAll(); persist(); });
   $('in-title').addEventListener('input', function () { cfg.title = $('in-title').value; persist(); });
   $('in-title').addEventListener('change', function () { host.setConfig({ title: cfg.title }); });
@@ -203,7 +206,7 @@
     var url = location.origin + location.pathname + '?kode=' + host.code; var done = function () { banner('Tautan disalin: ' + url, true); };
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { banner('Salin manual: ' + url, true); }); else banner('Salin manual: ' + url, true);
   });
-  $('btn-cancel-room').addEventListener('click', function () { if (!confirm('Hapus ruang ' + host.code + '? Siswa yang sudah masuk akan terputus.')) return; stopTimer(); host.close().then(function () { dropSaved(); location.href = location.pathname; }, function () { dropSaved(); location.href = location.pathname; }); });
+  $('btn-cancel-room').addEventListener('click', function () { BLSDialog.confirm('Hapus ruang ' + host.code + '? Siswa yang sudah masuk akan terputus.', { danger: true, okText: 'Hapus ruang' }).then(function (ya) { if (!ya) return; stopTimer(); host.close().then(function () { dropSaved(); location.href = location.pathname; }, function () { dropSaved(); location.href = location.pathname; }); }); });
 
   function validate() { var errs = LQ.validateQuiz(quiz); $('lq-errors').textContent = errs.length ? errs.slice(0, 3).join(' · ') + (errs.length > 3 ? ' · …' : '') : (quiz.length ? 'Semua soal valid ✓' : 'Pilih tema untuk membuat soal otomatis.'); $('lq-qcount').textContent = quiz.length; $('btn-start').disabled = !!errs.length || !cfg.theme && !quiz.length; return errs; }
   function renderEditor() {
@@ -249,9 +252,12 @@
   }
   $('btn-start').addEventListener('click', function () {
     var errs = validate(); if (errs.length) { banner(errs[0]); return; }
-    if (!host.view().players.length && !confirm('Belum ada siswa di lobi. Mulai tetap?')) return;
-    var b = $('btn-start'), startQuiz = JSON.parse(JSON.stringify(quiz)); b.disabled = true; banner('');
-    host.setConfig({ timer: readTimer(), title: cfg.title }).then(function () { return host.start(startQuiz); }).then(function () { show('v-host'); persist(); }).catch(function (e) { banner(e.message || 'Gagal memulai.'); b.disabled = false; });
+    var go = function () {
+      var b = $('btn-start'), startQuiz = JSON.parse(JSON.stringify(quiz)); b.disabled = true; banner('');
+      host.setConfig({ timer: readTimer(), title: cfg.title }).then(function () { return host.start(startQuiz); }).then(function () { show('v-host'); persist(); }).catch(function (e) { banner(e.message || 'Gagal memulai.'); b.disabled = false; });
+    };
+    if (host.view().players.length) { go(); return; }
+    BLSDialog.confirm('Belum ada siswa di lobi. Mulai tetap?', { okText: 'Mulai' }).then(function (ya) { if (ya) go(); });
   });
 
   var lastHKey = '';
@@ -272,7 +278,7 @@
       var top3 = v.board.slice(0, 3); if (top3.length) { var pod = h('div', 'lq-podium'); [1, 0, 2].forEach(function (ix) { var r = top3[ix]; if (!r) return; var d = h('div', 'p' + (ix + 1)); d.appendChild(h('b', '', ['🥇', '🥈', '🥉'][ix])); d.appendChild(h('span', '', r.name)); d.appendChild(h('div', 'lq-pts', fmt(r.total) + ' poin')); pod.appendChild(d); }); stage.appendChild(pod); }
       stage.appendChild(boardList(v.board, null));
       var act = h('div', 'lq-actions'); var csv = h('button', 'lq-btn lq-btn--primary', '⬇ Unduh hasil (CSV)'); csv.type = 'button'; csv.addEventListener('click', function () { downloadCsv(v); }); var cl = h('button', 'lq-btn lq-btn--danger', 'Tutup & hapus ruang'); cl.type = 'button';
-      cl.addEventListener('click', function () { if (!confirm('Hapus ruang dan semua datanya dari server? Unduh CSV dulu jika perlu.')) return; stopTimer(); host.close().then(function () { dropSaved(); location.href = location.pathname; }, function () { dropSaved(); location.href = location.pathname; }); });
+      cl.addEventListener('click', function () { BLSDialog.confirm('Hapus ruang dan semua datanya dari server? Unduh CSV dulu jika perlu.', { danger: true, okText: 'Hapus ruang' }).then(function (ya) { if (!ya) return; stopTimer(); host.close().then(function () { dropSaved(); location.href = location.pathname; }, function () { dropSaved(); location.href = location.pathname; }); }); });
       act.appendChild(csv); act.appendChild(cl); stage.appendChild(act); return;
     }
     var top = h('div', 'lq-top'); top.appendChild(h('span', 'lq-badge', 'Soal ' + (v.qIndex + 1) + ' / ' + v.qCount)); var tm = h('span', 'lq-timer'); tm.id = 'lq-htimer'; top.appendChild(tm);
@@ -310,7 +316,7 @@
     var acts = h('div', 'lq-actions');
     if (v.status === 'question') { var rv = h('button', 'lq-btn lq-btn--primary', 'Tampilkan jawaban'); rv.type = 'button'; rv.addEventListener('click', function () { host.reveal(); }); acts.appendChild(rv); }
     else { var nx = h('button', 'lq-btn lq-btn--primary', v.qIndex + 1 >= v.qCount ? 'Lihat hasil akhir' : 'Soal berikutnya →'); nx.type = 'button'; nx.addEventListener('click', function () { host.next(); }); acts.appendChild(nx); }
-    var en = h('button', 'lq-btn lq-btn--ghost', 'Akhiri sekarang'); en.type = 'button'; en.addEventListener('click', function () { if (confirm('Akhiri kuis sekarang? Papan peringkat akhir akan ditampilkan.')) host.finish(); }); acts.appendChild(en); stage.appendChild(acts);
+    var en = h('button', 'lq-btn lq-btn--ghost', 'Akhiri sekarang'); en.type = 'button'; en.addEventListener('click', function () { BLSDialog.confirm('Akhiri kuis sekarang? Papan peringkat akhir akan ditampilkan.', { okText: 'Akhiri' }).then(function (ya) { if (ya) host.finish(); }); }); acts.appendChild(en); stage.appendChild(acts);
     stage.appendChild(h('h3', '', 'Papan peringkat (real-time)')); stage.appendChild(boardList(v.board, null, 10));
   }
   function renderHostTimer() { var t = $('lq-htimer'), f = $('lq-hbar'); if (!t || !host) return; var v = host.view(); if (v.status !== 'question') { t.textContent = ''; f.style.width = '0%'; return; } t.textContent = mmss(v.remainingMs); t.classList.toggle('is-low', v.remainingMs <= 5000); f.style.width = Math.max(0, Math.min(100, v.remainingMs / (v.timer * 1000) * 100)) + '%'; }

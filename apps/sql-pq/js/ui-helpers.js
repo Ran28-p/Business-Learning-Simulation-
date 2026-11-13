@@ -201,16 +201,16 @@
   }
 
   // -------------------------------------------------------- Excel import --
-  const XLSX_CDN = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
+  const XLSX_LOCAL = "./vendor/xlsx/xlsx.full.min.js";
   let xlsxLoadingPromise = null;
   function loadXlsxLib() {
     if (global.XLSX) return Promise.resolve(global.XLSX);
     if (xlsxLoadingPromise) return xlsxLoadingPromise;
     xlsxLoadingPromise = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = XLSX_CDN;
+      s.src = XLSX_LOCAL;
       s.onload = () => resolve(global.XLSX);
-      s.onerror = () => reject(new Error("Gagal memuat pustaka Excel dari CDN."));
+      s.onerror = () => reject(new Error("Pustaka Excel lokal gagal dimuat. Periksa apps/sql-pq/vendor/xlsx/xlsx.full.min.js."));
       document.head.appendChild(s);
     });
     return xlsxLoadingPromise;

@@ -63,7 +63,7 @@ export function handlePrintInvoice() {
     var paper = _resolvePaperSize();
     window.PDFExport.printElement(source, {
       title: 'Invoice — Accounting',
-      extraCss: '@page{size:' + paper.css + ';margin:10mm 12mm;} body{font-size:12px;color:#0f172a;background:#fff;} table{width:100%;border-collapse:collapse;font-size:11px;} th{background:#0f172a;color:#fff;padding:7px 10px;border:1px solid #0f172a;text-align:left;} td{padding:6px 10px;border:1px solid #e2e8f0;}'
+      extraCss: '@page{size:' + paper.css + ';margin:10mm 12mm;} body{font-size:12px;color:#0b1432;background:#fff;} table{width:100%;border-collapse:collapse;font-size:11px;} th{background:#0b1432;color:#fff;padding:7px 10px;border:1px solid #0b1432;text-align:left;} td{padding:6px 10px;border:1px solid #e2dccb;}'
     });
     return;
   }
@@ -81,7 +81,7 @@ export function handlePrintReport() {
     var paper = _resolvePaperSize();
     window.PDFExport.printElement(source, {
       title: 'Laporan Keuangan — Accounting',
-      extraCss: '@page{size:' + paper.css + ';margin:10mm 12mm;} body{font-size:12px;color:#0f172a;background:#fff;} h2{font-size:16px;font-weight:800;color:#0f172a;border-bottom:2px solid #0f172a;padding-bottom:6px;margin-bottom:12px;} table{width:100%;border-collapse:collapse;font-size:11px;margin:8px 0 14px;} th{background:#0f172a;color:#fff;padding:7px 10px;text-align:left;font-weight:700;border:1px solid #0f172a;} td{padding:6px 10px;border:1px solid #e2e8f0;vertical-align:top;}'
+      extraCss: '@page{size:' + paper.css + ';margin:10mm 12mm;} body{font-size:12px;color:#0b1432;background:#fff;} h2{font-size:16px;font-weight:800;color:#0b1432;border-bottom:2px solid #0b1432;padding-bottom:6px;margin-bottom:12px;} table{width:100%;border-collapse:collapse;font-size:11px;margin:8px 0 14px;} th{background:#0b1432;color:#fff;padding:7px 10px;text-align:left;font-weight:700;border:1px solid #0b1432;} td{padding:6px 10px;border:1px solid #e2dccb;vertical-align:top;}'
     });
     return;
   }
@@ -112,11 +112,11 @@ export function handlePrintInvoicePDF() {
     format: paper.jsPDF,
     extraCss: [
       '*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}',
-      'body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;color:#0f172a;background:#fff;}',
-      'h1,h2,h3,h4{font-weight:800;color:#0f172a;}',
+      'body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;color:#0b1432;background:#fff;}',
+      'h1,h2,h3,h4{font-weight:800;color:#0b1432;}',
       'table{width:100%;border-collapse:collapse;font-size:11px;margin:8px 0 14px;}',
-      'th{background:#0f172a;color:#fff;padding:7px 10px;text-align:left;font-weight:700;border:1px solid #0f172a;}',
-      'td{padding:6px 10px;border:1px solid #e2e8f0;vertical-align:top;}'
+      'th{background:#0b1432;color:#fff;padding:7px 10px;text-align:left;font-weight:700;border:1px solid #0b1432;}',
+      'td{padding:6px 10px;border:1px solid #e2dccb;vertical-align:top;}'
     ].join(''),
     onClone: (clone) => {
       clone.querySelectorAll('table').forEach((t) => {
@@ -127,11 +127,11 @@ export function handlePrintInvoicePDF() {
       });
       clone.querySelectorAll('th, td').forEach((c) => {
         c.style.padding = '6px 7px';
-        c.style.border = '1px solid #cbd5e1';
+        c.style.border = '1px solid #d3ccb8';
         c.style.wordBreak = 'break-word';
       });
       clone.querySelectorAll('th').forEach((c) => {
-        c.style.background = '#1e3a5f';
+        c.style.background = '#101d47';
         c.style.color = '#fff';
         c.style.fontWeight = '700';
       });
@@ -196,10 +196,10 @@ export function handleDuplicateInvoice() {
   showToast('📑 Data invoice diduplikasi ke formulir Buat Invoice — silakan tinjau lalu terbitkan.');
 }
 
-export function handleCancelInvoice() {
+export async function handleCancelInvoice() {
   const inv = getInvoices().find(i => i.id === _currentInvoiceViewId);
   if (!inv) return;
-  if (!confirm(`Batalkan invoice ${inv.invoiceNumber}? Jurnal terkait akan ditandai dibatalkan dan tidak lagi dihitung dalam laporan.`)) return;
+  if (!await BLSDialog.confirm(`Batalkan invoice ${inv.invoiceNumber}? Jurnal terkait akan ditandai dibatalkan dan tidak lagi dihitung dalam laporan.`)) return;
   updateInvoice(inv.id, { paymentStatus: 'DIBATALKAN' });
   cancelInvoiceJournal(inv.id);
   handleCloseInvoiceModal();

@@ -18,8 +18,8 @@
 [data-app="accounting"] .page-view, [data-app="accounting"] .card { min-width: 0; }
 [data-app="accounting"] .card { overflow-x: auto; border-top: 2px solid var(--ds-accent-accounting); }
 [data-app="accounting"] .table-responsive { border: 1px solid var(--ds-border); border-radius: var(--ds-r-md); }
-[data-app="accounting"] .table-responsive thead th { position: sticky; top: 0; z-index: 1; background: var(--ds-surface-2); }
-[data-app="accounting"] .modal-overlay { background: rgba(7, 20, 38, 0.6); }
+[data-app="accounting"] .table-responsive thead:not(:has(tr:nth-child(2))) th { position: sticky; top: 0; z-index: 1; background: var(--ds-surface-2); }
+[data-app="accounting"] .modal-overlay { background: rgba(5,11,31, 0.6); }
 [data-app="accounting"] .modal-content { max-height: calc(100dvh - 32px); overflow-y: auto; max-width: calc(100vw - 24px); }
 
 /* ── Simulator SPT: ruang kerja formulir & validasi ───────────────────── */
@@ -99,25 +99,36 @@
    Pakai navy solid supaya teks putih terbaca (ditemukan lewat uji browser nyata). */
 :root[data-app="spt"][data-theme="dark"] .hero-card { background: var(--ds-navy-800); border: 1px solid var(--ds-navy-700); }
 
-/* ── Excel dark: teks yang tadinya hijau tua (--efpg-green-700/600) → hijau terang agar terbaca ──
-   Dibuat otomatis dari semua aturan "color: var(--efpg-green-700|600)" di style.css.
-   :where() menjaga spesifisitas rendah supaya aturan state (mis. .badge-pill[data-state="ready"]) tetap menang. */
-:where(:root[data-app="excel"][data-theme="dark"]) .badge-pill,
-:where(:root[data-app="excel"][data-theme="dark"]) .level-path__item .level-node,
-:where(:root[data-app="excel"][data-theme="dark"]) .progress-stat__value,
-:where(:root[data-app="excel"][data-theme="dark"]) .question-queue__number,
-:where(:root[data-app="excel"][data-theme="dark"]) .setup-note strong,
-:where(:root[data-app="excel"][data-theme="dark"]) .formula-bar__namebox,
-:where(:root[data-app="excel"][data-theme="dark"]) .sheet-tab,
-:where(:root[data-app="excel"][data-theme="dark"]) .chip--level,
-:where(:root[data-app="excel"][data-theme="dark"]) .cell-link,
-:where(:root[data-app="excel"][data-theme="dark"]) .result-panel[data-status="correct"] .result-status,
-:where(:root[data-app="excel"][data-theme="dark"]) .explanation-panel h4,
-:where(:root[data-app="excel"][data-theme="dark"]) .fx-popup__name,
-:where(:root[data-app="excel"][data-theme="dark"]) .fx-hint__fn,
-:where(:root[data-app="excel"][data-theme="dark"]) .dataset-nav__item:not([disabled]):hover,
-:where(:root[data-app="excel"][data-theme="dark"]) .level-path__item:not([disabled]):hover,
-:where(:root[data-app="excel"][data-theme="dark"]) .btn--ghost { color: var(--ds-accent-excel); }
+:where(:root[data-app="excel"][data-theme="dark"]) .badge-pill, :where(:root[data-app="excel"][data-theme="dark"]) .level-path__item .level-node, :where(:root[data-app="excel"][data-theme="dark"]) .progress-stat__value, :where(:root[data-app="excel"][data-theme="dark"]) .question-queue__number, :where(:root[data-app="excel"][data-theme="dark"]) .setup-note strong, :where(:root[data-app="excel"][data-theme="dark"]) .formula-bar__namebox, :where(:root[data-app="excel"][data-theme="dark"]) .sheet-tab, :where(:root[data-app="excel"][data-theme="dark"]) .chip--level, :where(:root[data-app="excel"][data-theme="dark"]) .cell-link, :where(:root[data-app="excel"][data-theme="dark"]) .result-panel[data-status="correct"] .result-status, :where(:root[data-app="excel"][data-theme="dark"]) .explanation-panel h4, :where(:root[data-app="excel"][data-theme="dark"]) .fx-popup__name, :where(:root[data-app="excel"][data-theme="dark"]) .fx-hint__fn, :where(:root[data-app="excel"][data-theme="dark"]) .btn--ghost { color: var(--ds-accent-excel); }
+@media (hover: hover) { :where(:root[data-app="excel"][data-theme="dark"]) .dataset-nav__item:not([disabled]):hover, :where(:root[data-app="excel"][data-theme="dark"]) .level-path__item:not([disabled]):hover { color: var(--ds-accent-excel); } }
 
 /* Avatar/teks di atas warna aksen: terang → teks putih; gelap (dark mode, aksen terang) → teks gelap */
 
+
+/* ==========================================================================
+   Tema "Midnight · Pearl · Gold" — aksen emas
+   Midnight = struktur & tombol primer; emas hanya untuk penanda: item aktif,
+   progres, XP, sorotan. Tidak mengubah markup, ID, atau logika.
+   ========================================================================== */
+
+/* Item navigasi aktif: garis emas di tepi sidebar */
+[data-app="accounting"] .sidebar-menu li a.active { box-shadow: inset 3px 0 0 var(--ds-gold); }
+[data-app="spt"] .sidebar-nav .active,
+[data-app="spt"] .sidebar-nav [aria-current="page"] { box-shadow: inset 3px 0 0 var(--ds-gold); }
+
+/* Progres & XP: fill emas */
+[data-app="sqlpq"] .bar-fill,
+[data-app="excel"] .sidebar-progress .bar-fill,
+.gh-xpbar > span { background: var(--ds-gold); }
+
+/* Kartu utama: garis atas emas tipis menggantikan garis aksen warna-warni lama */
+[data-app="accounting"] .card { border-top-color: var(--ds-gold); }
+[data-app="sqlpq"] .question-box { border-left-color: var(--ds-gold); }
+
+/* Excel: tombol sukses emas → teks midnight agar kontras terjaga */
+[data-app="excel"] .btn--success { color: var(--ds-navy-900); }
+@media (hover: hover) { [data-app="excel"] .btn--success:hover:not(:disabled) { background: var(--ds-gold-bright); } }
+
+/* Teks terpilih & ring fokus berwarna emas */
+::selection { background: color-mix(in srgb, var(--ds-gold) 35%, transparent); color: inherit; }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline-color: var(--ds-gold); }

@@ -1,21 +1,19 @@
 * { box-sizing: border-box; font-family: Arial, sans-serif; scrollbar-width: thin; scrollbar-color: transparent transparent; }
-body { background-color: #f0f2f5; padding: 20px; }
+body { background-color: #f1ede3; padding: 20px; }
 *::-webkit-scrollbar { width: 8px; height: 8px; background: transparent; }
-*::-webkit-scrollbar-track,
-*::-webkit-scrollbar-thumb,
-*::-webkit-scrollbar-corner,
-*::-webkit-scrollbar-thumb:hover { background: transparent; border: 0; border-radius: 0; }
-.spt-container { max-width: 900px; margin: 0 auto; background-color: white; padding: 30px; border: 1px solid #ccc; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+*::-webkit-scrollbar-track, *::-webkit-scrollbar-thumb, *::-webkit-scrollbar-corner { background: transparent; border: 0; border-radius: 0; }
+@media (hover: hover) { *::-webkit-scrollbar-thumb:hover { background: transparent; border: 0; border-radius: 0; } }
+.spt-container { max-width: 900px; margin: 0 auto; background-color: white; padding: 30px; border: 1px solid #cfc8b4; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
 .spt-header { display: flex; justify-content: space-between; text-align: center; margin-bottom: 10px; }
 .header-left, .header-right { font-size: 12px; font-weight: bold; width: 20%; }
 .header-center h2, .header-center h3 { margin: 5px 0; font-size: 18px; }
 .form-name { font-size: 24px; font-weight: bold; border: 2px solid black; padding: 5px; }
 .thick-line { border: 0; border-top: 3px solid black; margin: 15px 0; }
 .spt-section { border: 2px solid black; margin-bottom: 20px; }
-.section-title { background-color: #d9d9d9; padding: 5px 10px; font-weight: bold; border-bottom: 2px solid black; }
+.section-title { background-color: #ddd8c9; padding: 5px 10px; font-weight: bold; border-bottom: 2px solid black; }
 .form-table { width: 100%; border-collapse: collapse; }
 .form-table td { padding: 8px 10px; font-size: 14px; vertical-align: middle; }
-input[type="text"], input[type="month"] { border: 1px solid #999; padding: 5px; font-size: 14px; text-transform: uppercase; }
+input[type="text"], input[type="month"] { border: 1px solid #8a91ad; padding: 5px; font-size: 14px; text-transform: uppercase; }
 .box-input { width: 40px; text-align: center; letter-spacing: 2px; }
 .klu-input { width: 80px; }
 .long-input { width: 90%; }
@@ -23,37 +21,37 @@ input[type="text"], input[type="month"] { border: 1px solid #999; padding: 5px; 
 .npwp-inputs { display: flex; align-items: center; gap: 5px; }
 .action-buttons { margin-top: 20px; display: flex; justify-content: space-between; }
 .btn-save, .btn-back { padding: 10px 20px; border: none; cursor: pointer; font-weight: bold; text-decoration: none; border-radius: 5px;}
-.btn-save { background-color: #004b87; color: white; }
+.btn-save { background-color: #172a66; color: white; }
 .btn-back { background-color: #c62828; color: white; }
 /* Gaya untuk input nominal uang */
 .amount-input {
     width: 100%;
     text-align: right;
     padding: 6px;
-    border: 1px solid #999;
+    border: 1px solid #8a91ad;
     font-family: 'Courier New', Courier, monospace;
     font-size: 15px;
     font-weight: bold;
 }
 
 .amount-input:focus {
-    outline: 2px solid #004b87;
+    outline: 2px solid #172a66;
     background-color: #e6f7ff;
 }
 
 /* Gaya untuk sel hasil rumus (Readonly) */
 .readonly {
-    background-color: #e9ecef;
-    color: #495057;
+    background-color: #ebe8df;
+    color: #2d3a6e;
     cursor: not-allowed;
-    border: 1px solid #ccc;
+    border: 1px solid #cfc8b4;
 }
 
 .row-num {
     text-align: center;
     font-weight: bold;
-    background-color: #f0f2f5;
-    border: 1px solid #ccc;
+    background-color: #f1ede3;
+    border: 1px solid #cfc8b4;
 }
 
 /* ==========================================================================
@@ -133,3 +131,21 @@ input[type="text"], input[type="month"] { border: 1px solid #999; padding: 5px; 
     table { page-break-inside: avoid; }
     .spt-section { page-break-inside: avoid; }
 }
+
+:root {
+    --spt-privacy-warning-border: #946000;
+    --spt-privacy-warning-background: #fff6dc;
+    --spt-privacy-warning-text: #4b3900;
+    --spt-privacy-warning-link: #172a66;
+}
+
+.privacy-warning {
+    margin: 12px;
+    padding: 10px 12px;
+    border-left: 4px solid var(--spt-privacy-warning-border);
+    background: var(--spt-privacy-warning-background);
+    color: var(--spt-privacy-warning-text);
+    line-height: 1.5;
+}
+
+.privacy-warning a { color: var(--spt-privacy-warning-link); font-weight: bold; }

@@ -5,24 +5,24 @@
    ========================================================================== */
 
 .kb-overlay {
-  --kb-primary: #0b5cab;
-  --kb-primary-dark: #084480;
-  --kb-ink: #0f172a;
-  --kb-muted: #64748b;
-  --kb-border: #e2e8f0;
-  --kb-surface: #ffffff;
-  --kb-canvas: #f8fafc;
+  --kb-primary: #172a66;
+  --kb-primary-dark: #0e1c4a;
+  --kb-ink: #0b1432;
+  --kb-muted: #5b627f;
+  --kb-border: #e2dccb;
+  --kb-surface: #fdfcf9;
+  --kb-canvas: #f7f4ed;
   --kb-tip-bg: #f0fdf4;
   --kb-tip-border: #10b981;
-  --kb-warn-bg: #fffbeb;
+  --kb-warn-bg: #fdf7e6;
   --kb-warn-border: #f59e0b;
-  --kb-example-bg: #eff6ff;
-  --kb-example-border: #93c5fd;
+  --kb-example-bg: #eceff8;
+  --kb-example-border: #e6bf63;
 
   position: fixed;
   inset: 0;
   z-index: 100000;
-  background: rgba(15, 23, 42, 0.5);
+  background: rgba(11,20,50, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -39,27 +39,27 @@
 .kb-overlay[data-theme="dark"],
 :root[data-theme="dark"] .kb-overlay,
 body[data-theme="dark"] .kb-overlay {
-  --kb-primary: #60a5fa;
-  --kb-primary-dark: #93c5fd;
-  --kb-ink: #f1f5f9;
-  --kb-muted: #94a3b8;
-  --kb-border: #334155;
-  --kb-surface: #1e293b;
-  --kb-canvas: #0f172a;
+  --kb-primary: #e6b84d;
+  --kb-primary-dark: #e6bf63;
+  --kb-ink: #f1ede3;
+  --kb-muted: #9aa2bf;
+  --kb-border: #2a3562;
+  --kb-surface: #101b40;
+  --kb-canvas: #0b1432;
   --kb-tip-bg: rgba(52,211,153,0.1);
   --kb-tip-border: #34d399;
   --kb-warn-bg: rgba(251,191,36,0.1);
-  --kb-warn-border: #fbbf24;
-  --kb-example-bg: rgba(96,165,250,0.1);
-  --kb-example-border: #60a5fa;
+  --kb-warn-border: #e9b949;
+  --kb-example-bg: rgba(230,184,77,0.1);
+  --kb-example-border: #e6b84d;
 }
 /* Mode gelap: header navy solid (gradien dari --kb-primary terang membuat teks putih sulit dibaca) */
 .kb-overlay[data-theme="dark"] .kb-header,
 :root[data-theme="dark"] .kb-overlay .kb-header,
-body[data-theme="dark"] .kb-overlay .kb-header { background: #12305c; border-bottom: 1px solid #1a4480; }
+body[data-theme="dark"] .kb-overlay .kb-header { background: #101d47; border-bottom: 1px solid #182a63; }
 .kb-overlay[data-theme="dark"] .kb-btn--primary,
 :root[data-theme="dark"] .kb-overlay .kb-btn--primary,
-body[data-theme="dark"] .kb-overlay .kb-btn--primary { color: #12305c; }
+body[data-theme="dark"] .kb-overlay .kb-btn--primary { color: #101d47; }
 .kb-overlay.kb-overlay--visible { opacity: 1; }
 body.kb-scroll-lock { overflow: hidden; }
 
@@ -87,7 +87,7 @@ body.kb-scroll-lock { overflow: hidden; }
   gap: 16px;
   padding: 18px 24px;
   background: linear-gradient(135deg, var(--kb-primary), var(--kb-primary-dark));
-  color: #fff;
+  color: var(--ds-white);
   flex: 0 0 auto;
 }
 .kb-header-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; opacity: 0.85; text-transform: uppercase; }
@@ -98,7 +98,7 @@ body.kb-scroll-lock { overflow: hidden; }
 .kb-btn {
   border: 1px solid rgba(255, 255, 255, 0.3);
   background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  color: var(--ds-white);
   border-radius: 8px;
   padding: 8px 14px;
   font-size: 13px;
@@ -107,10 +107,10 @@ body.kb-scroll-lock { overflow: hidden; }
   white-space: nowrap;
   transition: background 0.15s ease;
 }
-.kb-btn:hover { background: rgba(255, 255, 255, 0.2); }
+@media (hover: hover) { .kb-btn:hover { background: rgba(255, 255, 255, 0.2); } }
 .kb-btn:active { transform: translateY(1px); }
-.kb-btn--primary { background: #fff; color: var(--kb-primary-dark); border-color: #fff; }
-.kb-btn--primary:hover { background: #f1f5f9; }
+.kb-btn--primary { background: var(--ds-white); color: var(--kb-primary-dark); border-color: var(--ds-white); }
+@media (hover: hover) { .kb-btn--primary:hover { background: #f1ede3; } }
 .kb-btn--ghost { background: transparent; }
 .kb-btn--close { padding: 8px 10px; font-size: 15px; }
 
@@ -147,8 +147,8 @@ body.kb-scroll-lock { overflow: hidden; }
 }
 .kb-nav-link--chapter { font-weight: 600; }
 .kb-nav-sublist .kb-nav-link { font-weight: 400; color: var(--kb-muted); font-size: 12.5px; }
-.kb-nav-link:hover { background: var(--kb-border); }
-.kb-nav-link--active { background: var(--kb-primary); color: #fff !important; }
+@media (hover: hover) { .kb-nav-link:hover { background: var(--kb-border); } }
+.kb-nav-link--active { background: var(--kb-primary); color: var(--ds-white) !important; }
 
 .kb-content { flex: 1 1 auto; overflow-y: auto; background: var(--kb-surface); }
 .kb-content-inner { max-width: 720px; margin: 0 auto; padding: 32px 36px 80px; color: var(--kb-ink); }
@@ -259,7 +259,7 @@ table.kb-journal-table td.kb-num { text-align: right; font-variant-numeric: tabu
   position: absolute;
   inset: 0;
   z-index: 10;
-  background: rgba(15, 23, 42, 0.45);
+  background: rgba(11,20,50, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -313,10 +313,10 @@ table.kb-journal-table td.kb-num { text-align: right; font-variant-numeric: tabu
   font-size: 13.5px;
   color: var(--kb-ink);
 }
-.kb-cfg-option:hover { border-color: var(--kb-primary); }
+@media (hover: hover) { .kb-cfg-option:hover { border-color: var(--kb-primary); } }
 .kb-cfg-option:has(input:checked) {
   border-color: var(--kb-primary);
-  background: rgba(11, 92, 171, 0.05);
+  background: rgba(23,42,102, 0.05);
 }
 .kb-cfg-option input[type="radio"] {
   width: 16px;
@@ -366,7 +366,7 @@ table.kb-journal-table td.kb-num { text-align: right; font-variant-numeric: tabu
 .kb-search:focus {
   outline: none;
   border-color: var(--kb-primary);
-  box-shadow: 0 0 0 3px rgba(11,92,171,0.1);
+  box-shadow: 0 0 0 3px rgba(23,42,102,0.1);
 }
 .kb-search-meta {
   font-size: 11px;
@@ -392,8 +392,8 @@ table.kb-journal-table td.kb-num { text-align: right; font-variant-numeric: tabu
   line-height: 1.4;
   transition: background 0.1s;
 }
-.kb-nav-toggle:hover { background: var(--kb-border); }
-.kb-nav-toggle--open { background: rgba(11,92,171,0.06); color: var(--kb-primary-dark); }
+@media (hover: hover) { .kb-nav-toggle:hover { background: var(--kb-border); } }
+.kb-nav-toggle--open { background: rgba(23,42,102,0.06); color: var(--kb-primary-dark); }
 .kb-chevron {
   display: inline-block;
   width: 1em;
@@ -417,7 +417,7 @@ table.kb-journal-table td.kb-num { text-align: right; font-variant-numeric: tabu
 }
 
 .kb-section.kb-search-hit {
-  outline: 2px solid rgba(11,92,171,0.2);
+  outline: 2px solid rgba(23,42,102,0.2);
   outline-offset: 4px;
   border-radius: 6px;
 }

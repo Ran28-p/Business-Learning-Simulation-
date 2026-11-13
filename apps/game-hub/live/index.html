@@ -2,14 +2,13 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Kuis Langsung — dialihkan…</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#060c1f" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="0; url=../index.html">
-  <script>
-    // Alamat lama /apps/game-hub/live/ → Kuis Langsung ada di /apps/game-hub/. Query & hash (kode ruang) dipertahankan.
-    location.replace('../index.html' + location.search + location.hash);
-  </script>
+  <script src="./redirect.js" defer></script>
 </head>
 <body>
   <p>Kuis Langsung sudah pindah. <a href="../index.html">Buka Kuis Langsung</a>.</p>

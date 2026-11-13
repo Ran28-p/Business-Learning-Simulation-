@@ -53,7 +53,7 @@ const run = (...a) => spawnSync('node', [join(ROOT, 'scripts/check-staleness.mjs
 const r0 = run(); t(r0.status === 0, 'check-staleness lolos pada kondisi sekarang');
 const r1 = run('--now', '2027-06', '--fail-on-stale'); t(r1.status === 1 && /terakhir dicek/.test(r1.stdout), 'kedaluwarsa terdeteksi (+8 bulan) dengan --fail-on-stale');
 const r2 = run('--now', '2027-06'); t(r2.status === 0 && /terakhir dicek/.test(r2.stdout), 'tanpa --fail-on-stale hanya peringatan');
-const r3 = run('--now', '2026-12', '--max-age-months', '24', '--fail-on-stale'); t(r3.status === 1 && /PMK 168\/2023.*siklus 1 bulan/.test(r3.stdout), '--max-age-months hanya untuk subbab materi; entri kritis (siklus 1 bulan) tetap kedaluwarsa pada Des 2026');
+const r3 = run('--now', '2027-01', '--max-age-months', '24', '--fail-on-stale'); t(r3.status === 1 && /PMK 168\/2023.*siklus 1 bulan/.test(r3.stdout), '--max-age-months hanya untuk subbab materi; entri kritis (siklus 1 bulan) tetap kedaluwarsa pada Jan 2027');
 const r4 = run('--now', '2026-11', '--fail-on-stale'); t(r4.status === 0, 'tidak ada yang kedaluwarsa pada Nov 2026');
 
 // siklus per jenis
@@ -76,8 +76,24 @@ const dueContoh = [{ e: { id: 'PMK 168/2023', judul: 'Pelaksanaan PP 58/2023', s
 const md = buatLaporanMarkdown(dueContoh, ['KNOWLEDGE_CONTENT_SPT: 2 subbab (a, b)'], NOW_DAFTAR);
 t(/^# Tinjau materi — 1 regulasi jatuh tempo \(2026-11\)/.test(md) && md.includes('- [ ] **PMK 168/2023**') && md.includes('siklus 1 bulan') && md.includes('KNOWLEDGE_CONTENT_SPT') && md.includes('## Cara menutup') && md.includes('/evaluasi)'), 'laporan Markdown: judul, daftar centang, tautan, subbab, cara menutup');
 const dir = mkdtempSync(join(tmpdir(), 'lap-')), f1 = join(dir, 'a.md'), f2 = join(dir, 'b.md');
-const rm1 = run('--now', '2026-12', '--fail-on-stale', '--markdown', f1); t(rm1.status === 1 && existsSync(f1) && /PP 20\/2026/.test(readFileSync(f1, 'utf8')), '--markdown menulis berkas saat ada yang jatuh tempo');
+const rm1 = run('--now', '2027-01', '--fail-on-stale', '--markdown', f1); t(rm1.status === 1 && existsSync(f1) && /PP 20\/2026/.test(readFileSync(f1, 'utf8')), '--markdown menulis berkas saat ada yang jatuh tempo');
 const rm2 = run('--now', '2026-11', '--fail-on-stale', '--markdown', f2); t(rm2.status === 0 && !existsSync(f2), '--markdown tidak menulis berkas bila tidak ada yang jatuh tempo (job tak membuat Issue)');
+
+// dipantau: entri sengaja tanpa rujukan tidak memicu peringatan; tipe harus boolean
+const dp = base(); dp[0].dipantau = true;
+t(validateRegistry(dp, NOW).errors.length === 0, 'dipantau: true valid');
+const dpBad = base(); dpBad[0].dipantau = 'ya';
+t(validateRegistry(dpBad, NOW).errors.some((m) => /dipantau harus true\/false/.test(m)), 'dipantau bukan boolean ditolak');
+const stal = spawnSync(process.execPath, [join(ROOT, 'scripts/check-staleness.mjs')], { encoding: 'utf8' });
+t(stal.status === 0 && !/tidak dirujuk materi mana pun/.test(stal.stdout) && /sengaja dipantau tanpa rujukan materi/.test(stal.stdout), 'check-staleness: entri dipantau dilaporkan sebagai info, bukan peringatan');
+
+// paket tinjauan: tidak mengubah daftar, tidak mengklaim verifikasi, mencantumkan tautan sumber
+const before = readFileSync(join(ROOT, 'scripts/regulasi-terpantau.json'), 'utf8');
+const pack = spawnSync(process.execPath, [join(ROOT, 'scripts/regulasi-review-pack.mjs'), '--stdout'], { encoding: 'utf8' });
+t(pack.status === 0 && /Dokumen ini bukan hasil verifikasi/.test(pack.stdout), 'paket tinjauan: pernyataan bukan hasil verifikasi');
+t(/## Prioritas 1/.test(pack.stdout) && /- \[ \] \*\*PMK 168\/2023\*\*/.test(pack.stdout) && /https:\/\/jdih\.kemenkeu\.go\.id\/dok\/pmk-168-tahun-2023\/evaluasi/.test(pack.stdout), 'paket tinjauan: daftar centang + tautan JDIH');
+t(readFileSync(join(ROOT, 'scripts/regulasi-terpantau.json'), 'utf8') === before, 'paket tinjauan tidak mengubah regulasi-terpantau.json');
+t(!/\*\*PMK 51\/2025\*\*[\s\S]*?## Dipantau/.test(pack.stdout.split('## Dipantau')[0]), 'paket tinjauan: entri dipantau hanya di bagian Dipantau');
 
 console.log(`\ntest-regulasi: ${ok} lolos, ${bad} gagal`);
 process.exit(bad ? 1 : 0);

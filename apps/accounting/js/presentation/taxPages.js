@@ -73,7 +73,7 @@ export function renderDashboardKPIs() {
   if (statusEl) {
     statusEl.innerHTML = company.name
       ? `${company.name} — ${taxBadge(company.taxStatus)}`
-      : '<span style="color:var(--text-light);">Profil perusahaan belum diatur</span>';
+      : '<span class="u-text-light">Profil perusahaan belum diatur</span>';
   }
 }
 
@@ -269,15 +269,15 @@ export function renderInvoicePrintHTML(inv) {
   const company = getCompany();
   const itemsRows = (inv.items || []).map((it, idx) => `
     <tr>
-      <td style="text-align:center;">${idx + 1}</td>
+      <td class="u-text-center">${idx + 1}</td>
       <td>${it.name || '-'}</td>
-      <td style="text-align:right;">${it.quantity}</td>
+      <td class="u-text-right">${it.quantity}</td>
       <td>${it.unit || ''}</td>
-      <td style="text-align:right;">${formatRupiah(it.unitPrice)}</td>
-      <td style="text-align:right;">${formatRupiah(it.discount || 0)}</td>
-      <td style="text-align:right;">${formatRupiah(it.dpp)}</td>
-      <td style="text-align:right;">${formatRupiah(it.vatAmount)}</td>
-      <td style="text-align:right;font-weight:600;">${formatRupiah(it.total)}</td>
+      <td class="u-text-right">${formatRupiah(it.unitPrice)}</td>
+      <td class="u-text-right">${formatRupiah(it.discount || 0)}</td>
+      <td class="u-text-right">${formatRupiah(it.dpp)}</td>
+      <td class="u-text-right">${formatRupiah(it.vatAmount)}</td>
+      <td class="u-text-right u-fw-600">${formatRupiah(it.total)}</td>
     </tr>`).join('');
 
   return `
@@ -288,7 +288,7 @@ export function renderInvoicePrintHTML(inv) {
           <div class="inv-muted">${company.address || ''}</div>
           <div class="inv-muted">NPWP: ${company.npwp || '-'}</div>
         </div>
-        <div style="text-align:right;">
+        <div class="u-text-right">
           <div class="inv-title">INVOICE</div>
           <div>No: <b>${inv.invoiceNumber}</b></div>
           <div>Tanggal: ${inv.invoiceDate}</div>
@@ -328,7 +328,7 @@ export function renderInvoicePrintHTML(inv) {
         <div><span>PPN</span><b>${formatRupiah(inv.vatTotal)}</b></div>
         <div class="grand"><span>TOTAL TAGIHAN</span><b>${formatRupiah(inv.grandTotal)}</b></div>
       </div>
-      <div style="margin-top:16px;font-size:0.85rem;color:#475569;">
+      <div style="margin-top:16px;font-size:0.85rem;color:#444c70;">
         <div><b>Catatan:</b> ${inv.notes || '-'}</div>
       </div>
     </div>
@@ -446,7 +446,7 @@ export function renderJournalTransaksiPage() {
             ${acc.credits.map(d => `<div style="display:flex; justify-content:space-between; font-size:0.82rem; padding:3px 0;"><span>${d.ref}</span><span>${formatRupiah(d.amount)}</span></div>`).join('') || '<div style="color:var(--text-light); font-size:0.8rem;">-</div>'}
           </div>
         </div>
-      </div>`).join('') || '<p style="color:var(--text-light);">Belum ada buku besar transaksi.</p>';
+      </div>`).join('') || '<p class="u-text-light">Belum ada buku besar transaksi.</p>';
   }
 }
 
@@ -471,7 +471,7 @@ export function renderPartnerHistoryHTML(partnerId) {
     html += '</ul>';
   }
   if (!invoices.length && !purchases.length) {
-    html = '<p style="color:var(--text-light);">Belum ada transaksi untuk pelanggan/pemasok ini.</p>';
+    html = '<p class="u-text-light">Belum ada transaksi untuk pelanggan/pemasok ini.</p>';
   }
   return html;
 }

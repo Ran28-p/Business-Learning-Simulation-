@@ -16,7 +16,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { validateRegistry, buildIndex, extractRefs, ageMonths, normalize, siklusBulan, SIKLUS_BAWAAN, buatLaporanMarkdown } from './lib/regulasi.mjs';
+import { validateRegistry, buildIndex, extractRefs, ageMonths, normalize, siklusBulan, SIKLUS_BAWAAN, buatLaporanMarkdown, SUMBER_RUJUKAN } from './lib/regulasi.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
@@ -37,13 +37,7 @@ v.errors.forEach(fail); v.warnings.forEach(warn);
 const idx = buildIndex(reg);
 
 // ── kumpulkan teks sumber
-const SOURCES = [
-  'apps/spt/data/knowledge-spt.js', 'apps/accounting/data/knowledge-accounting.js', 'apps/excel/data/knowledge-excel.js',
-  'apps/sql-pq/data/knowledge-sqlpq.js',
-  'apps/spt/modul_pajak/questions.json', 'apps/spt/tax_career/data/questions.js', 'apps/spt/tax_career/data/questions-pembahasan.js',
-  'apps/spt/js/data/form-pembahasan.js', 'apps/spt/js/data/kasus-spt.js',
-  'apps/accounting/js/business/aiTutor.js', 'apps/accounting/js/accounting/validationEngine.js',
-];
+const SOURCES = SUMBER_RUJUKAN;
 console.log('== Rujukan regulasi di materi ==');
 const used = new Map(); // id -> Set(file)
 for (const f of SOURCES) {
@@ -84,8 +78,12 @@ const todo = [...used.keys()].map((id) => idx.get(normalize(id))).filter((e) => 
 console.log(`  ${todo.length} regulasi aktif belum diverifikasi dari teks resmi — prioritas: ${todo.filter((e) => /^(PP 20\/2026|PMK 131\/2024|PMK 111\/2025|PMK 168\/2023|PMK 81\/2024)$/.test(e.id)).map((e) => e.id).join(', ') || '-'}`);
 // Regulasi yang sudah dicabut/historis tidak wajib dirujuk, tetapi bila materi MASIH merujuknya, pastikan konteksnya historis.
 for (const id of used.keys()) { const e = idx.get(normalize(id)); if (e.status === 'dicabut') warn(`${e.id} sudah DICABUT${e.digantiOleh ? ' (diganti ' + e.digantiOleh + ')' : ''} tetapi masih dirujuk di: ${[...used.get(id)].join(', ')} — pastikan hanya sebagai konteks historis`); }
-const unused = reg.filter((e) => !used.has(e.id) && !(e.alias || []).some((a) => used.has(a)) && e.status !== 'historis' && e.status !== 'dicabut');
-if (unused.length) warn(`${unused.length} entri daftar tidak dirujuk materi mana pun: ${unused.map((e) => e.id).join(', ')}`);
+const unusedAll = reg.filter((e) => !used.has(e.id) && !(e.alias || []).some((a) => used.has(a)) && e.status !== 'historis' && e.status !== 'dicabut');
+// `dipantau: true` = sengaja ada di daftar tanpa dirujuk materi (daftar pantau perubahan aturan). Bukan peringatan.
+const unused = unusedAll.filter((e) => !e.dipantau);
+const dipantau = unusedAll.filter((e) => e.dipantau);
+if (dipantau.length) console.log(`  ${dipantau.length} entri sengaja dipantau tanpa rujukan materi: ${dipantau.map((e) => e.id).join(', ')}`);
+if (unused.length) warn(`${unused.length} entri daftar tidak dirujuk materi mana pun: ${unused.map((e) => e.id).join(', ')} — beri \`dipantau: true\` bila sengaja, atau hapus`);
 
 if (failed) { console.log(`\n${failed} masalah — cek gagal.`); process.exit(1); }
 console.log('\nPemeliharaan materi: lolos.');

@@ -8,13 +8,13 @@ function tambahBaris(nama="", npwp="", jenis="", bruto=0, pph=0, noBukti="", tgl
     let tr = document.createElement('tr');
     tr.innerHTML = `
         <td style="text-align: center;">${rowCount}</td>
-        <td><input type="text" class="input-matrix" value="${nama}" placeholder="PT Pemotong"></td>
-        <td><input type="text" class="input-matrix" value="${npwp}" placeholder="01.234.567.8-901.000"></td>
-        <td><input type="text" class="input-matrix" value="${jenis}" placeholder="Pasal 23 / 22"></td>
-        <td><input type="text" class="input-num val-bruto" value="${formatNumber(bruto)}"></td>
-        <td><input type="text" class="input-num val-pph" value="${formatNumber(pph)}"></td>
-        <td><input type="text" class="input-matrix" value="${noBukti}" placeholder="BUPOT-01"></td>
-        <td><input type="date" value="${tgl}" style="width:100%; border:none; background:transparent;"></td>
+        <td><input type="text" class="input-matrix" value="${nama}" aria-label="Baris ${rowCount} — Nama pemotong" placeholder="PT Pemotong"></td>
+        <td><input type="text" class="input-matrix" value="${npwp}" aria-label="Baris ${rowCount} — NPWP pemotong" placeholder="01.234.567.8-901.000"></td>
+        <td><input type="text" class="input-matrix" value="${jenis}" aria-label="Baris ${rowCount} — Jenis penghasilan" placeholder="Pasal 23 / 22"></td>
+        <td><input type="text" class="input-num val-bruto" aria-label="Baris ${rowCount} — Jumlah bruto (Rp)" value="${formatNumber(bruto)}"></td>
+        <td><input type="text" class="input-num val-pph" aria-label="Baris ${rowCount} — PPh dipotong (Rp)" value="${formatNumber(pph)}"></td>
+        <td><input type="text" class="input-matrix" value="${noBukti}" aria-label="Baris ${rowCount} — Nomor bukti pemotongan" placeholder="BUPOT-01"></td>
+        <td><input type="date" value="${tgl}" aria-label="Baris ${rowCount} — Tanggal bukti pemotongan" style="width:100%; border:none; background:transparent;"></td>
     `;
     tbody.appendChild(tr);
     attachEvents(tr);
@@ -92,10 +92,11 @@ window.addEventListener('DOMContentLoaded', () => {
     const btnResetL3 = document.getElementById('btnResetL3');
     if (btnResetL3) {
         btnResetL3.addEventListener('click', function() {
-            if (confirm('Kosongkan semua baris di Lampiran III ini? Draf yang tersimpan akan dihapus.')) {
+            BLSDialog.confirm('Kosongkan semua baris di Lampiran III ini? Draf yang tersimpan akan dihapus.', { danger: true, okText: 'Kosongkan' }).then(function (ya) {
+                if (!ya) return;
                 localStorage.removeItem('draft_lampiran_III');
                 window.location.reload();
-            }
+            });
         });
     }
 });
@@ -103,6 +104,5 @@ window.addEventListener('DOMContentLoaded', () => {
 document.getElementById('btnSalinL3').addEventListener('click', () => {
     let totalPph = document.getElementById('total_pph_dipotong').value;
     localStorage.setItem('L3_total_kredit_pajak', totalPph);
-    alert("Kredit Pajak berhasil disimpan dan akan disalin ke Formulir Induk Angka 15!");
-    window.location.href = '1771_induk.html';
+    BLSDialog.alert("Kredit Pajak berhasil disimpan dan akan disalin ke Formulir Induk Angka 15!").then(function () { window.location.href = '1771_induk.html'; });
 });

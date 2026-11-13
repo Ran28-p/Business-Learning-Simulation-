@@ -2,7 +2,10 @@
 <html lang="id" data-app="spt">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#060c1f" media="(prefers-color-scheme: dark)">
   <title>Modul Pajak Lengkap — Ringkasan & Kuis</title>
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="style.css">
@@ -17,13 +20,13 @@
     <nav><a href="../index.html">← Kembali ke SIM-SPT</a></nav>
   </header>
 <div class="card-modul">
-    <h3>Praktik Formulir Real</h3>
+    <h3 aria-level="2">Praktik Formulir Real</h3>
     <p>Simulasi pengisian langsung form SPT 1771 Induk layaknya file Excel.</p>
     <a href="../formulir_spt/1771_induk.html" class="btn-primary">Mulai Pengisian 1771</a>
 </div>
   <div class="container">
     <aside class="topics">
-      <h3>Topik</h3>
+      <h3 aria-level="2">Topik</h3>
       <ul id="topic-list"></ul>
     </aside>
 

@@ -2,6 +2,7 @@
 <html lang="id" data-app="gamehub">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com wss://*.firebasedatabase.app wss://*.firebaseio.com; frame-src https://simulator-spt-db.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Game Hub — Kuis Langsung</title>
 <meta name="description" content="Kuis real-time ala Quizizz: guru memilih tema, soal dibuat otomatis, siswa masuk dengan kode ruang, papan peringkat berdasarkan ketepatan dan kecepatan.">
@@ -93,6 +94,7 @@
     <section id="v-host" class="lq-view" hidden aria-live="polite"></section>
   </main>
 
+  <script src="../../js/shared/bls-dialog.js"></script>
   <script src="../../js/shared/livequiz-engine.js"></script>
   <script src="../../js/shared/livequiz-room.js"></script>
   <script src="../../js/shared/firebase-config.js"></script>

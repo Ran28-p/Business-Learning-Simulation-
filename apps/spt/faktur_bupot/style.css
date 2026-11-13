@@ -8,13 +8,13 @@ header h1{margin:0 0 4px;font-size:1.35rem}
 header p{margin:0;color:var(--muted);max-width:70ch}
 header nav{margin-top:10px}
 header nav a{color:var(--primary);text-decoration:none;font-weight:600;font-size:.92rem}
-header nav a:hover{text-decoration:underline}
+@media (hover: hover) { header nav a:hover {text-decoration:underline} }
 
 .disclaimer{max-width:1280px;margin:16px auto 0;padding:12px 16px;border-radius:10px;background:rgba(180,83,9,0.08);border:1px solid rgba(180,83,9,0.25);color:var(--warn);font-size:.86rem}
 
 .tabs{max-width:1280px;margin:18px auto 0;padding:0 max(24px, calc((100vw - 1280px) / 2));display:flex;gap:8px;flex-wrap:wrap}
 .tab-btn{background:var(--card);border:1px solid var(--border);color:var(--text);padding:10px 16px;border-radius:10px 10px 0 0;cursor:pointer;font-weight:700;font-size:.92rem}
-.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.tab-btn.active{background:var(--primary);color:var(--ds-white);border-color:var(--primary)}
 
 .wrap{max-width:1280px;margin:0 auto;padding:20px max(24px, calc((100vw - 1280px) / 2)) 60px}
 .view{display:none}
@@ -23,7 +23,7 @@ header nav a:hover{text-decoration:underline}
 .grid2{display:grid;grid-template-columns:minmax(340px,1fr) minmax(380px,1.1fr);gap:20px;align-items:start}
 @media (max-width:960px){.grid2{grid-template-columns:1fr}}
 
-.card{background:var(--card);padding:20px;border-radius:14px;border:1px solid var(--border);box-shadow:0 8px 24px rgba(15,23,42,.04);margin-bottom:16px}
+.card{background:var(--card);padding:20px;border-radius:14px;border:1px solid var(--border);box-shadow:0 8px 24px rgba(11,20,50,.04);margin-bottom:16px}
 .card h2{margin-top:0;font-size:1.05rem}
 .card h3{font-size:.95rem;margin:18px 0 8px;color:var(--primary)}
 .card h3:first-of-type{margin-top:0}
@@ -49,8 +49,8 @@ table.items td{padding:5px 6px;vertical-align:top}
 table.items td input{padding:7px 8px}
 .item-del{background:none;border:none;color:#c0392b;cursor:pointer;font-size:1.05rem;line-height:1}
 
-.btn{background:var(--primary);color:#fff;border:none;padding:10px 16px;border-radius:9px;cursor:pointer;font-weight:700;font-size:.9rem}
-.btn:hover{opacity:.92}
+.btn{background:var(--primary);color:var(--ds-white);border:none;padding:10px 16px;border-radius:9px;cursor:pointer;font-weight:700;font-size:.9rem}
+@media (hover: hover) { .btn:hover {opacity:.92} }
 .btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}
 .btn-ghost{background:var(--accent);color:var(--primary);border:1px solid var(--border)}
 .btn-sm{padding:6px 10px;font-size:.8rem;border-radius:7px}
@@ -65,29 +65,29 @@ table.items td input{padding:7px 8px}
 .law-box li{margin-bottom:3px}
 
 /* ==== Preview dokumen (tampilan kertas) ==== */
-.doc-wrap{background:var(--card);border-radius:14px;border:1px solid var(--border);box-shadow:0 8px 24px rgba(15,23,42,.04);padding:16px;position:sticky;top:16px}
+.doc-wrap{background:var(--card);border-radius:14px;border:1px solid var(--border);box-shadow:0 8px 24px rgba(11,20,50,.04);padding:16px;position:sticky;top:16px}
 .doc-wrap h2{margin-top:0;font-size:1.02rem}
-.paper{background:#fff;color:#0f172a;border:1.5px solid #111;padding:18px 20px;font-size:12.5px;font-family:Arial,Helvetica,sans-serif}
+.paper{background:var(--ds-white);color:#0b1432;border:1.5px solid #0b1330;padding:18px 20px;font-size:12.5px;font-family:Arial,Helvetica,sans-serif}
 .paper .doc-title{text-align:center;font-weight:800;font-size:15px;letter-spacing:.02em;margin-bottom:2px}
-.paper .doc-sub{text-align:center;font-size:11px;color:#374151;margin-bottom:10px}
-.paper .nsfp-box{border:1.5px solid #111;padding:8px 10px;margin-bottom:10px;text-align:center}
-.paper .nsfp-box .lbl{font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;color:#374151}
+.paper .doc-sub{text-align:center;font-size:11px;color:#2a3562;margin-bottom:10px}
+.paper .nsfp-box{border:1.5px solid #0b1330;padding:8px 10px;margin-bottom:10px;text-align:center}
+.paper .nsfp-box .lbl{font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;color:#2a3562}
 .paper .nsfp-box .val{font-size:15px;font-weight:800;letter-spacing:.04em;font-family:"Courier New",monospace}
 .paper .party-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.paper .party{border:1px solid #111;padding:8px}
-.paper .party .h{font-weight:700;font-size:10.5px;text-transform:uppercase;background:#eee;margin:-8px -8px 6px;padding:4px 8px;border-bottom:1px solid #111}
+.paper .party{border:1px solid #0b1330;padding:8px}
+.paper .party .h{font-weight:700;font-size:10.5px;text-transform:uppercase;background:#eae6da;margin:-8px -8px 6px;padding:4px 8px;border-bottom:1px solid #0b1330}
 .paper .party div{margin-bottom:2px}
 .paper table.doc-table{width:100%;border-collapse:collapse;margin-bottom:10px}
-.paper table.doc-table th,.paper table.doc-table td{border:1px solid #111;padding:5px 6px;font-size:11.5px}
-.paper table.doc-table th{background:#eee;text-align:left}
+.paper table.doc-table th,.paper table.doc-table td{border:1px solid #0b1330;padding:5px 6px;font-size:11.5px}
+.paper table.doc-table th{background:#eae6da;text-align:left}
 .paper table.doc-table td.num{text-align:right;font-family:"Courier New",monospace}
 .paper .doc-totals{margin-left:auto;width:60%;min-width:220px}
-.paper .doc-totals div{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dotted #999}
-.paper .doc-totals div.grand{font-weight:800;border-bottom:2px solid #111;border-top:1px solid #111;padding-top:5px}
+.paper .doc-totals div{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dotted #8a91ad}
+.paper .doc-totals div.grand{font-weight:800;border-bottom:2px solid #0b1330;border-top:1px solid #0b1330;padding-top:5px}
 .paper .sig{display:flex;justify-content:flex-end;margin-top:26px}
 .paper .sig .box{text-align:center;width:200px;font-size:11px}
-.paper .sig .box .line{margin-top:52px;border-top:1px solid #111;padding-top:3px}
-.paper .note{margin-top:10px;font-size:9.5px;color:#4b5563;font-style:italic}
+.paper .sig .box .line{margin-top:52px;border-top:1px solid #0b1330;padding-top:3px}
+.paper .note{margin-top:10px;font-size:9.5px;color:#444c70;font-style:italic}
 .empty-state{color:var(--muted);font-size:.88rem;text-align:center;padding:30px 10px}
 
 .history{margin-top:16px}

@@ -41,7 +41,12 @@
     try { window.dispatchEvent(new CustomEvent('portal-theme-change', { detail: { mode: mode } })); } catch (_) { /* browser lama */ }
   }
 
-  function set(mode) { mode = valid(mode) || 'light'; apply(mode); writeAll(mode); }
+  function set(mode) {
+    mode = valid(mode) || 'light';
+    html.classList.add('ds-theme-anim');
+    apply(mode); writeAll(mode);
+    setTimeout(function () { html.classList.remove('ds-theme-anim'); }, 300);
+  }
 
   window.PortalTheme = { get: current, set: set, toggle: function () { set(current() === 'dark' ? 'light' : 'dark'); } };
 

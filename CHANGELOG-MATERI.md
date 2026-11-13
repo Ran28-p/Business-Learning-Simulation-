@@ -85,3 +85,13 @@ Fase 4 memverifikasi contoh hitung terhadap mesin; Fase 5 menambahkan pemeriksaa
 - `CACHE_NAME` `apps/spt/sw.js` dinaikkan.
 - **Issue otomatis:** `materi-review.yml` membuka/memperbarui Issue `tinjau-materi` (daftar centang + tautan sumber resmi) dan menutupnya saat lolos; skrip `--markdown`, fungsi `tautanSumber`/`buatLaporanMarkdown` di `scripts/lib/regulasi.mjs`, diuji di `tests/test-regulasi.mjs`.
 - **Pemeliharaan materi:** batas umur tunggal 6 bulan diganti siklus per jenis (UU/PSAK 12 bln; PMK/PP/SE 3 bln; 7 entri kritis `siklusCekBulan: 1`). PMK 242/PMK.03/2014 ditandai `dicabut` (diganti PMK 81/2024 Pasal 483) sehingga peringatan "tidak dirujuk" hilang; skrip kini memperingatkan bila materi merujuk regulasi `dicabut`. Perlu diketahui: entri kritis yang `terakhirDicek`-nya 2026-10 akan menggagalkan CI terjadwal 1 Des 2026 sampai diverifikasi ulang.
+
+## Tema visual — Midnight · Pearl · Gold
+- Seluruh antarmuka (portal, SPT, Accounting, Excel, SQL & Power Query, Game Hub, Ruang Pengajar, Knowledge Base) memakai palet midnight blue + pearl white dengan aksen gold/amber. Hanya warna yang berubah; logika, markup, ID, rute, dan Firebase tidak disentuh.
+- Cache service worker dinaikkan (`-midnight`) agar pengguna lama langsung menerima CSS baru.
+
+## Verifikasi regulasi SPT & Accounting (Nov 2026)
+- Dikonfirmasi masih terbaru: PTKP (PMK 101/PMK.010/2016), tarif progresif Pasal 17, TER (PP 58/2023 & PMK 168/2023), PPN 12% dengan DPP nilai lain 11/12 (PMK 131/2024), PP 20/2026 (PPh final UMKM), PMK 111/2025 (SP2DK 14+7 hari), PMK 81/2024 s.t.d.d. PMK 1/2026, PP 34/2016 dan PP 34/2017, penomoran PSAK 201 dst. (efektif 1 Jan 2024), SAK EP menggantikan ETAP (1 Jan 2025).
+- DIPERBARUI: dasar hukum PPh Pasal 22 (faktur_bupot) dari PMK 34/PMK.010/2017 jo. PMK 41/2022 menjadi PMK 51/2025 (berlaku 1 Agu 2025); baris "industri tertentu 0,3%" dipecah per sektor (semen 0,25%, kertas 0,1%, baja 0,3%, farmasi 0,3%, otomotif 0,45%).
+- DITAMBAH: catatan PSAK 118 (pengganti PSAK 201, efektif 1 Jan 2027) pada materi laporan keuangan.
+- Daftar regulasi: +PMK 51/2025, PMK 37/2025, PMK 11/2025, PP 34/2016, PMK 92/PMK.03/2019, PMK 112/2022, PSAK 118; PMK 34/PMK.010/2017 dan PMK 41/PMK.010/2022 ditandai historis.

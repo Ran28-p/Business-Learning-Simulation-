@@ -389,7 +389,7 @@
             ],
         };
         // ==========================================
-        // 3. DATASOURCE: TABLOID LINK RESMI & LIVE RSS
+        // 3. DATASOURCE: TAUTAN TABLOID RESMI
         // ==========================================
         const tabloidLinks = [
             { label: 'Situs Resmi DJP', url: 'https://www.pajak.go.id/' },
@@ -406,114 +406,6 @@
             }).join('');
         }
         
-        // FIX: escapeHTML + validasi skema link — supaya konten dari API berita eksternal
-        // (title/link) tidak bisa disuntikkan sebagai HTML/atribut mentah ke dalam innerHTML.
-        function safeUrl(url) {
-            try {
-                const u = new URL(url, window.location.href);
-                return (u.protocol === 'http:' || u.protocol === 'https:') ? u.href : '#';
-            } catch(e) {
-                return '#';
-            }
-        }
-
-        async function fetchRegulationUpdates(forceRefresh = false) {
-            const status = document.getElementById('tabloid-status');
-            const last = document.getElementById('tabloid-last-updated');
-            const feedContainer = document.getElementById('tabloid-feed');
-            
-            if(!feedContainer) return;
-
-            if(status) {
-                status.style.display = "block";
-                status.innerHTML = 'Mengambil update peraturan pajak terbaru dari internet... ⏳';
-            }
-            feedContainer.style.opacity = 0.5;
-
-            try {
-                const urlBerita = encodeURIComponent(`https://news.google.com/rss/search?q=pajak+indonesia&hl=id&gl=ID&ceid=ID:id`);
-                const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${urlBerita}`;
-
-                const res = await fetch(apiUrl);
-                if(!res.ok) throw new Error('Gagal mengambil data dari internet');
-                
-                const data = await res.json();
-                
-                if(data.status === 'ok' && data.items.length > 0) {
-                    feedContainer.innerHTML = "";
-                    if(status) status.style.display = "none";
-
-                    const items = data.items.slice(0, 3);
-
-                    items.forEach(berita => {
-                        const div = document.createElement("div");
-                        div.className = "card";
-                        div.style.cssText = "padding: 18px; background: rgba(255,255,255,0.95); border: 1px solid rgba(0, 75, 135, 0.12);";
-                        
-                        const cleanTitle = escapeHTML(berita.title.split(" - ")[0]);
-                        const safeLink = safeUrl(berita.link);
-                        const tglBerita = new Date(berita.pubDate).toLocaleDateString('id-ID', {
-                            day: 'numeric', month: 'short', year: 'numeric'
-                        });
-
-                        div.innerHTML = `
-                            <div style="display:flex; justify-content:space-between; align-items:start; gap:10px; flex-wrap:wrap;">
-                                <div style="flex: 1;">
-                                    <strong style="display:block; margin-bottom: 6px; color: var(--primary); font-size: 1.05rem;">
-                                        📰 ${cleanTitle}
-                                    </strong>
-                                    <span style="color: var(--text-muted); font-size: 0.9rem; display: block; margin-bottom: 8px;">
-                                        📆 Terbit: ${tglBerita}
-                                    </span>
-                                </div>
-                                <a href="${safeLink}" target="_blank" rel="noopener" class="btn btn-outline" style="padding: 8px 14px;">Buka Sumber</a>
-                            </div>
-                        `;
-                        feedContainer.appendChild(div);
-                    });
-
-                    feedContainer.style.opacity = 1;
-                } else {
-                    throw new Error("Format data RSS tidak valid atau kosong");
-                }
-            } catch (err) {
-                console.warn("API gagal, beralih ke data cadangan (Fallback):", err);
-                
-                const fallbackData = [
-                    { title: "DJP Akan Segera Luncurkan Sistem CoreTax Secara Nasional", date: "Hari ini", url: "https://www.pajak.go.id" },
-                    { title: "Penerapan Tarif Efektif Rata-Rata (TER) PPh 21 Telah Berlaku", date: "Baru saja", url: "https://www.pajak.go.id" },
-                    { title: "Integrasi NIK menjadi NPWP untuk Wajib Pajak Orang Pribadi", date: "Bulan ini", url: "https://www.pajak.go.id" }
-                ];
-                
-                feedContainer.innerHTML = "";
-                if(status) {
-                    status.style.display = "block";
-                    status.innerHTML = '<span style="color: var(--warning);">Koneksi live terkendala. Menampilkan berita statis.</span>';
-                }
-
-                fallbackData.forEach(item => {
-                    feedContainer.innerHTML += `
-                        <div class="card" style="padding: 18px; background: rgba(255,255,255,0.95); border: 1px solid rgba(0, 75, 135, 0.12);">
-                            <div style="display:flex; justify-content:space-between; align-items:start; gap:10px; flex-wrap:wrap;">
-                                <div style="flex: 1;">
-                                    <strong style="display:block; margin-bottom: 6px; color: var(--primary); font-size: 1.05rem;">📰 ${item.title}</strong>
-                                    <span style="color: var(--text-muted); font-size: 0.9rem; display: block; margin-bottom: 8px;">📆 Update: ${item.date}</span>
-                                </div>
-                                <a href="${item.url}" target="_blank" rel="noopener" class="btn btn-outline" style="padding: 8px 14px;">Situs Resmi</a>
-                            </div>
-                        </div>
-                    `;
-                });
-                feedContainer.style.opacity = 1;
-            }
-
-            if(last) {
-                const hariIni = new Date().toLocaleDateString('id-ID', {
-                    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
-                });
-                last.innerHTML = `<em>Terakhir ditarik: ${hariIni} WIB</em>`;
-            }
-        }
         // ==========================================
         // 4. STATE MANAGEMENT
         // ==========================================
@@ -756,7 +648,7 @@ function saveData() {
         // sekali saja per sesi supaya tidak mengganggu tapi tetap jujur.
         if (!_localSaveFailWarned) {
             _localSaveFailWarned = true;
-            alert('⚠️ Penyimpanan progres gagal (penyimpanan browser penuh atau mode privat). Progres Anda mungkin TIDAK tersimpan di perangkat ini. Jika memungkinkan, login dengan email agar progres tersinkron ke cloud.');
+            BLSDialog.alert('⚠️ Penyimpanan progres gagal (penyimpanan browser penuh atau mode privat). Progres Anda mungkin TIDAK tersimpan di perangkat ini. Jika memungkinkan, login dengan email agar progres tersinkron ke cloud.');
         }
     }
 
@@ -791,3 +683,12 @@ window.addEventListener('online', function() {
 // CATATAN: initFirebaseServices() SENGAJA dipanggil dari window.onload (setelah loadData()),
 // bukan di sini langsung -- supaya appState.user sudah terisi data lokal (termasuk updatedAt)
 // lebih dulu, sebelum listener auth Firebase mencoba membandingkan/menggabungkan data cloud.
+
+// A11y: kartu menu berupa <div role="button" onclick>; Enter/Spasi harus memicu klik seperti tombol asli.
+document.addEventListener('keydown', function (e) {
+  var el = e.target;
+  if ((e.key === 'Enter' || e.key === ' ') && el.matches && el.matches('div.card[role="button"]')) {
+    e.preventDefault();
+    el.click();
+  }
+});

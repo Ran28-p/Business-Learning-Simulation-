@@ -177,14 +177,14 @@ export function renderLedgersPage() {
   const container = document.getElementById('ledgerContainer');
   if (!container) return;
   if (!hasUserJournal()) {
-    container.innerHTML = `<p style="color:var(--text-light);">${BELUM_JURNAL_MSG}</p>`;
+    container.innerHTML = `<p class="u-text-light">${BELUM_JURNAL_MSG}</p>`;
     return;
   }
   ensurePosted();
   const ledgers = buildLedgers();
   const active = ledgers.filter(l => l.debits.length > 0 || l.credits.length > 0);
   container.innerHTML = active.map(renderTAccountHTML).join('')
-    || `<p style="color:var(--text-light);">${BELUM_JURNAL_MSG}</p>`;
+    || `<p class="u-text-light">${BELUM_JURNAL_MSG}</p>`;
 }
 
 export function renderTrialBalancePage() {
@@ -215,7 +215,7 @@ export function renderFinancialReportsPage() {
   const container = document.getElementById('financialReportContainer');
   if (!container) return;
   if (!hasUserJournal()) {
-    container.innerHTML = `<p style="color:var(--text-light);">${BELUM_JURNAL_MSG}</p>`;
+    container.innerHTML = `<p class="u-text-light">${BELUM_JURNAL_MSG}</p>`;
     return;
   }
   ensurePosted();

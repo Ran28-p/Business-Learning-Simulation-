@@ -8,12 +8,12 @@ header h1{margin:0;font-size:1.3rem}
 .topics{width:260px}
 .topics ul{list-style:none;padding:0}
 .topics li{background:var(--card);padding:10px;border-radius:8px;margin-bottom:8px;cursor:pointer;border:1px solid var(--border);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
-.topics li:hover{transform:translateY(-1px);border-color:var(--primary)}
-.topics li.active{border-color:var(--primary);box-shadow:0 6px 18px rgba(0,75,135,0.06)}
+@media (hover: hover) { .topics li:hover {transform:translateY(-1px);border-color:var(--primary)} }
+.topics li.active{border-color:var(--primary);box-shadow:0 6px 18px rgba(23,42,102,0.06)}
 .content{flex:1}
 .card{background:var(--card);padding:18px;border-radius:12px;border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.03)}
-.btn{background:var(--primary);color:#fff;border:none;padding:8px 12px;border-radius:6px;cursor:pointer;transition:opacity .15s ease}
-.btn:hover{opacity:.92}
+.btn{background:var(--primary);color:var(--ds-white);border:none;padding:8px 12px;border-radius:6px;cursor:pointer;transition:opacity .15s ease}
+@media (hover: hover) { .btn:hover {opacity:.92} }
 .btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}
 .actions{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
 label{display:block;margin-bottom:6px;font-weight:600}
@@ -39,7 +39,7 @@ footer{padding:12px 24px;color:var(--muted);font-size:0.9rem}
 body { line-height: 1.55; }
 header { padding: 28px max(24px, calc((100vw - 1120px) / 2)); background: linear-gradient(135deg, var(--accent), var(--bg)); }
 header p { color: var(--muted); max-width: 62ch; }
-.card-modul { max-width: 1120px; margin: 20px auto 0; padding: 20px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); box-shadow: 0 8px 24px rgba(15,23,42,.04); }
+.card-modul { max-width: 1120px; margin: 20px auto 0; padding: 20px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); box-shadow: 0 8px 24px rgba(11,20,50,.04); }
 .container { max-width: 1160px; margin: 0 auto; padding-top: 24px; }
 .topics li { padding: 12px; border-radius: 10px; }
 .card { border-radius: 14px; padding: 24px; }

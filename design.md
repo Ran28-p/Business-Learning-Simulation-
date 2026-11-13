@@ -4,6 +4,26 @@ Dokumen ini menjelaskan sistem visual portal dan seluruh aplikasi: simulator, Ku
 Sumber kebenaran implementasi adalah `css/design-system.css` dan `css/ds-modules.css`.
 Contoh dan palet pada bagian 1–8 mendokumentasikan fondasi awal; gunakan token `--ds-*` untuk pekerjaan baru.
 
+## 0. Tema Aktif — Midnight · Pearl · Gold
+
+Palet resmi (sumber: `css/design-system.css`, token `--ds-*`):
+
+| Peran | Light | Dark | Token |
+|---|---|---|---|
+| Midnight (struktur, tombol primer) | `#172a66` (hover `#0e1c4a`) | — | `--ds-primary`, `--ds-navy-950…700` |
+| Pearl (kanvas / permukaan) | bg `#f6f3ec`, surface `#fdfcf9`, border `#e2dccb` | — | `--ds-bg`, `--ds-surface`, `--ds-border` |
+| Gold / amber (aksen) | `#c9962b` dekoratif, `#946000` untuk teks | `#e6b84d` | `--ds-gold`, `--ds-gold-strong`, `--ds-gold-bright` |
+| Kanvas dark | — | bg `#060c1f`, surface `#0d1737`, teks pearl `#f4efe0` | `--ds-bg`, `--ds-surface`, `--ds-text` |
+
+Aturan pakai:
+- Midnight membawa struktur (header, sidebar, tombol primer, teks). Di dark mode, **gold menjadi warna interaktif utama** (`--ds-primary` = emas).
+- Gold hanya untuk penanda: item aktif, progres/XP, sorotan, ring fokus. Jangan dipakai sebagai latar tombol dengan teks putih (kontras rendah); gunakan `--ds-gold-strong` (`#946000`) bila butuh gold berlatar terang.
+- Semua modul berbagi satu aksen (gold). Identitas modul datang dari judul dan ikon, bukan warna.
+- Warna semantik (sukses hijau, bahaya merah, peringatan amber tua) tetap dipertahankan agar status tetap terbaca.
+- Nilai heks pada bagian 1–8 di bawah adalah palet LEGACY (biru); jangan disalin untuk pekerjaan baru.
+
+---
+
 Prinsip utama:
 - Antarmuka mengutamakan keterbacaan, konsistensi, dan aksesibilitas.
 - Light dan dark mode memakai token CSS dan atribut `data-theme`.
@@ -404,3 +424,14 @@ Materi ke-7 di **Generator Excel** (3 level) + **bab 11** di Modul Pengetahuan E
 - **Arsitektur:** `js/shared/livequiz-engine.js` (mesin murni) · `js/shared/livequiz-room.js` (transport + `Host`/`Player`) · `apps/game-hub/` (UI). Transport: **Firebase RTDB** (Spark gratis, login anonim) atau **Mode lokal** (localStorage, beberapa tab satu perangkat — untuk uji/demo; tidak aman & tidak lintas perangkat).
 - **Model keamanan (`liveRooms/<KODE>` di `database.rules.json`):** kunci jawaban di `key/` **hanya terbaca guru**; data soal publik tidak memuat kunci; jawaban siswa tulis-sekali dengan waktu **server** (tak bisa dimajukan/dipalsukan) dan hanya terbaca guru + pemiliknya; **skor dihitung & ditulis guru** (siswa tak bisa menulis skor); jawaban terlambat bernilai 0; ruang tak bisa dibaca utuh atau didaftar. Diuji 60+ kasus di `scripts/check-firebase-rules.mjs` bagian D (termasuk uji mutasi: rules dilemahkan → tes gagal).
 - **Batasan jujur:** (1) guru harus tetap membuka halaman selama kuis (skor dihitung di browser guru; reload aman — dipulihkan dari jawaban di server); (2) login **Anonim** harus diaktifkan di Firebase Console (Authentication → Sign-in method) dan rules harus dipublikasikan ulang; (3) siswa yang memakai DevTools bisa mengirim jawaban otomatis tetapi tidak bisa melihat kunci; (4) ruang tidak kedaluwarsa otomatis — guru menutupnya dengan tombol "Tutup & hapus ruang".
+
+## Motion System
+
+Sumber: `css/design-system.css` (bagian "Motion system") dan `js/shared/motion.js`.
+
+- Token: `--ds-dur-fast` 120ms · `--ds-dur` 140ms · `--ds-dur-base` 220ms · `--ds-dur-slow` 400ms · `--ds-ease` · `--ds-ease-out`.
+- Utilitas: `.ds-enter` (masuk halus), `[data-reveal]` (muncul saat terlihat; hanya aktif bila `motion.js` dimuat), `.ds-bar > i` dengan `--p` 0–1 (bar progres, nilai dari data nyata), animasi dialog `ds-pop`.
+- Antar-halaman: `@view-transition { navigation: auto; }`. Ganti tema: kelas `ds-theme-anim` dipasang 300ms oleh `theme.js`.
+- Tooltip: atribut `data-tip` pada elemen; muncul saat hover/fokus.
+- Navigasi bagian portal: `.hub-nav` (sticky), `--hub-header-h` diisi `hub-nav.js`.
+- Aturan: hanya `transform`/`opacity`; blok `prefers-reduced-motion` mematikan semuanya; tanpa JS konten tetap tampil.

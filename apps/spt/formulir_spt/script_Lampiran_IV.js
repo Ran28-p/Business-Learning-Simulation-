@@ -67,10 +67,11 @@ window.addEventListener('DOMContentLoaded', () => {
     const btnResetL4 = document.getElementById('btnResetL4');
     if (btnResetL4) {
         btnResetL4.addEventListener('click', function() {
-            if (confirm('Kosongkan semua isian di Lampiran IV ini? Draf yang tersimpan akan dihapus.')) {
+            BLSDialog.confirm('Kosongkan semua isian di Lampiran IV ini? Draf yang tersimpan akan dihapus.', { danger: true, okText: 'Kosongkan' }).then(function (ya) {
+                if (!ya) return;
                 localStorage.removeItem('draft_lampiran_IV');
                 window.location.reload();
-            }
+            });
         });
     }
 });
@@ -78,6 +79,5 @@ window.addEventListener('DOMContentLoaded', () => {
 document.getElementById('btnSalinL4').addEventListener('click', () => {
     let totalNonObjek = document.getElementById('total_non_objek').value;
     localStorage.setItem('L4_total_non_objek', totalNonObjek);
-    alert("Jumlah Penghasilan Tidak Termasuk Objek Pajak berhasil disalin ke Formulir Induk Angka 4!");
-    window.location.href = '1771_induk.html';
+    BLSDialog.alert("Jumlah Penghasilan Tidak Termasuk Objek Pajak berhasil disalin ke Formulir Induk Angka 4!").then(function () { window.location.href = '1771_induk.html'; });
 });

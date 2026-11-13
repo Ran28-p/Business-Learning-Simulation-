@@ -24,10 +24,10 @@ barisBiaya.forEach((nama, index) => {
     tr.innerHTML = `
         <td style="text-align: center;">${no}.</td>
         <td>${nama}</td>
-        <td><input type="text" class="input-matrix hitung-row" id="hpp_${no}" value="0"></td>
-        <td><input type="text" class="input-matrix hitung-row" id="bs_${no}" value="0"></td>
-        <td><input type="text" class="input-matrix hitung-row" id="bl_${no}" value="0"></td>
-        <td><input type="text" class="input-matrix readonly" id="jml_${no}" value="0" readonly></td>
+        <td><input type="text" class="input-matrix hitung-row" id="hpp_${no}" aria-label="${no}. ${nama} — Harga pokok penjualan (Rp)" value="0"></td>
+        <td><input type="text" class="input-matrix hitung-row" id="bs_${no}" aria-label="${no}. ${nama} — Biaya usaha lainnya (Rp)" value="0"></td>
+        <td><input type="text" class="input-matrix hitung-row" id="bl_${no}" aria-label="${no}. ${nama} — Biaya dari luar usaha (Rp)" value="0"></td>
+        <td><input type="text" class="input-matrix readonly" id="jml_${no}" aria-label="${no}. ${nama} — Jumlah (Rp)" value="0" readonly></td>
     `;
     tbody.appendChild(tr);
 });
@@ -113,10 +113,11 @@ window.addEventListener('DOMContentLoaded', function() {
     const btnResetL2 = document.getElementById('btnResetL2');
     if (btnResetL2) {
         btnResetL2.addEventListener('click', function() {
-            if (confirm('Kosongkan seluruh matriks biaya di Lampiran II ini? Draf yang tersimpan akan dihapus.')) {
+            BLSDialog.confirm('Kosongkan seluruh matriks biaya di Lampiran II ini? Draf yang tersimpan akan dihapus.', { danger: true, okText: 'Kosongkan' }).then(function (ya) {
+                if (!ya) return;
                 localStorage.removeItem('draft_lampiran_II');
                 window.location.reload();
-            }
+            });
         });
     }
 });
@@ -128,6 +129,5 @@ document.getElementById('btnSalinL2').addEventListener('click', function() {
     localStorage.setItem('L2_total_bs', document.getElementById('total_biaya_usaha').value);
     localStorage.setItem('L2_total_bl', document.getElementById('total_biaya_luar').value);
     
-    alert("Perincian Biaya berhasil disimpan dan akan disalin!\nAnda akan diarahkan ke Lampiran I.");
-    window.location.href = '1771_Lampiran_I.html';
+    BLSDialog.alert("Perincian Biaya berhasil disimpan dan akan disalin!\nAnda akan diarahkan ke Lampiran I.").then(function () { window.location.href = '1771_Lampiran_I.html'; });
 });

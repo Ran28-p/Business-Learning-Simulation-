@@ -65,10 +65,7 @@ document.getElementById('btnSalin').addEventListener('click', function() {
     // Simpan nilai ke LocalStorage browser
     localStorage.setItem('nilai_lampiran_I', nilaiAkhir);
     
-    alert(`Penghasilan Neto Komersial sebesar ${nilaiAkhir} berhasil disimpan!\n\nAnda akan diarahkan kembali ke Form Induk.`);
-    
-    // Otomatis pindah halaman kembali ke Form Induk
-    window.location.href = '1771_induk.html';
+    BLSDialog.alert(`Penghasilan Neto Komersial sebesar ${nilaiAkhir} berhasil disimpan!\n\nAnda akan diarahkan kembali ke Form Induk.`).then(function () { window.location.href = '1771_induk.html'; });
 });
 // --- FITUR AMBIL DATA DARI STORAGE (IDENTITAS, DRAF SENDIRI, & LAMPIRAN II) ---
 window.addEventListener('DOMContentLoaded', function() {
@@ -125,10 +122,11 @@ window.addEventListener('DOMContentLoaded', function() {
     const btnResetL1 = document.getElementById('btnResetL1');
     if (btnResetL1) {
         btnResetL1.addEventListener('click', function() {
-            if (confirm('Kosongkan semua isian di Lampiran I ini? Draf yang tersimpan akan dihapus.')) {
+            BLSDialog.confirm('Kosongkan semua isian di Lampiran I ini? Draf yang tersimpan akan dihapus.', { danger: true, okText: 'Kosongkan' }).then(function (ya) {
+                if (!ya) return;
                 localStorage.removeItem('draft_lampiran_I');
                 window.location.reload();
-            }
+            });
         });
     }
 });

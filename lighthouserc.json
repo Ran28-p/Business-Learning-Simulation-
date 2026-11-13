@@ -1,0 +1,45 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "E2E_PORT=4180 node e2e/serve.mjs",
+      "startServerReadyPattern": "E2E server",
+      "startServerReadyTimeout": 20000,
+      "url": [
+        "http://127.0.0.1:4180/index.html",
+        "http://127.0.0.1:4180/apps/spt/index.html",
+        "http://127.0.0.1:4180/apps/accounting/index.html",
+        "http://127.0.0.1:4180/apps/excel/index.html",
+        "http://127.0.0.1:4180/apps/sql-pq/index.html",
+        "http://127.0.0.1:4180/apps/game-hub/index.html",
+        "http://127.0.0.1:4180/apps/pengajar/index.html"
+      ],
+      "numberOfRuns": 2,
+      "settings": {
+        "chromeFlags": "--no-sandbox --disable-gpu",
+        "onlyCategories": ["accessibility", "best-practices", "seo", "performance"],
+        "skipAudits": ["uses-http2", "is-on-https", "redirects-http"]
+      }
+    },
+    "assert": {
+      "assertions": {
+        "categories:accessibility": ["error", { "minScore": 0.9 }],
+        "categories:best-practices": ["warn", { "minScore": 0.9 }],
+        "categories:seo": ["warn", { "minScore": 0.85 }],
+        "categories:performance": ["warn", { "minScore": 0.7 }],
+        "color-contrast": "error",
+        "label": "error",
+        "button-name": "error",
+        "link-name": "error",
+        "image-alt": "error",
+        "document-title": "error",
+        "html-has-lang": "error",
+        "meta-viewport": "error",
+        "target-size": "warn",
+        "total-byte-weight": ["warn", { "maxNumericValue": 3500000 }],
+        "unminified-javascript": "off",
+        "unused-javascript": "off"
+      }
+    },
+    "upload": { "target": "temporary-public-storage" }
+  }
+}

@@ -31,7 +31,7 @@
   })();
 
   var S = { state: 'off', message: 'Masuk di Portal untuk menyimpan progres di cloud.', lastSyncAt: null, pending: null, pulled: [], conflicts: [], error: null };
-  var core = null, api = null, uid = null, readyEmail = null, bound = false, running = null, again = null, pendingChoice = null, timers = {};
+  var core = null, api = null, uid = null, readyEmail = null, bound = false, running = null, again = null, pendingChoice = null, deletingAccount = false, timers = {};
 
   function emit() { try { window.dispatchEvent(new CustomEvent('portal-cloudsync', { detail: status() })); } catch (_) { /* browser lama */ } }
   function status() { return JSON.parse(JSON.stringify(S)); }
@@ -207,6 +207,7 @@
    *  (flag `again`, bukan rantai .then — rantai membuat `running` null saat sinkron antrean masih jalan,
    *  sehingga panggilan ketiga memulai sinkron paralel yang saling menimpa state `cloudsync_v1`). */
   function syncNow(reason) {
+    if (deletingAccount) return Promise.resolve(status());
     if (running) { again = reason || 'again'; return running; }
     function finish() {
       running = null;
@@ -217,6 +218,29 @@
     running = doSync(reason).then(function (r) { var next = finish(); return next || r; },
       function (e) { var next = finish(); if (next) next.catch(function () {}); throw e; });
     return running;
+  }
+
+  function deleteAccountData(expectedUid) {
+    if (!expectedUid) return Promise.reject(new Error('UID akun tidak tersedia; data cloud tidak dihapus.'));
+    if (deletingAccount) return Promise.reject(new Error('Penghapusan data akun sedang berjalan.'));
+    deletingAccount = true;
+    var pendingSync = running || Promise.resolve();
+    return pendingSync.then(ensureLocalDeps).then(ensureFirebase).then(waitForUser).then(function (user) {
+      var sess = session();
+      if (!user || user.isAnonymous || !user.email || !sess || sess.email !== user.email) {
+        throw new Error('Sesi akun email tidak cocok; data cloud tidak dihapus.');
+      }
+      if (user.uid !== expectedUid) throw new Error('Akun berubah; data cloud tidak dihapus.');
+
+      var updates = {};
+      updates['users/' + user.uid] = null;
+      updates['portalSync/' + user.uid] = null;
+      return withTimeout(firebase.database().ref().update(updates), OP_TIMEOUT_MS, 'hapus data akun').then(function () {
+        core = null; api = null; uid = null; readyEmail = null;
+        set('off', 'Data cloud akun telah dihapus.', { pending: null, pulled: [], conflicts: [], error: null, lastSyncAt: null });
+        return { ok: true };
+      });
+    }).finally(function () { deletingAccount = false; });
   }
 
   /* ───────── notifikasi: data cloud diterapkan ke penyimpanan lokal ───────── */
@@ -268,6 +292,7 @@
   window.CloudSync = {
     status: status,
     syncNow: function () { return syncNow('manual'); },
+    deleteAccountData: deleteAccountData,
     resolveFirstLink: function (choice) {
       if (choice !== 'merge' && choice !== 'cloud' && choice !== 'local') return Promise.resolve(status());
       pendingChoice = choice; return syncNow('choice');

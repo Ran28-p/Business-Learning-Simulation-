@@ -202,13 +202,13 @@ function handleCheckClosing() {
   updateScoreDisplay({ score: assessment.finalScore, grade: assessment.grade + ' (' + assessment.gradeLabel + ')' });
 }
 
-function handleAutoPostLedger() {
+async function handleAutoPostLedger() {
   if (isExamActive()) {
     showModal('Tidak Tersedia', 'Auto-Post tidak tersedia selama Mode Ujian berlangsung. Kerjakan Jurnal Umum secara manual.');
     return;
   }
 
-  const confirmed = confirm(
+  const confirmed = await BLSDialog.confirm(
     'Auto-Post akan mengisi Jurnal Umum dengan jawaban yang benar dan langsung memposting ke Buku Besar sebagai contoh belajar. Pekerjaan Anda saat ini di Jurnal Umum akan tertimpa. Lanjutkan?'
   );
   if (!confirmed) return;
@@ -273,12 +273,12 @@ function handleShowHint() {
   );
 }
 
-function handleLevelChange(value) {
+async function handleLevelChange(value) {
   const previousLevel = getCurrentLevel();
   if (String(previousLevel) === String(value)) return;
 
   if (hasUserJournal() || hasUserAdjustmentJournal()) {
-    const confirmed = confirm(
+    const confirmed = await BLSDialog.confirm(
       'Mengubah Level Perusahaan akan menghapus pekerjaan Jurnal Umum & Penyesuaian yang sedang berjalan untuk kasus saat ini. Lanjutkan?'
     );
     if (!confirmed) {
@@ -294,17 +294,17 @@ function handleLevelChange(value) {
   resetJournal('adjTable');
   resetJournal('closingTable');
   saveFullSession();
-  alert('Level Perusahaan diubah! Kasus latihan dan data penyesuaian telah diperbarui.');
+  BLSDialog.alert('Level Perusahaan diubah! Kasus latihan dan data penyesuaian telah diperbarui.');
 }
 
-function handleRandomizeCase() {
+async function handleRandomizeCase() {
   if (isExamActive()) {
     showModal('Tidak Tersedia', 'Tidak bisa mengganti soal saat Mode Ujian sedang berlangsung.');
     return;
   }
 
   if (hasUserJournal() || hasUserAdjustmentJournal()) {
-    const confirmed = confirm(
+    const confirmed = await BLSDialog.confirm(
       'Mengganti ke soal baru akan menghapus pekerjaan Jurnal Umum & Penyesuaian yang sedang berjalan untuk kasus ini. Lanjutkan?'
     );
     if (!confirmed) return;
@@ -373,12 +373,12 @@ function handleStartExam() {
   showModal('Ujian Dimulai', 'Timer aktif. Kerjakan jurnal, penyesuaian, posting, dan penutup. Tidak ada hint dan koreksi sampai Anda menyerahkan ujian atau waktu habis.');
 }
 
-function handleFinishExam() {
+async function handleFinishExam() {
   if (!isExamActive()) {
     showModal('Info', 'Tidak ada ujian yang sedang berlangsung.');
     return;
   }
-  if (!confirm('Serahkan ujian sekarang? Jawaban akan dinilai otomatis.')) return;
+  if (!await BLSDialog.confirm('Serahkan ujian sekarang? Jawaban akan dinilai otomatis.')) return;
   const result = finishExam();
   _showExamResult(result);
 }
@@ -437,13 +437,13 @@ function runOnboarding() {
 
 /* ─── Reset / Hapus Riwayat ─── */
 
-function handleResetHistory() {
+async function handleResetHistory() {
   if (isExamActive()) {
     showModal('Tidak Tersedia', 'Tidak bisa mereset saat Mode Ujian sedang berlangsung. Selesaikan atau batalkan ujian terlebih dahulu.');
     return;
   }
 
-  const confirmed = confirm(
+  const confirmed = await BLSDialog.confirm(
     'Yakin ingin menghapus SEMUA riwayat (XP, Level, Badge, riwayat nilai) dan pekerjaan yang sedang berjalan (Jurnal, Buku Besar, Penyesuaian, Penutup)? Tindakan ini tidak bisa dibatalkan.'
   );
   if (!confirmed) return;

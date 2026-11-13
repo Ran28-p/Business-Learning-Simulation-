@@ -41,7 +41,7 @@ export function renderWorksheetHTML() {
   html += `
     <tr style="font-style: italic; color: var(--accent-color);">
       <td colspan="7">${label}</td>
-      <td colspan="2" style="text-align:center;">Rp ${formatNumber(Math.abs(netIncome))}</td>
+      <td class="u-text-center" colspan="2">Rp ${formatNumber(Math.abs(netIncome))}</td>
       <td colspan="2"></td>
     </tr>`;
 

@@ -8,17 +8,26 @@
 // 2. Apapun di bawah ./apps/ → tiap modul punya service worker sendiri
 //    dengan scope masing-masing; root SW ini hanya menjaga shell hub.
 
-const CACHE_NAME = 'portal-shell-v14-gamehub-quiz'; // bumped: csv-utils.js baru (tag <script> baru di game-hub & pengajar); folder game-hub/live dihapus
+const CACHE_NAME = 'portal-shell-v26-ui-r151'; // bumped: update privacy deletion flow
 
 const APP_SHELL_LOCAL = [
     './',
     './index.html',
+    './privacy.html',
     './css/design-system.css',
     './css/portal.css',
+    './css/privacy.css',
     './css/knowledge-base.css',
     './css/responsive-foundation.css',
     './js/shared/firebase-config.js',
     './js/shared/theme.js',
+    './js/shared/theme-bootstrap.js',
+    './js/shared/sw-register.js',
+    './js/shared/motion.js',
+    './js/shared/hub-nav.js',
+    './js/shared/dialog-a11y.js',
+    './js/shared/bls-dialog.js',
+    './js/shared/a11y-tables.js',
     './js/shared/cloud-sync-core.js',
     './js/shared/cloud-sync.js',
     './js/shared/learning-analytics.js',
@@ -28,6 +37,11 @@ const APP_SHELL_LOCAL = [
     './js/back-to-portal.js',
     './js/portal-progress.js',
     './js/shared/progress-aggregator.js',
+    './vendor/fonts/fonts.css',
+    './vendor/fonts/inter-latin-ext.woff2',
+    './vendor/fonts/inter-latin.woff2',
+    './vendor/fonts/jetbrains-mono-latin-ext.woff2',
+    './vendor/fonts/jetbrains-mono-latin.woff2',
     './js/shared/paper-config.js',
     './js/shared/pdf-export.js',
     './js/knowledge-base.js',

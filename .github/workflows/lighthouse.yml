@@ -1,0 +1,48 @@
+# Lighthouse CI — aksesibilitas, praktik terbaik, SEO, performa untuk portal dan modul utama.
+#
+# Sengaja TERPISAH dari ci-deploy.yml dan BELUM menjadi syarat deploy: hasil lokal Windows sudah ada,
+# tetapi baseline CI Ubuntu belum tersedia dan masih ada audit yang gagal. Setelah skor stabil, jadikan job ini "required check" di
+# Settings → Branches (atau tambahkan ke `needs:` pada job deploy).
+#
+# Yang menggagalkan job (assertion "error" di lighthouserc.json): skor aksesibilitas < 0.9 dan pelanggaran
+# kontras warna, label formulir, nama tombol/tautan, alt gambar, judul dokumen, lang, viewport.
+# Yang hanya memberi peringatan: best-practices, SEO, performa, ukuran total, dan target-size.
+# Catatan: performa di runner CI berfluktuasi ±10 poin; jangan jadikan error tanpa beberapa minggu data.
+# Font Google tidak bisa dimuat bila runner membatasi jaringan; skor performa lokal bisa berbeda.
+name: Lighthouse
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ['**.html', '**.css', 'js/**', 'apps/**', 'lighthouserc.json', '.github/workflows/lighthouse.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    name: Lighthouse CI
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      - name: Jalankan Lighthouse CI (server statis e2e/serve.mjs)
+        run: npx --yes @lhci/cli@0.14.x autorun --config=lighthouserc.json
+
+      - name: Unggah laporan
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-report
+          path: .lighthouseci
+          retention-days: 7

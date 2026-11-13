@@ -127,6 +127,9 @@ check(!canRead(NOBODY, 'user-aaa'), 'tanpa login TIDAK boleh membaca');
 check(canWrite(ME, 'user-aaa', base()), 'pemilik boleh menulis');
 check(!canWrite(OTHER, 'user-aaa', base()), 'pengguna lain TIDAK boleh menulis ke data orang lain');
 check(!canWrite(NOBODY, 'user-aaa', base()), 'tanpa login TIDAK boleh menulis');
+check(canWrite(ME, 'user-aaa', null), 'pemilik boleh menghapus users/$uid');
+check(!canWrite(OTHER, 'user-aaa', null), 'pengguna lain TIDAK boleh menghapus users/$uid');
+check(!canWrite(NOBODY, 'user-aaa', null), 'tanpa login TIDAK boleh menghapus users/$uid');
 
 // Payload yang memang dihasilkan app
 check(canWrite(ME, 'user-aaa', { xp: 0, level: 1, history: [], email: '', displayName: '', updatedAt: 0 }), 'state awal (default app) diterima');
@@ -220,6 +223,10 @@ check(!canWritePS(OTHER, UID, { sqlpq: docOf('sqlpq') }), 'pengguna lain TIDAK b
 check(!canWritePS(NOBODY, UID, { sqlpq: docOf('sqlpq') }), 'tanpa login TIDAK boleh menulis portalSync');
 check(!canWritePS(ANON_ME, UID, { sqlpq: docOf('sqlpq') }), 'akun anonim (tamu) TIDAK boleh menulis portalSync walau uid-nya sama');
 check(canReadPS(ANON_ME, UID), 'akun anonim tetap boleh membaca portalSync miliknya (tidak ada data; hanya penulisan yang dikunci)');
+check(canWritePS(ME, UID, null), 'pemilik akun email boleh menghapus portalSync/$uid');
+check(!canWritePS(OTHER, UID, null), 'pengguna lain TIDAK boleh menghapus portalSync/$uid');
+check(!canWritePS(NOBODY, UID, null), 'tanpa login TIDAK boleh menghapus portalSync/$uid');
+check(!canWritePS(ANON_ME, UID, null), 'akun anonim TIDAK boleh menghapus portalSync/$uid');
 const badPS = (label, payload) => check(!canWritePS(ME, UID, payload), 'portalSync ditolak: ' + label);
 const D = (over) => Object.assign({}, docOf('sqlpq'), over);
 badPS('unit tak dikenal (spt)', { spt: docOf('sqlpq') });

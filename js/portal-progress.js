@@ -13,7 +13,7 @@
   const MAX_FILE_BYTES = 6 * 1024 * 1024;
   const els = {
     totals: $("#progressTotals"), grid: $("#progressGrid"), status: $("#progressStatus"), sub: $("#progressSub"),
-    btnPdf: $("#btnProgressPdf"), btnExport: $("#btnProgressExport"), btnImport: $("#btnProgressImport"), file: $("#progressFile"),
+    startGuide: $("#startGuide"), btnPdf: $("#btnProgressPdf"), btnExport: $("#btnProgressExport"), btnImport: $("#btnProgressImport"), file: $("#progressFile"),
     modal: $("#importModal"), backdrop: $("#importBackdrop"), intro: $("#importIntro"), list: $("#importList"),
     modeBox: $("#importModeBox"), confirm: $("#btnImportConfirm"), cancel: $("#btnImportCancel")
   };
@@ -77,6 +77,15 @@
     stat(m.scoreLabel, m.scorePct === null ? "—" : m.scorePct + "%");
     stat("Terakhir", fmtDate(m.lastActive));
     card.appendChild(stats);
+    if (m.scorePct !== null) { // bar hanya dari skor nyata
+      const bar = h("div", "ds-bar");
+      bar.setAttribute("role", "img");
+      bar.setAttribute("aria-label", m.scoreLabel + " " + m.scorePct + "%");
+      const fill = h("i");
+      fill.style.setProperty("--p", String(Math.min(100, Math.max(0, m.scorePct)) / 100));
+      bar.appendChild(fill);
+      card.appendChild(bar);
+    }
     if (m.highlights.length) {
       const ul = h("ul");
       m.highlights.forEach((t) => ul.appendChild(h("li", "", t)));
@@ -169,6 +178,7 @@
       els.sub.textContent = "Penyimpanan browser tidak tersedia (mode privat atau diblokir), jadi progres tidak dapat ditampilkan.";
       setDisabled(els.btnExport, true, "Penyimpanan browser tidak tersedia");
       setDisabled(els.btnPdf, true, "Penyimpanan browser tidak tersedia");
+      if (els.startGuide) els.startGuide.hidden = false; // tanpa penyimpanan pengguna selalu "baru": tunjukkan jalur mulai
       return;
     }
     const t = sum.totals;
@@ -181,6 +191,7 @@
       ? "Ringkasan belajar dari semua modul di perangkat ini."
       : "Belum ada progres. Mulai dari salah satu modul di atas — ringkasannya akan muncul di sini.";
     const none = t.startedModules === 0;
+    if (els.startGuide) els.startGuide.hidden = !none; // panduan "baru mulai" hanya sampai ada satu modul yang dimulai
     setDisabled(els.btnExport, none, "Belum ada progres untuk diekspor");
     setDisabled(els.btnPdf, none, "Belum ada progres untuk dibuat rekap");
   }

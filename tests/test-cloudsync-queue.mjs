@@ -21,7 +21,7 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
 
 function harness(doSyncImpl) {
   const stats = { started: [], active: 0, maxActive: 0 };
-  const factory = new Function('doSync', `var running = null, again = null; ${m[0]}; return syncNow;`);
+  const factory = new Function('doSync', `var running = null, again = null, deletingAccount = false; ${m[0]}; return syncNow;`);
   const doSync = (reason) => {
     stats.started.push(reason); stats.active++; stats.maxActive = Math.max(stats.maxActive, stats.active);
     return doSyncImpl(reason).finally(() => { stats.active--; });

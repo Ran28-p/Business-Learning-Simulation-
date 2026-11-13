@@ -111,6 +111,22 @@ pull request ke `main`:
 
 Job `deploy` menerbitkan situs ke GitHub Pages hanya setelah semua job wajib lulus.
 
+Selain itu ada workflow terpisah: `lighthouse.yml` (aksesibilitas/performa, belum menjadi syarat deploy) dan `visual-baseline.yml`
+(manual, membuat baseline uji visual). Job `lint` kini juga menjalankan `scripts/check-csp.mjs` dan `scripts/check-privacy.mjs`.
+Semua pemeriksaan yang tidak butuh peramban bisa dijalankan lokal dengan `node scripts/check-all.mjs`. Apa yang dibuktikan dan
+tidak dibuktikan tiap pemeriksaan: `docs/CI-DAN-KUALITAS.md`.
+
+## Keamanan dan privasi di sisi klien
+
+- Tiap halaman membawa `<meta http-equiv="Content-Security-Policy">` yang **dihitung** dari isinya oleh `scripts/check-csp.mjs`
+  (`--write` menulis ulang, tanpa argumen memeriksa). Menambah skrip/gaya/font dari host baru berarti CSP-nya harus berubah; guard
+  gagal bila CSP kurang (halaman bisa rusak) atau berlebih. `'unsafe-inline'` masih ada sebagai utang tercatat.
+- `scripts/check-privacy.mjs` menjaga tanpa pelacak, cookie, `sendBeacon`, atau `fetch`/XHR/WebSocket ke URL luar di kode; host
+  eksternal HTML hanya dari daftar izin di skrip itu. Satu-satunya data yang keluar peramban lewat Firebase SDK, dan jalurnya
+  harus punya aturan di `database.rules.json`.
+- Ruang Pengajar (`apps/pengajar`) tidak melakukan permintaan jaringan; CSP-nya menolak semua host luar.
+- Inventaris data dan kekurangan yang diketahui: `docs/PRIVASI-DAN-KEAMANAN.md`.
+
 ## Penerapan kebijakan FREE-FIRST
 
 - **Poin 13** ("kalau kuota habis, tidak boleh otomatis menimbulkan biaya")

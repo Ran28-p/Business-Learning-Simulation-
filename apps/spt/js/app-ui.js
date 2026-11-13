@@ -97,11 +97,11 @@
         function downloadFormPDF(viewId, fieldPrefix, tabCount, formLabel) {
             const source = document.getElementById(viewId);
             if (!source) {
-                alert('❌ Area formulir tidak ditemukan.');
+                BLSDialog.alert('❌ Area formulir tidak ditemukan.');
                 return;
             }
             if (!window.PDFExport) {
-                alert('❌ Mesin PDF tidak tersedia. Coba muat ulang halaman.');
+                BLSDialog.alert('❌ Mesin PDF tidak tersedia. Coba muat ulang halaman.');
                 return;
             }
 
@@ -137,7 +137,7 @@
                         }
                         const span = document.createElement('span');
                         span.textContent = text || '—';
-                        span.style.cssText = 'display:inline-block;padding:4px 6px;border-bottom:1px solid #94a3b8;min-width:60px;font-size:9.5pt;';
+                        span.style.cssText = 'display:inline-block;padding:4px 6px;border-bottom:1px solid #9aa2bf;min-width:60px;font-size:9.5pt;';
                         cloneEl.replaceWith(span);
                     });
 
@@ -146,13 +146,13 @@
                     clone.style.padding = '14px';
                     clone.querySelectorAll('.form1770-sheet').forEach((el) => {
                         el.style.boxShadow = 'none';
-                        el.style.border = '1px solid #cbd5e1';
+                        el.style.border = '1px solid #d3ccb8';
                         el.style.marginBottom = '14px';
                     });
                 }
             }).catch((err) => {
                 console.error('[downloadFormPDF:' + fieldPrefix + ']', err);
-                alert('❌ ' + (err.message || 'Gagal membuat PDF formulir.'));
+                BLSDialog.alert('❌ ' + (err.message || 'Gagal membuat PDF formulir.'));
             });
         }
 
@@ -285,7 +285,7 @@
             appState.useGenerator = false; // reset tiap masuk modul baru, defaultnya bank soal tetap
 
             if(!databaseKasus[moduleType]) {
-                alert("Modul ini sedang dalam tahap pengembangan (Coming Soon)!");
+                BLSDialog.alert("Modul ini sedang dalam tahap pengembangan (Coming Soon)!");
                 return;
             }
 

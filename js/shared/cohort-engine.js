@@ -10,6 +10,8 @@
  * dipaksa; field asing dibuang; nama dirender sebagai teks (bukan HTML); sel CSV dinetralkan dari injeksi rumus.
  *
  * API: CohortEngine.parseRecap(text, now) → {ok, recap|error} · dedupe(list) · aggregate(list, now) · toCsv(rows)
+ *       · summarizeImport(recaps, rejected, now) → status impor (alasan penolakan terkelompok, umur rekap)
+ *       · describeCsv(shown, total, view) → kalimat penjelas isi CSV yang akan diunduh
  */
 (function (global) {
   'use strict';
@@ -166,5 +168,43 @@
     return '\uFEFF' + lines.join('\r\n') + '\r\n';
   }
 
-  global.CohortEngine = { FORMAT: FORMAT, VERSION: VERSION, MAX_BYTES: MAX_BYTES, INACTIVE_DAYS: INACTIVE_DAYS, parseRecap: parseRecap, validate: validate, dedupe: dedupe, aggregate: aggregate, toCsv: toCsv, csvCell: csvCell };
+  /** Rekap yang dibuat lebih dari ini dianggap berpotensi usang (angka peserta sudah berubah). */
+  var STALE_DAYS = 14;
+
+  /**
+   * Status impor untuk pengajar: berapa berkas diterima/ditolak, ALASAN penolakan terkelompok (urut terbanyak),
+   * dan umur rekap. `rejected` = [{name, error}] (nama berkas tidak dipakai di sini selain dihitung);
+   * `recaps` = rekap valid setelah dedupe. MURNI: tidak membaca DOM/jaringan.
+   */
+  function summarizeImport(recaps, rejected, now) {
+    var nowMs = now instanceof Date ? now.getTime() : Date.now();
+    var byReason = {};
+    (rejected || []).forEach(function (r) { var k = String((r && r.error) || 'alasan tidak diketahui'); byReason[k] = (byReason[k] || 0) + 1; });
+    var reasons = Object.keys(byReason).map(function (k) { return { reason: k, count: byReason[k] }; })
+      .sort(function (a, b) { return b.count - a.count || a.reason.localeCompare(b.reason, 'id'); });
+    var times = (recaps || []).map(function (r) { return Date.parse(r.createdAt); }).filter(function (t) { return isFinite(t); });
+    var stale = times.filter(function (t) { return (nowMs - t) / DAY > STALE_DAYS; }).length;
+    return {
+      accepted: (recaps || []).length,
+      rejected: (rejected || []).length,
+      reasons: reasons,
+      oldest: times.length ? Math.min.apply(null, times) : null,
+      newest: times.length ? Math.max.apply(null, times) : null,
+      stale: stale,
+      staleDays: STALE_DAYS
+    };
+  }
+
+  var FILTER_LABEL = { all: 'semua peserta', active: 'peserta aktif', inactive: 'peserta tidak aktif', struggling: 'peserta perlu perhatian' };
+  /** Kalimat penjelas: CSV memuat berapa dari berapa peserta dan filter/pencarian apa yang berlaku. */
+  function describeCsv(shown, total, view) {
+    view = view || {};
+    var parts = [];
+    if (view.filter && view.filter !== 'all' && FILTER_LABEL[view.filter]) parts.push('filter: ' + FILTER_LABEL[view.filter]);
+    if (view.q && String(view.q).trim()) parts.push('pencarian: “' + String(view.q).trim().slice(0, 40) + '”');
+    var base = shown === total ? 'CSV memuat semua ' + total + ' peserta' : 'CSV memuat ' + shown + ' dari ' + total + ' peserta';
+    return base + (parts.length ? ' (' + parts.join('; ') + ')' : '') + '. Urutan mengikuti tabel.';
+  }
+
+  global.CohortEngine = { FORMAT: FORMAT, VERSION: VERSION, MAX_BYTES: MAX_BYTES, INACTIVE_DAYS: INACTIVE_DAYS, parseRecap: parseRecap, validate: validate, dedupe: dedupe, aggregate: aggregate, toCsv: toCsv, csvCell: csvCell, summarizeImport: summarizeImport, describeCsv: describeCsv, STALE_DAYS: STALE_DAYS };
 })(typeof window !== 'undefined' ? window : globalThis);

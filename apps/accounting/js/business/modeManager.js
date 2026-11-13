@@ -191,10 +191,10 @@ export function renderExamReportHTML(result) {
   let phaseRows = result.phaseScores.map(p =>
     '<tr>' +
       '<td>' + (phaseLabels[p.phase] || p.phase) + '</td>' +
-      '<td style="text-align:center;">' + p.score + '</td>' +
-      '<td style="text-align:center;">' + p.grade + '</td>' +
-      '<td style="text-align:center;">' + (p.valid ? 'OK' : 'X') + '</td>' +
-      '<td style="text-align:center;">+' + p.xpGained + ' XP</td>' +
+      '<td class="u-text-center">' + p.score + '</td>' +
+      '<td class="u-text-center">' + p.grade + '</td>' +
+      '<td class="u-text-center">' + (p.valid ? 'OK' : 'X') + '</td>' +
+      '<td class="u-text-center">+' + p.xpGained + ' XP</td>' +
     '</tr>'
   ).join('');
 
@@ -227,19 +227,19 @@ export function renderExamReportHTML(result) {
     '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:0.85rem;">' +
       '<div style="background:var(--bg-primary); padding:12px; border-radius:8px; text-align:center;">' +
         '<div style="font-weight:700; font-size:1.2rem;">' + result.progress.xp + '</div>' +
-        '<div style="color:var(--text-light);">Total XP</div>' +
+        '<div class="u-text-light">Total XP</div>' +
       '</div>' +
       '<div style="background:var(--bg-primary); padding:12px; border-radius:8px; text-align:center;">' +
         '<div style="font-weight:700; font-size:1.2rem;">Lv.' + result.progress.level + '</div>' +
-        '<div style="color:var(--text-light);">Level</div>' +
+        '<div class="u-text-light">Level</div>' +
       '</div>' +
       '<div style="background:var(--bg-primary); padding:12px; border-radius:8px; text-align:center;">' +
         '<div style="font-weight:700; font-size:1.2rem;">' + result.progress.accuracy + '%</div>' +
-        '<div style="color:var(--text-light);">Accuracy</div>' +
+        '<div class="u-text-light">Accuracy</div>' +
       '</div>' +
       '<div style="background:var(--bg-primary); padding:12px; border-radius:8px; text-align:center;">' +
         '<div style="font-weight:700; font-size:1.2rem;">' + result.submissionCount + '</div>' +
-        '<div style="color:var(--text-light);">Jawaban Dikumpulkan</div>' +
+        '<div class="u-text-light">Jawaban Dikumpulkan</div>' +
       '</div>' +
     '</div>'
   );

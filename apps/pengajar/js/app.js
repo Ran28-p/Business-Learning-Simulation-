@@ -29,6 +29,8 @@
     var files = Array.prototype.slice.call(fileList || []);
     if (!files.length) return;
     var over = files.length > MAX_FILES; files = files.slice(0, MAX_FILES);
+    setBusy(true);
+    $('tr-status').className = 'tr-status'; $('tr-status').textContent = 'Membaca ' + files.length + ' berkas…';
     Promise.all(files.map(readFile)).then(function (results) {
       var okList = [], rejected = [];
       results.forEach(function (r) { if (r.recap) okList.push(r.recap); else rejected.push(r); });
@@ -43,16 +45,43 @@
       st.className = 'tr-status ' + (rejected.length || over ? 'is-warn' : 'is-ok');
       var rl = $('tr-rejected'); rl.textContent = '';
       rejected.forEach(function (r) { rl.appendChild(h('li', '', r.name + ' — ' + r.error)); });
+      renderImportStatus(rejected);
       refresh();
-    });
+    }).then(function () { setBusy(false); }, function () { setBusy(false); });
   }
+
+  /* Status validasi impor: alasan penolakan terkelompok + peringatan rekap usang. Hanya teks (textContent). */
+  function renderImportStatus(rejected) {
+    var s = CE.summarizeImport(recaps, rejected, new Date());
+    var rs = $('tr-reasons');
+    if (rejected.length) {
+      rs.textContent = 'Alasan penolakan: ' + s.reasons.map(function (r) { return r.reason + ' (' + r.count + ')'; }).join('; ') + '. Berkas yang ditolak tidak dihitung dan tidak mengubah data peserta lain.';
+      rs.hidden = false;
+    } else { rs.textContent = ''; rs.hidden = true; }
+    var fr = $('tr-fresh');
+    if (s.accepted && s.stale) {
+      fr.textContent = '⚠ ' + s.stale + ' dari ' + s.accepted + ' rekap dibuat lebih dari ' + s.staleDays + ' hari lalu (rekap tertua ' + fmtDate(s.oldest) + '). Minta peserta mengunduh rekap baru bila angka perlu mutakhir.';
+      fr.hidden = false;
+    } else if (s.accepted) {
+      fr.textContent = 'Rekap dibuat ' + (s.oldest === s.newest ? 'pada ' + fmtDate(s.newest) : 'antara ' + fmtDate(s.oldest) + ' dan ' + fmtDate(s.newest)) + '.';
+      fr.hidden = false;
+    } else { fr.textContent = ''; fr.hidden = true; }
+  }
+
+  /* Penanda sedang membaca berkas (pembaca layar + gaya) — dilepas setelah selesai. */
+  function setBusy(on) {
+    var card = $('tr-drop').closest('section');
+    if (card) { if (on) card.setAttribute('aria-busy', 'true'); else card.removeAttribute('aria-busy'); }
+    $('tr-drop').classList.toggle('is-busy', !!on);
+  }
+  function toast(msg, type) { if (window.BLSDialog && window.BLSDialog.toast) window.BLSDialog.toast(msg, { type: type || 'info' }); }
 
   /* ───────── tampilan ───────── */
   function stat(value, label, cls) { var d = h('div', 'tr-stat' + (cls ? ' ' + cls : '')); d.appendChild(h('strong', '', value)); d.appendChild(h('span', '', label)); return d; }
 
   function refresh() {
     $('tr-results').hidden = !recaps.length;
-    if (!recaps.length) return;
+    if (!recaps.length) { $('tr-body').textContent = ''; return; }
     agg = CE.aggregate(recaps, new Date());
     var c = agg.cohort, cards = $('tr-cards'); cards.textContent = '';
     cards.appendChild(stat(fmt(c.count), 'peserta'));
@@ -115,6 +144,8 @@
       tr.appendChild(h('td', '', r.weakest || '—'));
       body.appendChild(tr);
     });
+    var note = $('tr-csv-note'); if (note) note.textContent = CE.describeCsv(rows.length, agg.rows.length, view);
+    $('tr-csv').disabled = !rows.length;
     document.querySelectorAll('#tr-table th').forEach(function (th) { th.removeAttribute('aria-sort'); });
     var active = document.querySelector('.tr-sort[data-sort="' + view.sort + '"]');
     if (active) { var th = active.closest('th'); th.setAttribute('aria-sort', view.dir === 1 ? 'ascending' : 'descending'); active.setAttribute('data-arrow', view.dir === 1 ? '▲' : '▼'); }
@@ -145,12 +176,17 @@
 
   $('tr-csv').addEventListener('click', function () {
     if (!agg) return;
-    var blob = new Blob([CE.toCsv(visibleRows())], { type: 'text/csv;charset=utf-8' });
+    var rows = visibleRows(); if (!rows.length) { toast('Tidak ada peserta pada tampilan ini, jadi tidak ada yang diunduh.', 'error'); return; }
+    var blob = new Blob([CE.toCsv(rows)], { type: 'text/csv;charset=utf-8' });
     var url = URL.createObjectURL(blob), a = document.createElement('a');
     a.href = url; a.download = 'rekap-kelompok-' + new Date().toISOString().slice(0, 10) + '.csv';
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    toast('CSV diunduh: ' + rows.length + ' peserta.', 'success');
   });
   $('tr-clear').addEventListener('click', function () {
-    recaps = []; agg = null; $('tr-status').textContent = ''; $('tr-status').className = 'tr-status'; $('tr-rejected').textContent = ''; refresh();
+    var n = recaps.length;
+    recaps = []; agg = null; $('tr-status').textContent = ''; $('tr-status').className = 'tr-status'; $('tr-rejected').textContent = '';
+    renderImportStatus([]); refresh();
+    if (n) toast('Data ' + n + ' peserta dihapus dari halaman ini. Berkas aslinya tidak terpengaruh; pilih lagi bila perlu.', 'info');
   });
 })();
