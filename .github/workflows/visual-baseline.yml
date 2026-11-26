@@ -2,7 +2,7 @@
 #
 # Uji visual memerlukan baseline yang sengaja dibuat; tanpa itu 4 tes visual selalu dilewati. Kenapa di CI dan bukan
 # di laptop: render font dan anti-aliasing berbeda antar OS, jadi baseline harus dibuat di lingkungan yang sama dengan
-# yang memeriksanya (ubuntu-latest).
+# yang memeriksanya (ubuntu-24.04).
 #
 # Cara pakai:
 #   1. Actions → "Visual baseline" → Run workflow (pada cabang yang UI-nya sudah Anda setujui secara visual).
@@ -20,7 +20,7 @@ permissions:
 jobs:
   baseline:
     name: Buat baseline visual
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
