@@ -1,6 +1,6 @@
 # Paket tinjauan regulasi untuk ahli
 
-_Dibuat otomatis oleh `node scripts/regulasi-review-pack.mjs` pada 2026-11-12. Jangan disunting tangan; jalankan ulang skripnya._
+_Dibuat otomatis oleh `node scripts/regulasi-review-pack.mjs` pada 2026-11-26. Jangan disunting tangan; jalankan ulang skripnya._
 
 > **Dokumen ini bukan hasil verifikasi.** Ia hanya mengurutkan pekerjaan. Tidak ada entri di `scripts/regulasi-terpantau.json` yang diubah oleh skripnya. Status `teks-resmi` hanya boleh diisi setelah ahli membaca naskah aslinya (JDIH Kemenkeu, peraturan.bpk.go.id, atau pajak.go.id).
 

@@ -21,7 +21,7 @@ Ini menjalankan guard statis dan tes lokal utama. Tes Firebase Realtime Database
 | `check-firebase-rules` | `database.rules.json` tidak membuka akses publik dan sinkron dengan kode; simulator cepat menguji contoh payload | Simulator bukan Firebase; Rules yang aktif di Firebase Console tetap harus diverifikasi |
 | Firebase Realtime Database Emulator | Otorisasi Rules sesungguhnya untuk pemilik, pengguna lain, akun anonim, host, dan pemain; dijalankan di CI | Konfigurasi produksi sama dengan berkas lokal; verifikasi deploy tetap perlu |
 | `check-vba-lessons` | Mutu kurikulum VBA, ratchet ID pelajaran, dan integritas vendor | Kesetaraan simulator dengan Excel asli |
-| `check-staleness`, `test-regulasi` | Daftar regulasi valid, rujukan materi terdaftar, umur pengecekan | **Isi regulasi benar.** Hanya 1 dari 52 entri berstatus `teks-resmi` |
+| `check-staleness`, `test-regulasi` | Daftar regulasi valid, rujukan materi terdaftar, umur pengecekan | **Isi regulasi benar.** Katalog memuat 61 entri: 48 aktif, 41 dipakai dalam materi tanpa verifikasi naskah resmi, dan 6 dipantau |
 | `test-csp-privacy-guards` | Guard CSP/privasi benar-benar GAGAL untuk tiap jenis pelanggaran (diuji pada fixture) | — |
 | `test-pengajar-ui`, `test-portal-startguide` | Perilaku UI di jsdom | Tampilan di peramban nyata |
 
@@ -82,6 +82,17 @@ Baseline dibuat di CI (ubuntu) karena render font berbeda antar OS. Baseline yan
 - Tinjauan regulasi oleh ahli.
 
 Playwright penuh sebelumnya lulus secara lokal: 168 tes lulus dan 4 tes visual dilewati karena baseline resmi belum ada. Setelah perubahan ExcelJS, `payroll.spec.mjs` lulus 9 tes dan `offline-shell.spec.mjs` lulus 5 tes; tiga uji privasi terarah juga lulus. `e2e/csp.spec.mjs` lulus, termasuk uji bahwa halaman berita SPT tidak meminta feed pihak ketiga.
+
+Validasi tambahan 2026-11-26:
+
+- Preview lokal `http://127.0.0.1:5500/` dan GitHub Pages merespons HTTP 200. Smoke test produksi hanya membaca halaman.
+- Playwright terarah ke preview lokal lulus 22/22: cloud sync memakai Firebase tiruan; Kuis Langsung memakai mode lokal; offline shell menguji service worker. Ini bukan bukti alur Firebase live atau perangkat fisik.
+- Perbandingan read-only Rules di Firebase Console menemukan divergensi dari `database.rules.json`: Rules aktif tidak memiliki `liveRooms`; karena itu pembuatan room ditolak di `liveRooms/$code/meta` (`permission_denied`). Aktif `portalSync` juga mengizinkan `gamehub` dan semua provider terautentikasi, termasuk anonim; berkas lokal hanya mengizinkan `accounting|excel|sqlpq` dan menolak provider anonim. Tidak ada Rules yang diubah atau dipublikasikan.
+- Uji Firebase live membuat akun anonim sementara, tetapi tidak membuat room. Akun uji dihapus. Jangan samakan Emulator dengan Rules aktif atau deploy berkas lokal sebelum tinjauan dan izin terpisah.
+- Lighthouse CI Ubuntu run [45859490197](https://github.com/Ran28-p/Business-Learning-Simulation-/actions/runs/45859490197) menyelesaikan 14 pengukuran, tetapi job gagal: SPT dan Excel gagal audit kontras; Accounting mendapat aksesibilitas 0,72 dan gagal kontras. Performa SPT menjadi peringatan (0,53–0,64). Laporan ada di log run; GitHub artifact tidak terbentuk.
+- Lighthouse CI run [45861175134](https://github.com/Ran28-p/Business-Learning-Simulation-/actions/runs/45861175134) (run #2 di `main`) selesai dengan 14 pengukuran, tetapi tetap gagal pada kontras SPT, Accounting, dan Excel; aksesibilitas Accounting 0,72. Ada peringatan performa Accounting (0,52–0,58) dan ukuran target. Run #3 belum disetujui atau dijalankan.
+- Visual baseline run [45861371296](https://github.com/Ran28-p/Business-Learning-Simulation-/actions/runs/45861371296) gagal saat memasang Chromium: Playwright 1.55.0 tidak mendukung `ubuntu26.04-x64`; pembuatan baseline dilewati dan artifact tidak terbentuk. Workflow kini dipatok ke `ubuntu-24.04`; retry menunggu persetujuan baru.
+- Tiga run Lighthouse yang selesai, baseline yang ditinjau, dan gate CI tetap belum terpenuhi.
 
 ## 4. Urutan sebelum rilis
 1. `node scripts/check-all.mjs` → hijau.
