@@ -189,6 +189,14 @@ jobs:
         with:
           node-version: '24'
 
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Test Firebase Realtime Database Rules (emulator)
+        run: npm ci --prefix tests/firebase-rules && npm test --prefix tests/firebase-rules
+
       - name: Cek syntax, JSON, dan link patah di semua modul
         run: node scripts/ci-lint.mjs && node scripts/check-colors.mjs && node scripts/check-motion.mjs && node scripts/check-sw.mjs && node scripts/check-scripts.mjs && node scripts/check-csp.mjs && node scripts/check-privacy.mjs && node scripts/check-vba-lessons.mjs
 

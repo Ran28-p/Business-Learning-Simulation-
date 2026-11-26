@@ -9,7 +9,7 @@ node scripts/check-all.mjs            # semua guard + tes Node + tes jsdom (jsdo
 node scripts/check-all.mjs --guards   # hanya guard statis, tanpa npm (cepat)
 ```
 
-Ini setara dengan job `lint` dan `test-portal` di CI. Suite per aplikasi tetap terpisah: `npm test --prefix apps/{spt,accounting,sql-pq,excel}` (Excel butuh `npm ci --prefix apps/excel`).
+Ini menjalankan guard statis dan tes lokal utama. Tes Firebase Realtime Database Emulator punya dependensi serta perintah terpisah; CI menjalankannya di job `lint`. Suite per aplikasi tetap terpisah: `npm test --prefix apps/{spt,accounting,sql-pq,excel}` (Excel butuh `npm ci --prefix apps/excel`).
 
 | Guard / tes | Membuktikan | **Tidak** membuktikan |
 |---|---|---|
@@ -18,7 +18,8 @@ Ini setara dengan job `lint` dan `test-portal` di CI. Suite per aplikasi tetap t
 | `check-sw`, `check-scripts` | Daftar aset service worker lengkap, urutan skrip di `<head>` | Offline sungguh bekerja di peramban |
 | `check-csp` | CSP `<meta>` tiap halaman **tepat** sama dengan kebutuhan halaman (tidak kurang, tidak berlebih), tanpa `'unsafe-eval'` | Tidak ada pelanggaran saat runtime (itu tugas `e2e/csp.spec.mjs`) |
 | `check-privacy` | Tanpa pelacak/cookie/permintaan luar tertulis di kode; host eksternal terdaftar; `ref()` Firebase punya aturan | Data tidak bocor lewat jalur yang tidak terduga |
-| `check-firebase-rules` | `database.rules.json` tidak membuka akses publik dan sinkron dengan kode | Rules di Firebase Console sama dengan berkas ini |
+| `check-firebase-rules` | `database.rules.json` tidak membuka akses publik dan sinkron dengan kode; simulator cepat menguji contoh payload | Simulator bukan Firebase; Rules yang aktif di Firebase Console tetap harus diverifikasi |
+| Firebase Realtime Database Emulator | Otorisasi Rules sesungguhnya untuk pemilik, pengguna lain, akun anonim, host, dan pemain; dijalankan di CI | Konfigurasi produksi sama dengan berkas lokal; verifikasi deploy tetap perlu |
 | `check-vba-lessons` | Mutu kurikulum VBA, ratchet ID pelajaran, dan integritas vendor | Kesetaraan simulator dengan Excel asli |
 | `check-staleness`, `test-regulasi` | Daftar regulasi valid, rujukan materi terdaftar, umur pengecekan | **Isi regulasi benar.** Hanya 1 dari 52 entri berstatus `teks-resmi` |
 | `test-csp-privacy-guards` | Guard CSP/privasi benar-benar GAGAL untuk tiap jenis pelanggaran (diuji pada fixture) | — |
@@ -34,6 +35,10 @@ Ini setara dengan job `lint` dan `test-portal` di CI. Suite per aplikasi tetap t
 | `materi-review.yml` | (lihat berkas) | Tidak |
 
 Perubahan pada `ci-deploy.yml` di putaran ini: guard CSP, privasi, dan kurikulum VBA masuk job `lint`; tes terkait berjalan di job aplikasi masing-masing (`test-excel` dan `test-portal`). `deploy` punya antrean sendiri (`group: pages`, tanpa pembatalan) sedangkan CI per cabang/PR (`ci-<workflow>-<ref>`). Sebelumnya semua run berbagi grup `pages` dengan `cancel-in-progress: true`, sehingga sebuah run PR bisa membatalkan deploy `main` yang sedang berjalan.
+
+Tes emulator Rules berada di `tests/firebase-rules/` dan berjalan dengan `npm ci --prefix tests/firebase-rules && npm test --prefix tests/firebase-rules`. `check-firebase-rules.mjs` tetap menjadi guard cepat untuk skema dan pemindaian statis; tes emulator memeriksa perilaku Firebase yang sebenarnya.
+
+Emulator menemukan `numChildren()` pada Rules rubric esai tidak didukung. Validasi kini mewajibkan indeks rubric `0` dan `1`; wildcard hanya menerima indeks `0`–`7`, sehingga jumlah kriteria tetap 2–8. Jawaban Kuis Langsung juga kini hanya dapat ditulis oleh UID yang sudah terdaftar sebagai pemain.
 
 ### Lighthouse
 `lighthouserc.json` menilai 7 halaman (portal, SPT, Accounting, Excel, SQL-PQ, Game Hub, Pengajar), 2 kali lari tiap halaman. **Menggagalkan job:** skor aksesibilitas < 0,9, dan pelanggaran kontras, label formulir, nama tombol/tautan, alt gambar, judul, `lang`, viewport. **Hanya peringatan:** best-practices < 0,9, SEO < 0,85, performa < 0,7, `target-size`, total byte > 3,5 MB. Performa di runner CI berfluktuasi ±10 poin; jangan jadikan error tanpa data beberapa minggu.
@@ -52,7 +57,7 @@ Diukur 2026-11-13 pada Windows dengan Lighthouse 12.1.0, Chromium Playwright, da
 | Game Hub | 100% | 100% | 100% | 90–96% |
 | Pengajar | 100% | 96% | 100% | 99% |
 
-Accounting masih gagal audit ARIA, kontras, dan `target-size`; Excel masih gagal kontras. Skor performa SPT, Accounting, Excel, dan SQL-PQ di bawah ambang peringatan 70%. Jangan turunkan ambang untuk menyamarkan temuan; catat sebagai pekerjaan Tahap 14/17 dan ukur ulang di CI.
+Tindak lanjut lokal 2026-11-26: Accounting dan Excel mencapai aksesibilitas 100% tanpa audit berbobot yang gagal pada dua run masing-masing; temuan ARIA, kontras, dan `target-size` lokal sudah diperbaiki. Ini belum membuktikan hasil Lighthouse CI Ubuntu atau kondisi semua perangkat. Performa dua run: Accounting 38–39%, Excel 59–66%; tetap sebagai peringatan karena server uji lokal tidak mengompresi respons dan pengukuran CI belum tersedia. Jangan turunkan ambang untuk menyamarkan temuan.
 
 ExcelJS kini baru dimuat saat ekspor. Skor Excel naik dari 41% ke 58%; potensi penghematan JavaScript tak terpakai turun dari 764 KiB ke 127 KiB. Service worker tetap menyimpan ExcelJS saat instalasi agar ekspor pertama tetap bekerja offline. Audit kompresi lokal masih memperkirakan penghematan 367 KiB karena server uji tidak mengompresi berkas.
 

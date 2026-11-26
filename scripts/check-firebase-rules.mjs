@@ -328,6 +328,9 @@ live('siswa TIDAK bisa mengubah meta', false, L_.can('write', S1, room(), R + '/
 live('siswa TIDAK bisa mengganti host', false, L_.can('write', S1, room(), R + '/meta/host', 'siswa-1'));
 live('guru menulis soal publik', true, L_.can('write', HOST, room(), R + '/questions', questions));
 live('guru menulis kunci', true, L_.can('write', HOST, room(), R + '/key', { 0: 2, 1: 0 }));
+const essayRubric = { 0: { label: 'Konsep', keywords: { 0: 'konsep' } }, 1: { label: 'Contoh', keywords: { 0: 'contoh' } } };
+live('guru menulis kunci esai dengan minimal dua kriteria', true, L_.can('write', HOST, room(), R + '/key/0', { type: 'essay', answer: 'Contoh jawaban', rubric: essayRubric }));
+live('kunci esai dengan satu kriteria ditolak', false, L_.can('write', HOST, room(), R + '/key/0', { type: 'essay', answer: 'Jawaban', rubric: { 0: { label: 'Satu', keywords: { 0: 'satu' } } } }));
 live('guru menulis starts', true, L_.can('write', HOST, room(), R + '/starts/0', Date.now()));
 live('guru menulis skor siswa', true, L_.can('write', HOST, room(), R + '/scores/siswa-1', { total: 900, correct: 1, ms: 1200 }));
 live('guru menulis reveal', true, L_.can('write', HOST, room(), R + '/reveal/0', { a: 2, e: 'Karena…' }));
@@ -345,10 +348,11 @@ live('nama kosong ditolak', false, L_.can('write', S1, room(), R + '/players/sis
 live('field ekstra pada pemain ditolak', false, L_.can('write', S1, room(), R + '/players/siswa-1', { name: 'A', joinedAt: 1, score: 99999 }));
 for (const n of ['questions', 'key', 'starts/0', 'reveal/0', 'scores/siswa-1']) live('siswa TIDAK bisa menulis ' + n, false, L_.can('write', S1, room({ starts: { 0: 1 } }), R + '/' + n, n === 'scores/siswa-1' ? { total: 99999, correct: 9, ms: 1 } : n === 'key' ? { 0: 1 } : n === 'questions' ? questions : n.startsWith('reveal') ? { a: 1 } : 5));
 // Jawaban
-const live1 = room({ starts: { 0: Date.now() - 3000 }, questions });
+const live1 = room({ starts: { 0: Date.now() - 3000 }, questions, players: { 'siswa-1': { name: 'Ani', joinedAt: Date.now() } } });
 live1.liveRooms[CODE].meta.status = 'question'; live1.liveRooms[CODE].meta.qIndex = 0;
 const ans = (c, t) => ({ c, t: t === undefined ? Date.now() : t });
 live('siswa menjawab soal aktif', true, L_.can('write', S1, live1, R + '/answers/0/siswa-1', ans(2)));
+live('siswa non-pemain TIDAK bisa menjawab', false, L_.can('write', { uid: 'siswa-2' }, live1, R + '/answers/0/siswa-2', ans(2)));
 live('siswa TIDAK bisa menjawab atas nama siswa lain', false, L_.can('write', S1, live1, R + '/answers/0/siswa-2', ans(2)));
 live('jawaban tulis-sekali (tidak bisa diganti)', false, L_.can('write', S1, Object.assign(JSON.parse(JSON.stringify(live1)), {}), R + '/answers/0/siswa-1', ans(1)) && false || (() => { const t = JSON.parse(JSON.stringify(live1)); t.liveRooms[CODE].answers = { 0: { 'siswa-1': ans(2) } }; return L_.can('write', S1, t, R + '/answers/0/siswa-1', ans(1)); })());
 live('menjawab soal yang belum dimulai (starts/1 belum ada) ditolak', false, L_.can('write', S1, live1, R + '/answers/1/siswa-1', ans(1)));

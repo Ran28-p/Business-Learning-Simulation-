@@ -26,11 +26,11 @@ Intro.js 7.2.0 yang dipakai untuk tur Accounting berlisensi AGPL-3.0 dan juga di
 |---|---|---|---|
 | `users/{uid}` | XP, level, riwayat skor SPT, **email**, nama tampilan | Hanya pemilik uid | `database.rules.json` |
 | `portalSync/{uid}/{unit}` | Progres Accounting/Excel/SQL-PQ (JSON string, ≤ 2.000.000 karakter) | Hanya pemilik uid | idem |
-| `liveRooms/{KODE}` | Soal, jawaban, skor kuis; nama panggilan peserta (login anonim) | Host penuh; peserta hanya miliknya; nama terlihat di ruang itu | idem |
+| `liveRooms/{KODE}` | Soal, jawaban, skor kuis; nama panggilan peserta (login anonim) | Host penuh; peserta harus bergabung sebelum menulis jawaban dan hanya dapat menulis miliknya; nama terlihat di ruang itu | idem |
 
 **Data pribadi yang dikumpulkan:** email dan nama tampilan (akun), nama panggilan (kuis). NPWP dan nama WP di formulir SPT **tidak pernah dikirim**; hanya `localStorage` (bagian 3). Formulir kini menampilkan peringatan untuk memakai data fiktif.
 
-**Penghapusan:** tombol **Hapus data saya** di portal menghapus data latihan yang terdaftar di browser ini dan, untuk akun email yang masuk, menghapus `users/{uid}` serta `portalSync/{uid}` dengan satu update multi-path. Aturan mengizinkan hanya pemilik uid. Tutup tab modul lain sebelum menghapus agar data yang masih terbuka tidak tersimpan ulang. Tombol tidak menghapus akun autentikasi Firebase, ekspor yang sudah diunduh, data perangkat lain, atau `liveRooms`. Hapus ruang Kuis Langsung dari layar host. Uji rules lokal bukan pengganti uji Firebase nyata; uji staging masih diperlukan.
+**Penghapusan:** tombol **Hapus data saya** di portal menghapus data latihan yang terdaftar di browser ini dan, untuk akun email yang masuk, menghapus `users/{uid}` serta `portalSync/{uid}` dengan satu update multi-path. Aturan mengizinkan hanya pemilik uid. Tutup tab modul lain sebelum menghapus agar data yang masih terbuka tidak tersimpan ulang. Tombol tidak menghapus akun autentikasi Firebase, ekspor yang sudah diunduh, data perangkat lain, atau `liveRooms`. Hapus ruang Kuis Langsung dari layar host. Firebase Realtime Database Emulator menguji Rules lokal di CI; staging tetap diperlukan untuk memastikan Rules produksi sama dengan berkas ini.
 
 ## 3. Data di peramban (localStorage / sessionStorage)
 

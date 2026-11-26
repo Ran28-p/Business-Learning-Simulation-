@@ -145,7 +145,7 @@
         "key": {
           ".read": "auth != null && root.child('liveRooms/'+$code+'/meta/host').val() === auth.uid",
           "$i": {
-            ".validate": "(newData.isNumber() && newData.val() >= 0 && newData.val() <= 3) || (newData.hasChildren(['type', 'answer', 'rubric']) && newData.child('type').val() === 'essay' && newData.child('answer').isString() && newData.child('answer').val().length >= 1 && newData.child('answer').val().length <= 2000 && newData.child('rubric').numChildren() >= 2 && newData.child('rubric').numChildren() <= 8 && (!newData.hasChild('e') || (newData.child('e').isString() && newData.child('e').val().length <= 600)))",
+            ".validate": "(newData.isNumber() && newData.val() >= 0 && newData.val() <= 3) || (newData.hasChildren(['type', 'answer', 'rubric']) && newData.child('type').val() === 'essay' && newData.child('answer').isString() && newData.child('answer').val().length >= 1 && newData.child('answer').val().length <= 2000 && newData.child('rubric').hasChildren(['0', '1']) && (!newData.hasChild('e') || (newData.child('e').isString() && newData.child('e').val().length <= 600)))",
             "type": {
               ".validate": "newData.isString() && newData.val() === 'essay'"
             },
@@ -185,7 +185,7 @@
         "reveal": {
           ".read": "auth != null && (root.child('liveRooms/'+$code+'/meta/host').val() === auth.uid || root.child('liveRooms/'+$code+'/players/'+auth.uid).exists())",
           "$i": {
-            ".validate": "$i.matches(/^[0-9]{1,2}$/) && ((newData.hasChild('a') && !newData.hasChild('answer')) || (newData.hasChildren(['answer', 'rubric']) && newData.child('answer').isString() && newData.child('answer').val().length <= 2000))",
+            ".validate": "$i.matches(/^[0-9]{1,2}$/) && ((newData.hasChild('a') && !newData.hasChild('answer')) || (newData.hasChildren(['answer', 'rubric']) && newData.child('answer').isString() && newData.child('answer').val().length <= 2000 && newData.child('rubric').hasChildren(['0', '1'])))",
             "a": {
               ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3"
             },
@@ -238,7 +238,7 @@
             ".validate": "$i.matches(/^[0-9]{1,2}$/)",
             "$uid": {
               ".read": "auth != null && (auth.uid === $uid || root.child('liveRooms/'+$code+'/meta/host').val() === auth.uid)",
-              ".write": "auth != null && auth.uid === $uid && !data.exists() && root.child('liveRooms/'+$code+'/meta/status').val() === 'question' && root.child('liveRooms/'+$code+'/starts/'+$i).exists() && root.child('liveRooms/'+$code+'/starts/'+$i).val() + root.child('liveRooms/'+$code+'/meta/timer').val() * 1000 + 1500 >= now && ((root.child('liveRooms/'+$code+'/questions/'+$i+'/type').val() === 'essay' && newData.hasChild('text') && !newData.hasChild('c')) || (!root.child('liveRooms/'+$code+'/questions/'+$i+'/type').exists() && newData.hasChild('c') && !newData.hasChild('text')))",
+              ".write": "auth != null && auth.uid === $uid && root.child('liveRooms/'+$code+'/players/'+$uid).exists() && !data.exists() && root.child('liveRooms/'+$code+'/meta/status').val() === 'question' && root.child('liveRooms/'+$code+'/starts/'+$i).exists() && root.child('liveRooms/'+$code+'/starts/'+$i).val() + root.child('liveRooms/'+$code+'/meta/timer').val() * 1000 + 1500 >= now && ((root.child('liveRooms/'+$code+'/questions/'+$i+'/type').val() === 'essay' && newData.hasChild('text') && !newData.hasChild('c')) || (!root.child('liveRooms/'+$code+'/questions/'+$i+'/type').exists() && newData.hasChild('c') && !newData.hasChild('text')))",
               ".validate": "(newData.hasChildren(['c', 't']) && !newData.hasChild('text')) || (newData.hasChildren(['text', 't']) && !newData.hasChild('c'))",
               "c": {
                 ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3"

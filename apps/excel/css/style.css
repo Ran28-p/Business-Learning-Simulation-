@@ -17,7 +17,7 @@
   --efpg-ink-900: #0b1432;
   --efpg-ink-700: #2a3562;
   --efpg-ink-500: #5b627f;
-  --efpg-ink-300: #9aa2bf;
+  --efpg-ink-300: var(--efpg-ink-500);
 
   --efpg-paper:  #fdfcf9;
   --efpg-canvas: #f7f4ed;

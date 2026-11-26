@@ -7,7 +7,7 @@
     --bg-sidebar: #0b1432;
     --text-primary: #0b1432;
     --text-secondary: #5b627f;
-    --text-light: #9aa2bf;
+    --text-light: #5b627f;
     --accent-color: #172a66;
     --accent-hover: #0e1c4a;
     --accent-light: #eceff8;
@@ -29,7 +29,7 @@
     --bg-sidebar: #050b1f;
     --text-primary: #f1ede3;
     --text-secondary: #9aa2bf;
-    --text-light: #5b627f;
+    --text-light: #9aa2bf;
     --accent-color: #e6b84d;
     --accent-hover: #f0c766;
     --accent-light: #1c2650;
@@ -377,12 +377,27 @@ input[type="text"]:focus, input[type="number"]:focus, select:focus {
     border-radius: var(--radius-sm);
     text-align: center;
     background: var(--bg-primary);
-    opacity: 0.4;
 }
 
 .badge-card.unlocked {
-    opacity: 1;
     border-color: var(--accent-color);
+}
+
+:root .introjs-bullets ul li {
+    margin: 0 4px;
+}
+
+:root .introjs-bullets ul li a,
+:root .introjs-bullets ul li a.active,
+:root .introjs-bullets ul li a:focus {
+    width: 24px;
+    height: 24px;
+}
+
+@media (hover: hover) {
+    :root .introjs-bullets ul li a:hover {
+        width: 24px;
+    }
 }
 
 /* Theme Toggle */

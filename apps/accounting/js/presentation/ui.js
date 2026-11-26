@@ -401,6 +401,27 @@ function _showExamResult(result) {
 
 /* ─── Onboarding (intro.js) ─── */
 
+function makeOnboardingAccessible() {
+  const tooltip = document.querySelector('.introjs-tooltip');
+  if (!tooltip) return;
+
+  tooltip.setAttribute('aria-label', 'Panduan Accounting');
+
+  const progressBar = tooltip.querySelector('.introjs-progressbar');
+  if (progressBar) {
+    progressBar.setAttribute('role', 'progressbar');
+    progressBar.setAttribute('aria-label', 'Progres panduan');
+  }
+
+  const bullets = tooltip.querySelector('.introjs-bullets ul');
+  if (bullets) {
+    bullets.setAttribute('role', 'group');
+    bullets.setAttribute('aria-label', 'Langkah panduan');
+    const links = bullets.querySelectorAll('a');
+    links.forEach((link, index) => link.setAttribute('aria-label', `Langkah ${index + 1} dari ${links.length}`));
+  }
+}
+
 function runOnboarding() {
   if (hasCompletedOnboarding()) return;
   if (typeof introJs === 'undefined') return;
@@ -430,7 +451,9 @@ function runOnboarding() {
         doneLabel: 'Mulai Belajar!',
         showProgress: true
       })
+      .onafterchange(makeOnboardingAccessible)
       .start();
+    makeOnboardingAccessible();
     markOnboardingComplete();
   }, 500);
 }
