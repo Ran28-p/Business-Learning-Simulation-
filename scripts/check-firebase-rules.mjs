@@ -358,7 +358,10 @@ live('waktu jawab di masa depan ditolak (tak bisa memalsukan kecepatan)', false,
 live('field ekstra pada jawaban ditolak', false, L_.can('write', S1, live1, R + '/answers/0/siswa-1', { c: 1, t: Date.now(), pts: 1000 }));
 live('tanpa login TIDAK bisa menjawab', false, L_.can('write', null, live1, R + '/answers/0/x', ans(1)));
 // Baca
-const full = JSON.parse(JSON.stringify(live1)); full.liveRooms[CODE].key = { 0: 2 }; full.liveRooms[CODE].answers = { 0: { 'siswa-1': ans(2), 'siswa-2': ans(1) } };
+const full = JSON.parse(JSON.stringify(live1));
+full.liveRooms[CODE].players = { 'siswa-1': { name: 'Ani', joinedAt: Date.now() } };
+full.liveRooms[CODE].key = { 0: 2 };
+full.liveRooms[CODE].answers = { 0: { 'siswa-1': ans(2), 'siswa-2': ans(1) } };
 live('siswa TIDAK bisa membaca kunci jawaban', false, L_.can('read', S1, full, R + '/key'));
 live('siswa TIDAK bisa membaca satu kunci', false, L_.can('read', S1, full, R + '/key/0'));
 live('siswa TIDAK bisa membaca seluruh ruang (kunci ikut)', false, L_.can('read', S1, full, R));
@@ -367,6 +370,7 @@ live('siswa TIDAK bisa membaca semua jawaban', false, L_.can('read', S1, full, R
 live('siswa TIDAK bisa membaca jawaban siswa lain', false, L_.can('read', S1, full, R + '/answers/0/siswa-2'));
 live('siswa membaca jawabannya sendiri', true, L_.can('read', S1, full, R + '/answers/0/siswa-1'));
 for (const n of ['meta', 'questions', 'starts', 'reveal', 'players', 'scores']) live('siswa membaca ' + n, true, L_.can('read', S1, full, R + '/' + n));
+for (const n of ['reveal', 'players', 'scores']) live('siswa non-pemain TIDAK bisa membaca ' + n, false, L_.can('read', { uid: 'siswa-2' }, full, R + '/' + n));
 live('tanpa login TIDAK bisa membaca meta', false, L_.can('read', null, full, R + '/meta'));
 live('tanpa login TIDAK bisa membaca soal', false, L_.can('read', null, full, R + '/questions'));
 live('guru membaca kunci', true, L_.can('read', HOST, full, R + '/key'));

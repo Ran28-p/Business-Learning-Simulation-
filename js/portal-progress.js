@@ -254,8 +254,8 @@
   function openModal(insp, fileName, raw) {
     pending = insp; pendingRaw = raw;
     lastFocus = document.activeElement;
-    const local = readSummary();
-    const localById = {}; if (local) local.modules.forEach((m) => { localById[m.id] = m; });
+    const localById = {};
+    try { PP.summarizeEntries((k) => window.localStorage.getItem(k)).forEach((m) => { localById[m.id] = m; }); } catch (_) { /* pratinjau tanpa data lokal */ }
     els.intro.textContent = "Berkas \"" + fileName + "\"" + (insp.exportedAt ? " (diekspor " + fmtDate(Date.parse(insp.exportedAt)) + ")" : "") + " berisi progres untuk " + insp.modules.length + " modul:";
     els.list.textContent = "";
     insp.modules.forEach((m) => {

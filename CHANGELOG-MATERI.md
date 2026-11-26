@@ -95,3 +95,13 @@ Fase 4 memverifikasi contoh hitung terhadap mesin; Fase 5 menambahkan pemeriksaa
 - DIPERBARUI: dasar hukum PPh Pasal 22 (faktur_bupot) dari PMK 34/PMK.010/2017 jo. PMK 41/2022 menjadi PMK 51/2025 (berlaku 1 Agu 2025); baris "industri tertentu 0,3%" dipecah per sektor (semen 0,25%, kertas 0,1%, baja 0,3%, farmasi 0,3%, otomotif 0,45%).
 - DITAMBAH: catatan PSAK 118 (pengganti PSAK 201, efektif 1 Jan 2027) pada materi laporan keuangan.
 - Daftar regulasi: +PMK 51/2025, PMK 37/2025, PMK 11/2025, PP 34/2016, PMK 92/PMK.03/2019, PMK 112/2022, PSAK 118; PMK 34/PMK.010/2017 dan PMK 41/PMK.010/2022 ditandai historis.
+
+## Modul Belajar VBA Interaktif v2 (November 2026)
+Hanya menyentuh `apps/excel/interactive/` dan berkas pendukungnya; modul lain tidak diubah.
+- **Simulator VBA sungguhan** (`js/vba-interpreter.js`, `js/vba-sheet.js`) menggantikan pencocokan pola: Sub/Function, Dim/Const/ReDim/Static, Type/Enum, If/Select Case, For/For Each/Do/While, With, GoTo, On Error (Resume Next / GoTo), Err.Raise, larik 1D–N dimensi, tanggal, Dictionary/Collection, Range/Worksheets (End, Offset, Resize, CurrentRegion, Find, Sort, Copy, Delete, Insert), WorksheetFunction, dan mesin rumus. Gaya regional Indonesia.
+- **Penilai** (`js/vba-grader.js`): data contoh + 3 data uji tersembunyi, deteksi sel berubah tanpa diminta, konsep wajib/terlarang, umpan balik miskonsepsi.
+- **Kurikulum 46 pelajaran** (Level 1–7 + Level 8 paket pengajar): 6 studi kasus Level 5, Level 6 Lanjutan (tanggal, matriks, kinerja, parsing CSV, galat, Dictionary, konsolidasi), Level 7 kasus pajak dan akuntansi (penyusutan, anuitas, aging piutang, rekonsiliasi bank, rekap PPN, PPh 21 masa terakhir, FIFO, konsolidasi), serta 8 latihan ragam (temukan bug, prediksi, susun baris, refaktor).
+- **Konten regulasi** ditandai `regulasi` (`ilustrasi` / `belum-ditinjau`); lencana "Latihan — bukan acuan peraturan" tampil di UI. Belum ada yang berstatus `ditinjau`.
+- **Editor CodeMirror 6** (divendor, hash dijaga guard), lint langsung, autocomplete, breakpoint; **debugger** Step Into/Over/Out, tumpukan panggilan, Watch, Immediate.
+- **Alat belajar**: tes penempatan 12 soal, ulangan berjarak, ekspor/impor progres, rekap kelas CSV, unduh `.bas` dan buku kerja `.xlsx`, laporan masalah (salin teks, tanpa jaringan), paket pengajar (buat dari kode solusi / impor JSON).
+- **Pemeriksaan baru**: `scripts/check-vba-lessons.mjs` (kualitas, ratchet id, integritas vendor), `apps/excel/tests/test-vba-{engine,course,modules,conformance}.mjs`, spec `e2e/excel-interactive.spec.mjs`. Panduan penulis: `docs/PANDUAN-PELAJARAN-VBA.md`.

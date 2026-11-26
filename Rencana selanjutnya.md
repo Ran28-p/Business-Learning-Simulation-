@@ -106,3 +106,25 @@ Urutan yang disarankan: **10 → 11 (mulai) → 12 → 13 → 14 → 17 → 16 �
 ## Yang tetap di luar jangkauan pengujian otomatis
 
 Kebenaran isi regulasi; keterbacaan materi bagi pemelajar; keamanan data di Firebase Console (rules yang tayang harus sama dengan `database.rules.json`); kepatuhan hukum privasi; dan pengalaman nyata pengguna. Semuanya butuh manusia, bukan CI.
+
+## Jalur VBA Interaktif — status (November 2026)
+Rencana 8 fase untuk modul `apps/excel/interactive/` dan hasilnya:
+
+| Fase | Isi | Status |
+|---|---|---|
+| 0 | Buktikan (e2e, ukur kinerja, kunci baseline warna, dokumentasi) | Selesai. e2e Chromium hijau; kinerja terburuk ±60–95 ms (Worker tidak diperlukan). Pemeriksaan manual lintas-peramban **dilewati atas permintaan**. |
+| 1 | Kesetiaan mesin | Mesin lengkap (tanggal, larik N-dim, galat, Dictionary/Collection, Type/Enum, Range lanjutan, fuzz). Suite konformansi Excel **siap tetapi golden belum ada** (butuh Excel asli). |
+| 2 | Alat penulis | Selesai (skema, `alts`/`wrongs`/misconception, guard + ratchet, panduan). |
+| 3 | Editor & debugger | Selesai (CodeMirror 6, lint, autocomplete, breakpoint, Step Over/Out, Watch, Immediate, bilah sentuh). Uji pembaca layar (NVDA/TalkBack) **belum**. |
+| 4 | Pedagogi | Selesai (umpan balik miskonsepsi, 4 jenis latihan baru, tes penempatan, ulangan berjarak, `.bas`/`.xlsx`, laporan). |
+| 5 | Kurikulum lanjutan | 15 pelajaran baru (Level 6 & 7) + 8 latihan ragam. Semua tarif/regulasi berstatus `ilustrasi`/`belum-ditinjau`. |
+| 6 | Integrasi | Selesai di dalam modul (deep-link, ekspor/impor progres, rekap CSV, paket pengajar). Integrasi portal: hapus-data dan Progres Saya (VBA digabung ke kartu Excel, ikut ekspor/impor) **selesai**; analitik dan cloud belum, lihat keputusan di bawah. |
+| 7 | Rilis & operasional | CI: guard + 4 suite masuk `check-all`; SW diperbarui. Uji beta 5–10 peserta **belum**. |
+
+### Keputusan/pekerjaan yang masih terbuka
+1. **Hapus data portal**: **Selesai (November 2026).** `bls.excel.vba.v1` dan `bls.excel.vba.packs.v1` kini ada di `LOCAL_DATA_KEYS` (`js/auth.js`), dicakup `tests/test-portal-privacy.mjs`, dan tercatat di `docs/PRIVASI-DAN-KEAMANAN.md`. Sengaja tidak ditambahkan ke `PortalProgress.MODULES`, supaya ekspor/impor portal, validasi bentuk JSON, dan sinkron cloud tidak berubah. Uji hapus-data di Firebase staging tetap perlu.
+2. **Progres Saya**: **Selesai (November 2026).** VBA digabung ke kartu Excel: aktivitas = soal Excel + pelajaran VBA selesai; XP, level, dan akurasi tetap milik Excel Formula Practice (VBA tidak punya XP). Entri `excel-vba` di `PortalProgress.MODULES` (`group: 'excel'`) diputuskan sendiri saat impor, jadi cadangan lama tidak menimpa progres VBA yang lebih maju.
+3. **Analitik & cloud**: sinkronisasi cloud hanya untuk unit accounting/excel/sqlpq dan aturan Firebase menolak kunci lain pada unit `excel`; menyinkronkan progres VBA butuh modul portal baru + perubahan `database.rules.json` + deploy.
+4. **Golden Excel asli** untuk `apps/excel/tests/golden/` (lihat README di sana); 37 kasus `unverified`.
+5. **Peninjau ahli pajak** untuk pelajaran `pph21-desember`, `kasus-pph`, `rekap-ppn` sebelum status `ditinjau`.
+6. **Uji manual**: Safari/iOS, Android, pembaca layar, Lighthouse. Dilewati sementara.

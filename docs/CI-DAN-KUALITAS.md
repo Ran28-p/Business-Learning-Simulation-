@@ -19,6 +19,7 @@ Ini setara dengan job `lint` dan `test-portal` di CI. Suite per aplikasi tetap t
 | `check-csp` | CSP `<meta>` tiap halaman **tepat** sama dengan kebutuhan halaman (tidak kurang, tidak berlebih), tanpa `'unsafe-eval'` | Tidak ada pelanggaran saat runtime (itu tugas `e2e/csp.spec.mjs`) |
 | `check-privacy` | Tanpa pelacak/cookie/permintaan luar tertulis di kode; host eksternal terdaftar; `ref()` Firebase punya aturan | Data tidak bocor lewat jalur yang tidak terduga |
 | `check-firebase-rules` | `database.rules.json` tidak membuka akses publik dan sinkron dengan kode | Rules di Firebase Console sama dengan berkas ini |
+| `check-vba-lessons` | Mutu kurikulum VBA, ratchet ID pelajaran, dan integritas vendor | Kesetaraan simulator dengan Excel asli |
 | `check-staleness`, `test-regulasi` | Daftar regulasi valid, rujukan materi terdaftar, umur pengecekan | **Isi regulasi benar.** Hanya 1 dari 52 entri berstatus `teks-resmi` |
 | `test-csp-privacy-guards` | Guard CSP/privasi benar-benar GAGAL untuk tiap jenis pelanggaran (diuji pada fixture) | — |
 | `test-pengajar-ui`, `test-portal-startguide` | Perilaku UI di jsdom | Tampilan di peramban nyata |
@@ -32,7 +33,7 @@ Ini setara dengan job `lint` dan `test-portal` di CI. Suite per aplikasi tetap t
 | `visual-baseline.yml` | Hanya manual | Tidak |
 | `materi-review.yml` | (lihat berkas) | Tidak |
 
-Perubahan pada `ci-deploy.yml` di putaran ini: guard CSP dan privasi serta tes barunya masuk job `lint`/`test-portal`; `deploy` punya antrean sendiri (`group: pages`, tanpa pembatalan) sedangkan CI per cabang/PR (`ci-<workflow>-<ref>`). Sebelumnya semua run berbagi grup `pages` dengan `cancel-in-progress: true`, sehingga sebuah run PR bisa membatalkan deploy `main` yang sedang berjalan.
+Perubahan pada `ci-deploy.yml` di putaran ini: guard CSP, privasi, dan kurikulum VBA masuk job `lint`; tes terkait berjalan di job aplikasi masing-masing (`test-excel` dan `test-portal`). `deploy` punya antrean sendiri (`group: pages`, tanpa pembatalan) sedangkan CI per cabang/PR (`ci-<workflow>-<ref>`). Sebelumnya semua run berbagi grup `pages` dengan `cancel-in-progress: true`, sehingga sebuah run PR bisa membatalkan deploy `main` yang sedang berjalan.
 
 ### Lighthouse
 `lighthouserc.json` menilai 7 halaman (portal, SPT, Accounting, Excel, SQL-PQ, Game Hub, Pengajar), 2 kali lari tiap halaman. **Menggagalkan job:** skor aksesibilitas < 0,9, dan pelanggaran kontras, label formulir, nama tombol/tautan, alt gambar, judul, `lang`, viewport. **Hanya peringatan:** best-practices < 0,9, SEO < 0,85, performa < 0,7, `target-size`, total byte > 3,5 MB. Performa di runner CI berfluktuasi ±10 poin; jangan jadikan error tanpa data beberapa minggu.

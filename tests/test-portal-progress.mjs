@@ -64,7 +64,7 @@ section('A. Key & skema sinkron dengan kode sumber modul');
   check(forbidden.every((k) => !PP.ALL_KEYS.includes(k)), 'allowlist tidak memuat sesi login, tema, atau state sementara');
   eq(new Set(PP.ALL_KEYS).size, PP.ALL_KEYS.length, 'tidak ada key yang dimiliki dua modul');
   check(Object.keys(PP.JSON_SHAPES).every((k) => PP.ALL_KEYS.includes(k)), 'setiap key di peta bentuk JSON (JSON_SHAPES) ada di allowlist — tidak ada typo yang diam-diam menonaktifkan validasi');
-  const coreKeys = ['spt_simulator_data', 'spt_tax_career_progress', 'simspt_faktur_history_v1', 'simspt_bupot_history_v1', 'ACT_MASTER_STATE', 'ACT_MASTER_PROGRESS', 'ACT_MASTER_TAX_STATE', 'efpg:progress', 'sqlpq_progress_v1', 'sqlpq_dataset_history_v1'];
+  const coreKeys = ['spt_simulator_data', 'spt_tax_career_progress', 'simspt_faktur_history_v1', 'simspt_bupot_history_v1', 'ACT_MASTER_STATE', 'ACT_MASTER_PROGRESS', 'ACT_MASTER_TAX_STATE', 'efpg:progress', 'bls.excel.vba.v1', 'sqlpq_progress_v1', 'sqlpq_dataset_history_v1'];
   eq(Object.keys(PP.JSON_SHAPES).sort(), [...coreKeys].sort(), 'semua key inti punya validasi bentuk JSON');
 }
 
@@ -341,6 +341,71 @@ section('C6. Rekap PDF (HTML)');
   const evilSum = { modules: [{ id: 'x', label: '<img src=x onerror=1>', icon: '', href: '', xp: 1, level: 1, levelLabel: 'Level', activities: 0, scorePct: null, scoreLabel: 'Akurasi', lastActive: null, highlights: ['<b>x</b>'], started: true }], totals: { xp: 1, activities: 0, startedModules: 1, moduleCount: 1 } };
   const he = PP.buildRecapHtml(evilSum, {});
   check(!/<img|<b>/.test(he), 'label & sorotan modul di-escape');
+}
+
+/* ============ D. VBA Interaktif digabung ke kartu Excel ============ */
+section('D. VBA Interaktif digabung ke kartu Excel');
+{
+  // Sinkron dengan kode sumber: key di aggregator = STORE_KEY di vba-progress.js; data dibuat oleh mesin asli.
+  const VP = {};
+  vm.runInNewContext(src('apps/excel/interactive/js/vba-progress.js'), VP);
+  const P = VP.VBAProgress, KEY = P.STORE_KEY;
+  check(PP.OWNER[KEY] === 'excel-vba', 'key VBA di aggregator = STORE_KEY vba-progress.js (' + KEY + ')');
+  const mk = (done, extra = {}) => {
+    const st = P.emptyStore('sapa');
+    for (let i = 0; i < done; i++) st.lessons['p' + i] = { done: true, score: 80, wrong: 0, hints: 0, solution: false, quiz: false, doneAt: 1700000000000 + i * 1000 };
+    return JSON.stringify(Object.assign(st, extra));
+  };
+  const efpg = JSON.stringify({ xp: 100, levelAktif: 2, soalDikerjakan: 4, jawabanBenar: 3 });
+
+  // tampilan: tetap 4 kartu; VBA melebur ke kartu Excel
+  const only = PP.summarize(makeStorage({ [KEY]: mk(3) }));
+  eq(only.modules.map((m) => m.id), ['spt', 'accounting', 'excel', 'sqlpq'], 'kartu portal tetap 4 (VBA tidak jadi kartu sendiri)');
+  eq(only.totals.moduleCount, 4, 'moduleCount tetap 4');
+  const x = byId(only, 'excel');
+  check(x.started && x.activities === 3 && x.xp === 0, 'VBA saja: kartu Excel dimulai, 3 aktivitas, XP tetap 0 (tanpa XP karangan)');
+  check(x.highlights.includes('3 pelajaran VBA selesai'), 'sorotan menyebut pelajaran VBA selesai');
+  eq(x.lastActive, 1700000002000, 'lastActive = waktu pelajaran VBA terakhir');
+  eq(only.totals.startedModules, 1, 'modul dimulai = 1 (kartu Excel)');
+
+  const both = byId(PP.summarize(makeStorage({ 'efpg:progress': efpg, [KEY]: mk(2) })), 'excel');
+  check(both.xp === 100 && both.level === 2 && both.scorePct === 75, 'XP, level, akurasi tetap milik Excel Formula Practice');
+  eq(both.activities, 4 + 2, 'aktivitas = soal Excel + pelajaran VBA');
+  check(both.highlights.some((t) => /soal dikerjakan/.test(t)) && both.highlights.some((t) => /VBA/.test(t)), 'sorotan memuat kedua sumber');
+
+  // tahan data rusak
+  for (const bad of ['{bukan json', '[]', 'null', '{"lessons":[]}', '{"lessons":{"a":5,"b":{"done":"ya"},"c":null}}']) {
+    const r = byId(PP.summarize(makeStorage({ [KEY]: bad })), 'excel');
+    check(!r.started && r.activities === 0, 'data VBA rusak tidak menghasilkan progres: ' + bad.slice(0, 24));
+  }
+  check(byId(PP.summarize(makeStorage({ [KEY]: mk(0, { drafts: { sapa: 'Sub x()' } }) })), 'excel').started, 'hanya draf kode = sudah dimulai, 0 aktivitas');
+
+  // ekspor memuat key VBA; impor round-trip
+  const src1 = makeStorage({ 'efpg:progress': efpg, [KEY]: mk(5) });
+  const exp = PP.buildExport(src1, {});
+  check(KEY in exp.data, 'ekspor portal memuat progres VBA');
+  eq(exp.summary.modules.map((m) => m.id), ['spt', 'accounting', 'excel', 'sqlpq'], 'ringkasan ekspor tetap 4 modul');
+  const dst = makeStorage();
+  const ar = PP.applyImport(dst, exp, { mode: 'replace' });
+  check(ar.ok && dst.getItem(KEY) === src1.getItem(KEY), 'round-trip: progres VBA pulih persis');
+
+  // impor merge: VBA diputuskan terpisah dari Excel Formula Practice
+  const fileVba = (n, withEfpg) => { const d = { [KEY]: mk(n) }; if (withEfpg) d['efpg:progress'] = efpg; return { [PP.FORMAT]: true, version: PP.VERSION, data: d }; };
+  const loc = makeStorage({ 'efpg:progress': efpg, [KEY]: mk(2) });
+  const r1 = PP.applyImport(loc, fileVba(6, false), { mode: 'merge' });
+  check(r1.ok && r1.report.length === 1 && r1.report[0].id === 'excel-vba' && r1.report[0].action === 'imported', 'file hanya-VBA yang lebih maju dipulihkan');
+  check(loc.getItem('efpg:progress') === efpg, 'dan tidak menyentuh progres Excel Formula Practice');
+  const loc2 = makeStorage({ [KEY]: mk(8) });
+  const r2 = PP.applyImport(loc2, fileVba(3, true), { mode: 'merge' });
+  const act = Object.fromEntries(r2.report.map((r) => [r.id, r.action]));
+  check(act.excel === 'imported' && act['excel-vba'] === 'kept-local', 'merge: Excel masuk, VBA lokal yang lebih maju dipertahankan (tidak tertimpa cadangan lama)');
+  check(loc2.getItem(KEY) === mk(8), 'isi VBA lokal tidak berubah');
+  const r3 = PP.inspectImport({ [PP.FORMAT]: true, version: PP.VERSION, data: { [KEY]: '[1,2]', 'efpg:progress': efpg } });
+  check(r3.ok && r3.skippedModules.join() === 'excel-vba' && r3.modules.length === 1 && r3.modules[0].id === 'excel', 'VBA rusak: hanya VBA yang dilewati, Excel tetap diproses');
+
+  // cloud sync: unit Excel TIDAK membawa key VBA (aturan Firebase menolak key lain pada unit excel)
+  check(!PP.MODULES.find((m) => m.id === 'excel').keys.includes(KEY), 'key VBA bukan bagian unit cloud Excel (tetap lokal)');
+  check(PP.summarizeWith((k) => (k === KEY ? mk(9) : null)).modules.find((m) => m.id === 'excel').started, 'ringkasan gabungan membaca VBA lewat reader yang sama dengan penjaga lain');
 }
 
 console.log(`\n========== test-portal-progress: ${passed} lulus, ${failed} gagal ==========`);

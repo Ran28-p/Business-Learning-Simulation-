@@ -84,20 +84,16 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // Cache-first + stale-while-revalidate, khusus shell hub.
+    // Network-first voor HTML: security- en contentfixes komen direct binnen.
+    // Asset lain tetap memakai cache fallback agar offline shell tetap berfungsi.
+    const isHtml = event.request.mode === 'navigate' || event.request.headers.get('accept')?.includes('text/html');
     event.respondWith(
-        caches.match(event.request).then((cached) => {
-            const fetchPromise = fetch(event.request)
-                .then((networkResponse) => {
-                    if (networkResponse && networkResponse.status === 200) {
-                        const clone = networkResponse.clone();
-                        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-                    }
-                    return networkResponse;
-                })
-                .catch(() => cached);
-
-            return cached || fetchPromise;
-        })
+        (isHtml ? fetch(event.request).then((networkResponse) => {
+            if (networkResponse && networkResponse.status === 200) {
+                const clone = networkResponse.clone();
+                caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+            }
+            return networkResponse;
+        }).catch(() => caches.match(event.request)) : caches.match(event.request).then((cached) => cached || fetch(event.request)))
     );
 });

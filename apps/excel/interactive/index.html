@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#060c1f" media="(prefers-color-scheme: dark)">
   <title>Belajar VBA Interaktif — Excel</title>
-  <meta name="description" content="Belajar VBA Excel dengan latihan makro, lembar kerja contoh, petunjuk, dan koreksi otomatis.">
+  <meta name="description" content="Belajar VBA Excel secara interaktif: tulis makro, jalankan di simulator, telusuri langkah demi langkah, dan kerjakan studi kasus nyata dengan koreksi otomatis.">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="../../../css/responsive-foundation.css">
@@ -21,49 +21,55 @@
       <div>
         <a class="xl-back" href="../index.html">Kembali ke modul Excel</a>
         <h1>Belajar VBA Interaktif</h1>
-        <p>Pelajari cara membuat makro Excel, membaca dan menulis sel, memakai perulangan, serta menguji logika VBA.</p>
+        <p>Tulis makro, jalankan di simulator, telusuri setiap langkahnya, lalu uji dengan data berbeda. Dari dasar sampai kasus penjualan, penggajian, pajak, PPN, piutang, dan persediaan.</p>
       </div>
       <div class="xl-header-actions app-header__meta">
-        <div class="xl-score" id="xlScore" role="status" aria-live="polite">0 dari 4 latihan selesai</div>
+        <div class="xl-score-wrap">
+          <div class="xl-score" id="xlScore" role="status" aria-live="polite">0 latihan selesai</div>
+          <div class="xl-progress" aria-hidden="true"><span id="xlProgressBar"></span></div>
+        </div>
       </div>
     </header>
 
     <div class="xl-course">
       <aside class="xl-course-nav" aria-label="Daftar pelajaran VBA">
         <h2>Jalur Belajar VBA</h2>
-        <ol id="xlLessonList"></ol>
+        <div class="xl-nav-tools">
+          <button type="button" class="xl-button xl-button--small" id="xlPlacementBtn">Tes penempatan</button>
+          <button type="button" class="xl-button xl-button--small" id="xlReviewBtn">Ulangan</button>
+          <button type="button" class="xl-button xl-button--small" id="xlPackBtn">Paket pengajar</button>
+        </div>
+        <div id="xlLessonList"></div>
+        <div class="xl-nav-foot">
+          <button type="button" class="xl-link-button" id="xlExportProgress">Ekspor progres</button>
+          <button type="button" class="xl-link-button" id="xlImportProgress">Impor progres</button>
+          <button type="button" class="xl-link-button" id="xlRecap">Rekap kelas (CSV)</button>
+          <button type="button" class="xl-link-button" id="xlResetProgress">Hapus semua progres</button>
+        </div>
+        <input type="file" id="xlFileInput" accept=".json,application/json" hidden>
       </aside>
 
       <section class="xl-workspace" data-mobile-tabs data-mobile-tabs-max="820" aria-label="Bagian latihan VBA">
         <article class="xl-card xl-lesson-card" id="xlLesson" data-tab-label="Pelajaran" data-tab-order="1" data-tab-default>
-          <div class="xl-lesson-meta">
-            <span id="xlLessonNumber"></span>
-            <span id="xlLessonTopic"></span>
-          </div>
+          <div class="xl-lesson-meta" id="xlLessonMeta"></div>
           <h2 id="xlLessonTitle"></h2>
-          <p id="xlLessonDescription"></p>
-          <div class="xl-learning-note" id="xlLessonNote"></div>
+          <div class="xl-learn" id="xlLearn"></div>
+          <section class="xl-quiz" id="xlQuiz" aria-labelledby="xlQuizTitle"></section>
         </article>
 
         <section class="xl-card xl-workbook" aria-labelledby="xlWorkbookTitle" data-tab-label="Buku kerja" data-tab-order="2">
           <div class="xl-workbook-title">
             <h2 id="xlWorkbookTitle">Buku Kerja Praktik</h2>
-            <span>Penjualan.xlsx</span>
+            <span class="xl-badge" id="xlViewBadge">Data awal</span>
           </div>
-          <div class="xl-sheet-tabs" role="tablist" aria-label="Lembar buku kerja">
-            <button type="button" class="xl-sheet-tab xl-sheet-tab--active" id="xlSheetDataTab" role="tab" aria-selected="true" aria-controls="xlSheetData">Data Penjualan</button>
-            <button type="button" class="xl-sheet-tab" id="xlSheetMacroTab" role="tab" aria-selected="false" aria-controls="xlSheetMacro">Catatan Makro</button>
-          </div>
-          <div class="xl-sheet-wrap" id="xlSheetData" role="tabpanel" aria-labelledby="xlSheetDataTab">
+          <div class="xl-sheet-tabs" id="xlSheetTabs" role="tablist" aria-label="Lembar buku kerja"></div>
+          <div class="xl-sheet-wrap" id="xlSheetData" role="tabpanel">
+            <div class="xl-formula-bar"><span class="xl-fx-name" id="xlFxName">A1</span><span class="xl-fx-label">fx</span><span class="xl-fx-value" id="xlFxValue"></span></div>
             <table class="xl-grid" id="xlDataGrid" aria-label="Data contoh untuk latihan VBA"></table>
           </div>
-          <div class="xl-sheet-wrap" id="xlSheetMacro" role="tabpanel" aria-labelledby="xlSheetMacroTab" hidden>
-            <div class="xl-macro-note">
-              <strong>Makro berjalan di Excel desktop.</strong>
-              <p>Editor latihan di halaman ini memeriksa pola kode. Kode tidak dijalankan di browser.</p>
-              <p>Gunakan salinan workbook latihan. Simpan makro dengan format <code>.xlsm</code>.</p>
-            </div>
-          </div>
+          <div class="xl-sheet-wrap" id="xlSheetMacro" role="tabpanel" aria-labelledby="xlSheetMacroTab" hidden></div>
+          <p class="xl-legend" id="xlLegend"></p>
+          <div class="xl-actions"><button class="xl-button" id="xlRestoreData" type="button" hidden>Kembalikan data awal</button></div>
         </section>
 
         <section class="xl-card xl-editor-card" aria-labelledby="xlEditorTitle" data-tab-label="Editor VBA" data-tab-order="3">
@@ -74,17 +80,46 @@
             </div>
             <span class="xl-language-tag">Visual Basic for Applications</span>
           </div>
-          <label class="xl-label" for="xlVbaAnswer">Kode makro
-            <textarea id="xlVbaAnswer" rows="11" spellcheck="false" autocomplete="off" aria-describedby="xlCodeHint"></textarea>
-          </label>
-          <p class="xl-hint" id="xlCodeHint"></p>
+          <div class="xl-label" id="xlCodeLabel">Kode makro</div>
+          <div class="xl-parsons" id="xlParsons" hidden></div>
+          <div class="xl-code" id="xlCodeHost" role="group" aria-labelledby="xlCodeLabel"></div>
+          <div class="xl-touchbar" id="xlTouchBar" aria-label="Pintasan pengetikan">
+            <button type="button" class="xl-chip-btn" data-ins="    " aria-label="Indentasi">⇥</button>
+            <button type="button" class="xl-chip-btn" data-ins='"'>"</button>
+            <button type="button" class="xl-chip-btn" data-ins="(">(</button>
+            <button type="button" class="xl-chip-btn" data-ins=")">)</button>
+            <button type="button" class="xl-chip-btn" data-ins=" &amp; ">&amp;</button>
+            <button type="button" class="xl-chip-btn" data-ins=" = ">=</button>
+            <button type="button" class="xl-chip-btn" data-ins=", ">,</button>
+            <button type="button" class="xl-chip-btn" data-ins=".">.</button>
+            <button type="button" class="xl-chip-btn" data-ins="'">'</button>
+          </div>
+          <p class="xl-hint" id="xlCodeHint">Tab = indentasi · Esc lalu Tab = pindah fokus · F5 atau Ctrl+Enter = jalankan · klik nomor baris = breakpoint · Ctrl+Spasi = saran kode.</p>
           <div class="xl-actions">
-            <button class="xl-button xl-button--primary" id="xlCheckVba" type="button">Jalankan koreksi</button>
+            <button class="xl-button xl-button--run" id="xlRun" type="button">▶ Jalankan</button>
+            <button class="xl-button" id="xlStep" type="button">Langkah demi langkah</button>
+            <button class="xl-button xl-button--primary" id="xlCheckVba" type="button">Periksa jawaban</button>
             <button class="xl-button" id="xlShowHint" type="button">Tampilkan petunjuk</button>
+            <button class="xl-button" id="xlFormat" type="button">Rapikan</button>
             <button class="xl-button" id="xlResetCode" type="button">Reset kode</button>
           </div>
+          <div class="xl-actions xl-actions--minor">
+            <button class="xl-button xl-button--small" id="xlExportBas" type="button">Unduh .bas</button>
+            <button class="xl-button xl-button--small" id="xlExportXlsx" type="button">Unduh buku kerja .xlsx</button>
+            <button class="xl-button xl-button--small" id="xlReport" type="button">Laporkan masalah</button>
+          </div>
+          <div class="xl-trace" id="xlTrace" hidden></div>
           <p class="xl-feedback" id="xlFeedback" role="status" aria-live="polite"></p>
+          <div class="xl-hints" id="xlHints" hidden></div>
           <div class="xl-output" id="xlOutput" aria-live="polite" hidden></div>
+          <div class="xl-result" id="xlResult" aria-live="polite" hidden></div>
+          <details class="xl-immediate" id="xlImmediate">
+            <summary>Jendela Immediate</summary>
+            <p class="xl-hint">Ketik <code>?ekspresi</code> untuk menampilkan nilai (mis. <code>?Cells(2, 5).Value</code>) atau sebuah pernyataan (mis. <code>Range("H1").Value = 5</code>), lalu Enter. Setelah makro dijalankan, perintah bekerja pada keadaan akhir; di mode langkah, pada keadaan langkah itu.</p>
+            <div class="xl-imm-row"><label class="xl-label" for="xlImmInput">Perintah</label><input id="xlImmInput" class="xl-input" type="text" autocomplete="off" spellcheck="false" placeholder="?Range(&quot;E2&quot;).Value"></div>
+            <pre class="xl-imm" id="xlImmLog" aria-live="polite"></pre>
+          </details>
+          <div class="xl-solution" id="xlSolutionBox"></div>
           <div class="xl-course-actions">
             <button class="xl-button" id="xlPrevious" type="button">Pelajaran sebelumnya</button>
             <button class="xl-button xl-button--primary" id="xlNext" type="button">Pelajaran berikutnya</button>
@@ -92,11 +127,31 @@
         </section>
       </section>
     </div>
-
   </main>
+  <dialog class="xl-dialog" id="xlDialog" aria-labelledby="xlDialogTitle"><div class="xl-dialog__inner"><div class="xl-dialog__head"><h2 id="xlDialogTitle"></h2><button type="button" class="xl-button xl-button--small" id="xlDialogClose" aria-label="Tutup">Tutup</button></div><div class="xl-dialog__body" id="xlDialogBody"></div></div></dialog>
+  <script src="../../../js/shared/bls-dialog.js"></script>
+  <script src="vendor/codemirror/cm6-vba.min.js"></script>
+  <script src="js/vba-sheet.js"></script>
+  <script src="js/vba-interpreter.js"></script>
+  <script src="js/vba-lessons.js"></script>
+  <script src="js/lessons/level-1.js"></script>
+  <script src="js/lessons/level-2.js"></script>
+  <script src="js/lessons/level-3.js"></script>
+  <script src="js/lessons/level-4.js"></script>
+  <script src="js/lessons/level-5.js"></script>
+  <script src="js/lessons/level-6.js"></script>
+  <script src="js/lessons/level-7.js"></script>
+  <script src="js/lessons/latihan-ragam.js"></script>
+  <script src="js/vba-grader.js"></script>
+  <script src="js/vba-progress.js"></script>
+  <script src="js/vba-placement.js"></script>
+  <script src="js/vba-packs.js"></script>
+  <script src="js/app-editor.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/app-debug.js"></script>
+  <script src="js/app-extras.js"></script>
   <script src="../../../js/shared/mobile-tabs.js"></script>
   <script src="../../../js/shared/app-shell.js"></script>
-<script src="../../../js/shared/a11y-tables.js"></script>
+  <script src="../../../js/shared/a11y-tables.js"></script>
 </body>
 </html>

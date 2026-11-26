@@ -44,12 +44,13 @@ Daftar di bawah dihasilkan oleh `node scripts/check-privacy.mjs --inventory`. Ti
 | `spt_simulator_data`, `spt_tax_career_progress` | `apps/spt/*` | Progres belajar |
 | `ACT_MASTER_PROGRESS` | `apps/accounting` | Progres belajar |
 | `progress`, `excel_question_history` | `apps/excel` | Progres belajar |
+| `bls.excel.vba.v1`, `bls.excel.vba.packs.v1` | `apps/excel/interactive` | Progres, draf kode, dan paket pengajar VBA. `v1` tampil di kartu Excel Progres Saya dan ikut ekspor/impor portal; tidak disinkronkan ke cloud |
 | `sqlpq_progress_v1`, `sqlpq_dataset_history_v1`, `sqlpq_theme` | `apps/sql-pq` | Progres dan preferensi |
 | `simspt_bupot_history_v1`, `simspt_faktur_history_v1` | `apps/spt/faktur_bupot` | Riwayat latihan faktur/bupot (fiktif) |
 | `gamehub_state_v1`, `livequiz_host_v1`, `livequiz_name_v1`, `livequiz_local_uid` | `apps/game-hub`, `js/shared/livequiz-room.js` | Progres, kuis tersimpan, dan nama panggilan |
 | `theme`, `portal_theme`, `preferredPaperSize` | beberapa | Preferensi tampilan |
 
-Tombol hapus juga membersihkan riwayat Excel (`excel_question_history`) dan kunci progres lama (`progress`). Preferensi tampilan tidak dihapus.
+Tombol hapus juga membersihkan riwayat Excel (`excel_question_history`), kunci progres lama (`progress`), dan data VBA Interaktif (`bls.excel.vba.*`). Preferensi tampilan tidak dihapus.
 
 ## 4. Content-Security-Policy
 

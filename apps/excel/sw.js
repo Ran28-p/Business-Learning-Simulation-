@@ -2,7 +2,7 @@
 // Sama seperti apps/accounting/sw.js: precache halaman utama, lalu
 // cache-as-you-go untuk file lokal (js/css/data/vendor — same-origin jadi otomatis tercakup).
 
-const CACHE_NAME = 'sim-excel-shell-v30-ui-r151'; // bumped: use lazy ExcelJS loader while retaining offline cache
+const CACHE_NAME = 'sim-excel-shell-v32-vba-r153'; // bumped: kursus VBA interaktif memakai simulator (4 skrip baru)
 
 const APP_SHELL_LOCAL = [
     './',
@@ -24,7 +24,26 @@ const APP_SHELL_LOCAL = [
     '../../js/shared/mobile-tabs.js',
     '../../js/shared/a11y-tables.js',
     './interactive/index.html',
+    './interactive/vendor/codemirror/cm6-vba.min.js',
+    './interactive/js/vba-sheet.js',
+    './interactive/js/vba-interpreter.js',
+    './interactive/js/vba-lessons.js',
+    './interactive/js/lessons/level-1.js',
+    './interactive/js/lessons/level-2.js',
+    './interactive/js/lessons/level-3.js',
+    './interactive/js/lessons/level-4.js',
+    './interactive/js/lessons/level-5.js',
+    './interactive/js/lessons/level-6.js',
+    './interactive/js/lessons/level-7.js',
+    './interactive/js/lessons/latihan-ragam.js',
+    './interactive/js/vba-grader.js',
+    './interactive/js/vba-progress.js',
+    './interactive/js/vba-placement.js',
+    './interactive/js/vba-packs.js',
+    './interactive/js/app-editor.js',
     './interactive/js/app.js',
+    './interactive/js/app-debug.js',
+    './interactive/js/app-extras.js',
     './interactive/css/style.css'
 ];
 

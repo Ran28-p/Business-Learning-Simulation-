@@ -7,6 +7,7 @@ Portal statis untuk latihan bisnis, pajak, akuntansi, Excel, SQL, dan Power Quer
 | **Simulator SPT Pajak** | `apps/spt/` | SPT Tahunan Badan 1771, lampiran, modul pajak, kuis, dan Tax Career |
 | **Accounting Simulator** | `apps/accounting/` | Siklus akuntansi, invoice, dan PPN |
 | **Excel Formula Practice** | `apps/excel/` | Latihan rumus Excel berbasis dataset penjualan |
+| **Belajar VBA Interaktif** | `apps/excel/interactive/` | Simulator VBA di browser: 46 pelajaran, studi kasus pajak/akuntansi, debugger, penilaian otomatis (panduan: `docs/PANDUAN-PELAJARAN-VBA.md`) |
 | **SQL & Power Query Simulator** | `apps/sql-pq/` | SQLite/WASM di browser, dataset generator, dan simulasi transformasi Power Query |
 | **Kuis Langsung** | `apps/game-hub/` | Kuis real-time untuk guru dan siswa; Firebase atau mode lokal pada satu perangkat |
 | **Ruang Pengajar** | `apps/pengajar/` | Analisis file rekap peserta secara lokal di browser, tanpa mengunggah data |

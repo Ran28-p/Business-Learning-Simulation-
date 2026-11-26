@@ -31,6 +31,8 @@ function makePortalAuth() {
     unified_portal_session: '{"email":"siswa@example.test"}',
     cloudsync_v1: '{}',
     excel_question_history: '[]',
+    'bls.excel.vba.v1': '{"v":2}',
+    'bls.excel.vba.packs.v1': '[]',
     gamehub_state_v1: '{}',
     livequiz_host_v1: '{}',
     theme: 'dark'
@@ -57,6 +59,7 @@ function makePortalAuth() {
   check(signedOut, 'sesi Firebase ditutup setelah penghapusan berhasil');
   check(!localStorage.has('spt_npwp') && !localStorage.has('efpg:progress') && !localStorage.has('unified_portal_session'), 'data SPT, progres, dan sesi lokal dihapus');
   check(!localStorage.has('cloudsync_v1') && !localStorage.has('excel_question_history') && !localStorage.has('gamehub_state_v1') && !localStorage.has('livequiz_host_v1'), 'data sinkron dan modul tambahan dihapus');
+  check(!localStorage.has('bls.excel.vba.v1') && !localStorage.has('bls.excel.vba.packs.v1'), 'draf kode dan paket pengajar VBA dihapus');
   check(!sessionStorage.has('portal_user_name') && !sessionStorage.has('unified_last_module'), 'data pengguna di sessionStorage dihapus');
   check(localStorage.has('theme'), 'preferensi tampilan tetap ada');
   check(auth.user === null && auth.isGuest, 'UI kembali ke mode tamu tanpa membuat sesi akun baru');

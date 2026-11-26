@@ -4,7 +4,7 @@
     "apps/accounting/css/styles.css": 77,
     "apps/excel/css/responsive.css": 0,
     "apps/excel/css/style.css": 15,
-    "apps/excel/interactive/css/style.css": 4,
+    "apps/excel/interactive/css/style.css": 1,
     "apps/game-hub/css/live.css": 12,
     "apps/game-hub/css/quiz-theme.css": 20,
     "apps/game-hub/css/style.css": 15,
@@ -20,6 +20,7 @@
     "css/ds-modules.css": 1,
     "css/knowledge-base.css": 17,
     "css/portal.css": 7,
+    "css/privacy.css": 0,
     "css/responsive-foundation.css": 8
   }
 }

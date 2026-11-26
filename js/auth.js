@@ -10,7 +10,8 @@
   const LOCAL_DATA_KEYS = [
     "cloudsync_v1", "cloudsync_device_v1", "emailForSignIn", "portal_display_name",
     "spt_pending_email", "spt_pending_name", "excel_question_history", "progress",
-    "gamehub_state_v1", "livequiz_host_v1", "livequiz_name_v1"
+    "gamehub_state_v1", "livequiz_host_v1", "livequiz_name_v1",
+    "bls.excel.vba.v1", "bls.excel.vba.packs.v1"
   ];
   const SESSION_DATA_KEYS = ["portal_user_name", "unified_last_module", "livequiz_local_uid"];
 

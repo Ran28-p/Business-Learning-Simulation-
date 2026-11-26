@@ -183,7 +183,7 @@
           }
         },
         "reveal": {
-          ".read": "auth != null",
+          ".read": "auth != null && (root.child('liveRooms/'+$code+'/meta/host').val() === auth.uid || root.child('liveRooms/'+$code+'/players/'+auth.uid).exists())",
           "$i": {
             ".validate": "$i.matches(/^[0-9]{1,2}$/) && ((newData.hasChild('a') && !newData.hasChild('answer')) || (newData.hasChildren(['answer', 'rubric']) && newData.child('answer').isString() && newData.child('answer').val().length <= 2000))",
             "a": {
@@ -217,7 +217,7 @@
           }
         },
         "players": {
-          ".read": "auth != null",
+          ".read": "auth != null && (root.child('liveRooms/'+$code+'/meta/host').val() === auth.uid || data.child(auth.uid).exists())",
           "$uid": {
             ".write": "auth != null && auth.uid === $uid",
             ".validate": "newData.hasChildren(['name', 'joinedAt'])",
@@ -256,8 +256,9 @@
           }
         },
         "scores": {
-          ".read": "auth != null",
+          ".read": "auth != null && (root.child('liveRooms/'+$code+'/meta/host').val() === auth.uid || root.child('liveRooms/'+$code+'/players/'+auth.uid).exists())",
           "$uid": {
+            ".write": "auth != null && root.child('liveRooms/'+$code+'/meta/host').val() === auth.uid",
             ".validate": "newData.hasChildren(['total', 'correct', 'ms'])",
             "total": {
               ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"

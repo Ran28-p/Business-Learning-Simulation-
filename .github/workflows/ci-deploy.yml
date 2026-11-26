@@ -190,7 +190,7 @@ jobs:
           node-version: '24'
 
       - name: Cek syntax, JSON, dan link patah di semua modul
-        run: node scripts/ci-lint.mjs && node scripts/check-colors.mjs && node scripts/check-motion.mjs && node scripts/check-sw.mjs && node scripts/check-scripts.mjs && node scripts/check-csp.mjs && node scripts/check-privacy.mjs
+        run: node scripts/ci-lint.mjs && node scripts/check-colors.mjs && node scripts/check-motion.mjs && node scripts/check-sw.mjs && node scripts/check-scripts.mjs && node scripts/check-csp.mjs && node scripts/check-privacy.mjs && node scripts/check-vba-lessons.mjs
 
       - name: Test penjaga CSP dan privasi (dengan fixture, penjaga harus GAGAL untuk tiap pelanggaran)
         run: node tests/test-csp-privacy-guards.mjs

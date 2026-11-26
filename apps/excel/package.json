@@ -5,11 +5,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/test-engine-additions.mjs && node tests/test-dataset-integrity.mjs && node tests/test-exercise-generator.mjs && node tests/test-exercise-workbook.mjs",
+    "test": "node tests/test-engine-additions.mjs && node tests/test-dataset-integrity.mjs && node tests/test-exercise-generator.mjs && node tests/test-exercise-workbook.mjs && node tests/test-vba-engine.mjs && node tests/test-vba-course.mjs && node tests/test-vba-modules.mjs && node tests/test-vba-conformance.mjs",
     "test:engine": "node tests/test-engine-additions.mjs",
     "test:dataset-integrity": "node tests/test-dataset-integrity.mjs",
     "test:exercise-generator": "node tests/test-exercise-generator.mjs",
-    "test:exercise-workbook": "node tests/test-exercise-workbook.mjs"
+    "test:exercise-workbook": "node tests/test-exercise-workbook.mjs",
+    "test:vba-course": "node tests/test-vba-course.mjs",
+    "test:vba-engine": "node tests/test-vba-engine.mjs",
+    "test:vba-modules": "node tests/test-vba-modules.mjs",
+    "test:vba-conformance": "node tests/test-vba-conformance.mjs"
   },
   "devDependencies": {
     "exceljs": "^4.4.0",

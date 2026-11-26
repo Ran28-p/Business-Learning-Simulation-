@@ -44,6 +44,7 @@
     simspt_faktur_history_v1: 'array', simspt_bupot_history_v1: 'array',
     ACT_MASTER_STATE: 'object', ACT_MASTER_PROGRESS: 'object', ACT_MASTER_TAX_STATE: 'object',
     'efpg:progress': 'object',
+    'bls.excel.vba.v1': 'object',
     sqlpq_progress_v1: 'object', sqlpq_dataset_history_v1: 'array'
   };
 
@@ -147,6 +148,26 @@
     return s;
   }
 
+  // VBA Interaktif (apps/excel/interactive/js/vba-progress.js, STORE_KEY). Tidak punya XP: hanya pelajaran selesai.
+  // Digabung ke kartu Excel lewat `group` pada MODULES; tetap berdiri sendiri saat impor.
+  function summarizeVba(read) {
+    var p = readJson(read, 'bls.excel.vba.v1');
+    var s = base();
+    if (!isObj(p) || !isObj(p.lessons)) return s;
+    var done = 0, stamps = [];
+    Object.keys(p.lessons).forEach(function (id) {
+      var r = p.lessons[id];
+      if (isObj(r) && r.done === true) { done++; stamps.push(r.doneAt); }
+    });
+    var drafts = isObj(p.drafts) ? Object.keys(p.drafts).length : 0;
+    if (isObj(p.placement)) stamps.push(p.placement.at);
+    s.activities = done;
+    if (done) s.highlights.push(plural(done, 'pelajaran VBA selesai'));
+    s.lastActive = maxMs(stamps);
+    s.started = done > 0 || drafts > 0 || isObj(p.placement);
+    return s;
+  }
+
   function summarizeSql(read) {
     var p = readJson(read, 'sqlpq_progress_v1');
     var s = base();
@@ -172,6 +193,7 @@
     { id: 'spt', label: 'Simulator SPT Pajak', icon: '🧾', href: './apps/spt/index.html', keys: SPT_KEYS, summarize: summarizeSpt },
     { id: 'accounting', label: 'Accounting Simulator', icon: '📊', href: './apps/accounting/index.html', keys: ['ACT_MASTER_STATE', 'ACT_MASTER_PROGRESS', 'ACT_MASTER_TAX_STATE'], summarize: summarizeAccounting },
     { id: 'excel', label: 'Excel Formula Practice', icon: '📈', href: './apps/excel/index.html', keys: ['efpg:progress'], summarize: summarizeExcel },
+    { id: 'excel-vba', group: 'excel', label: 'Belajar VBA Interaktif', icon: '🧩', href: './apps/excel/interactive/index.html', keys: ['bls.excel.vba.v1'], summarize: summarizeVba },
     { id: 'sqlpq', label: 'SQL & Power Query', icon: '🗄️', href: './apps/sql-pq/index.html', keys: ['sqlpq_progress_v1', 'sqlpq_dataset_history_v1'], summarize: summarizeSql }
   ];
   var OWNER = {};
@@ -180,11 +202,25 @@
   function readerOf(storage) { return function (key) { try { return storage.getItem(key); } catch (e) { return null; } }; }
   function readerOfMap(map) { return function (key) { return Object.prototype.hasOwnProperty.call(map, key) ? map[key] : null; }; }
 
-  function summarizeWith(read) {
-    var modules = MODULES.map(function (m) {
+  // Satu ringkasan per entri MODULES (dipakai impor: tiap entri diputuskan sendiri-sendiri).
+  function summarizeEntries(read) {
+    return MODULES.map(function (m) {
       var s = m.summarize(read);
       s.id = m.id; s.label = m.label; s.icon = m.icon; s.href = m.href;
+      if (m.group) s.group = m.group;
       return s;
+    });
+  }
+  // Tampilan: entri ber-`group` dilebur ke kartu induknya (VBA -> kartu Excel). XP, level, dan akurasi tetap milik induk.
+  function summarizeWith(read) {
+    var modules = [];
+    summarizeEntries(read).forEach(function (s) {
+      var host = s.group ? modules.filter(function (x) { return x.id === s.group; })[0] : null;
+      if (!host) { modules.push(s); return; }
+      host.activities += s.activities;
+      s.highlights.forEach(function (t) { host.highlights.push(t); });
+      host.lastActive = maxMs([host.lastActive, s.lastActive]);
+      host.started = host.started || s.started;
     });
     return {
       modules: modules,
@@ -282,8 +318,7 @@
     var insp = inspectImport(input);
     if (!insp.ok) return { ok: false, error: insp.error, report: [], written: [], rejectedKeys: insp.rejectedKeys || [] };
 
-    var localSummary = summarize(storage);
-    var local = {}; localSummary.modules.forEach(function (m) { local[m.id] = m; });
+    var local = {}; summarizeEntries(readerOf(storage)).forEach(function (m) { local[m.id] = m; });
     var report = [], plan = [];
     insp.modules.forEach(function (inc) {
       var loc = local[inc.id];
@@ -363,7 +398,7 @@
   global.PortalProgress = {
     FORMAT: FORMAT, VERSION: VERSION, LIMITS: LIMITS, MODULES: MODULES,
     ALL_KEYS: Object.keys(OWNER), OWNER: OWNER, JSON_SHAPES: JSON_SHAPES,
-    summarize: summarize, summarizeWith: summarizeWith,
+    summarize: summarize, summarizeWith: summarizeWith, summarizeEntries: summarizeEntries,
     buildExport: buildExport, inspectImport: inspectImport, applyImport: applyImport,
     buildRecapHtml: buildRecapHtml
   };
