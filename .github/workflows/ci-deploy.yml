@@ -151,7 +151,10 @@ jobs:
 
   e2e:
     name: E2E (browser - layout, tema, profil, data nyata)
-    runs-on: ubuntu-latest
+    # Dikunci ke 24.04: Playwright 1.55 tidak punya unduhan browser untuk Ubuntu 26.04 (target baru ubuntu-latest),
+    # dan baseline visual (visual-baseline.yml) dibuat di 24.04. Hapus kunci ini setelah Playwright naik ke >= 1.61.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
 
@@ -251,6 +254,8 @@ jobs:
             --exclude='/_site/' --exclude='/.git/' --exclude='.github/' --exclude='node_modules/' \
             --exclude='tests/' --exclude='/e2e/' --exclude='/scripts/' --exclude='/docs/' \
             --exclude='test-results/' --exclude='/vendor/hyperformula/' \
+            --exclude='/redesign/' --exclude='/*.md' --exclude='package*.json' --exclude='/apps/*/docs/' \
+            --exclude='_audit-verify.mjs' --exclude='/firebase.json' --exclude='/lighthouserc.json' --exclude='/database.rules.json' \
             ./ _site/
           echo "Ukuran situs:"; du -sh _site
 
