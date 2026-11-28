@@ -4,7 +4,7 @@
 // lain yang diminta (css/js/data) — jadi tidak perlu daftar file manual yang
 // gampang basi tiap kali ada file baru ditambahkan.
 
-const CACHE_NAME = 'sim-accounting-shell-v23-ui-r151'; // bumped: update shared cloud-sync deletion flow
+const CACHE_NAME = 'sim-accounting-shell-v26-gamelan'; // bumped: shared Gamelan background music
 
 const APP_SHELL_LOCAL = [
     './',
@@ -24,7 +24,10 @@ const APP_SHELL_LOCAL = [
     '../../js/shared/theme.js',
     '../../js/shared/knowledge-button.js',
     '../../js/shared/sw-register.js',
-    './js/presentation/cycle-stepper.js'
+    './js/presentation/cycle-stepper.js',
+    './assets/bg-accounting.avif',
+    '../../assets/audio/backsound-gamelan.mp3',
+    '../../js/shared/bg-music.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -49,6 +52,30 @@ self.addEventListener('fetch', (event) => {
 
     const isOwnOrigin = url.origin === self.location.origin;
     if (event.request.method !== 'GET' || !isOwnOrigin) {
+        return;
+    }
+
+    // JS/CSS shared & lokal: SELALU network-first agar update style/script langsung aktif.
+    const isScriptOrStyle =
+        url.pathname.endsWith('.js') ||
+        url.pathname.endsWith('.css') ||
+        url.pathname.includes('/js/') ||
+        url.pathname.includes('/css/') ||
+        event.request.mode === 'navigate' ||
+        event.request.headers.get('accept')?.includes('text/html');
+
+    if (isScriptOrStyle) {
+        event.respondWith(
+            fetch(event.request)
+                .then((networkResponse) => {
+                    if (networkResponse && networkResponse.status === 200) {
+                        const clone = networkResponse.clone();
+                        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+                    }
+                    return networkResponse;
+                })
+                .catch(() => caches.match(event.request))
+        );
         return;
     }
 

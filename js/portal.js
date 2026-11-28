@@ -248,8 +248,37 @@
     onAuthChange(PortalAuth.user);
   }
 
+  function setupPortalBackgroundVideo() {
+    const video = document.getElementById("portalBgVideo");
+    const toggle = document.getElementById("portalBgAudioToggle");
+    if (!video || !toggle || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const showToggle = () => { toggle.hidden = false; };
+    video.play().catch(() => {});
+    document.addEventListener("pointerdown", showToggle, { once: true, passive: true });
+    document.addEventListener("keydown", showToggle, { once: true });
+    toggle.addEventListener("click", () => {
+      video.muted = !video.muted;
+      const audible = !video.muted;
+      toggle.setAttribute("aria-pressed", String(audible));
+      toggle.setAttribute("aria-label", audible ? "Matikan suara latar" : "Aktifkan suara latar");
+      toggle.textContent = audible ? "🔊" : "🔇";
+      if (audible) video.play().catch(() => {
+        video.muted = true;
+        toggle.setAttribute("aria-pressed", "false");
+        toggle.setAttribute("aria-label", "Aktifkan suara latar");
+        toggle.textContent = "🔇";
+      });
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) video.pause();
+      else video.play().catch(() => {});
+    });
+  }
+
   // progress-aggregator.js dimuat setelah portal.js → coba lagi setelah semua skrip siap (fallback "Lanjutkan").
   window.addEventListener("load", renderResumeBanner);
+  window.addEventListener("load", setupPortalBackgroundVideo, { once: true });
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);

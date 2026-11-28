@@ -50,7 +50,7 @@
 html, body {
   margin: 0;
   padding: 0;
-  background: var(--efpg-canvas);
+  background: linear-gradient(rgba(247, 244, 237, .48), rgba(247, 244, 237, .48)), url('../assets/bg-excel.jpg') center / cover fixed;
   color: var(--efpg-ink-900);
   font-family: var(--font-ui);
   font-size: 15px;
@@ -120,6 +120,7 @@ input, select { font-family: var(--font-ui); }
 
 .app-body {
   flex: 1;
+  background: color-mix(in srgb, var(--efpg-canvas) 58%, transparent);
   min-height: 0;
   display: grid;
   grid-template-columns: 260px 1fr;

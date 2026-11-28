@@ -378,6 +378,16 @@ html.ds-theme-anim, html.ds-theme-anim * { transition: background-color var(--ds
 }
 :root[data-app="sqlpq"][data-theme="dark"], :root[data-app="accounting"][data-theme="dark"], :root[data-app="spt"][data-theme="dark"] { color-scheme: dark; }
 
+/* ── Shared background music toggle (js/shared/bg-music.js) ── */
+.bls-bg-music-toggle {
+  position: fixed; right: 16px; bottom: 16px; z-index: 120;
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border: 1px solid var(--ds-border-strong); border-radius: 50%;
+  background: var(--ds-surface); color: var(--ds-text);
+  box-shadow: var(--ds-shadow-2); cursor: pointer;
+}
+.bls-bg-music-toggle[aria-pressed="true"] { background: var(--ds-primary); color: var(--ds-on-primary); border-color: var(--ds-primary); }
+
 /* ── Sinkron cloud: bilah pemberitahuan di modul & lencana di chip profil (js/shared/cloud-sync.js) ── */
 .ds-cloud-notice {
   position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 90;

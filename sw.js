@@ -8,7 +8,7 @@
 // 2. Apapun di bawah ./apps/ → tiap modul punya service worker sendiri
 //    dengan scope masing-masing; root SW ini hanya menjaga shell hub.
 
-const CACHE_NAME = 'portal-shell-v26-ui-r151'; // bumped: update privacy deletion flow
+const CACHE_NAME = 'portal-shell-v29-gamelan'; // bumped: shared Gamelan background music
 
 const APP_SHELL_LOCAL = [
     './',
@@ -45,7 +45,10 @@ const APP_SHELL_LOCAL = [
     './js/shared/paper-config.js',
     './js/shared/pdf-export.js',
     './js/knowledge-base.js',
-    './apps/spt/icons/favicon-32.png'
+    './apps/spt/icons/favicon-32.png',
+    './assets/video/portal-bg.mp4',
+    './assets/audio/backsound-gamelan.mp3',
+    './js/shared/bg-music.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -84,16 +87,25 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // Network-first voor HTML: security- en contentfixes komen direct binnen.
-    // Asset lain tetap memakai cache fallback agar offline shell tetap berfungsi.
+    // Network-first untuk HTML/CSS/JS agar pembaruan desain dan logika langsung aktif.
+    // Asset binary lain (video/font/icon) fallback ke cache.
     const isHtml = event.request.mode === 'navigate' || event.request.headers.get('accept')?.includes('text/html');
+    const isCode = url.pathname.endsWith('.css') || url.pathname.endsWith('.js') || url.pathname.includes('/css/') || url.pathname.includes('/js/');
+
+    if (isHtml || isCode) {
+        event.respondWith(
+            fetch(event.request).then((networkResponse) => {
+                if (networkResponse && networkResponse.status === 200) {
+                    const clone = networkResponse.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+                }
+                return networkResponse;
+            }).catch(() => caches.match(event.request))
+        );
+        return;
+    }
+
     event.respondWith(
-        (isHtml ? fetch(event.request).then((networkResponse) => {
-            if (networkResponse && networkResponse.status === 200) {
-                const clone = networkResponse.clone();
-                caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-            }
-            return networkResponse;
-        }).catch(() => caches.match(event.request)) : caches.match(event.request).then((cached) => cached || fetch(event.request)))
+        caches.match(event.request).then((cached) => cached || fetch(event.request))
     );
 });

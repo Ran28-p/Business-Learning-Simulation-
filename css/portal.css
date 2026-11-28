@@ -21,10 +21,37 @@ body {
 }
 a { color: inherit; text-decoration: none; }
 button, input { font-family: inherit; }
+
+/* Full-viewport decorative video background. The surface veil keeps portal
+   text readable while the user controls whether audio is audible. */
+.portal-bg-video {
+  position: fixed; z-index: 0;
+  top: 50%; left: 50%;
+  width: 100vh; height: 100vw;
+  transform: translate(-50%, -50%) rotate(90deg);
+  isolation: isolate;
+  object-fit: cover; opacity: .40; pointer-events: none;
+  filter: saturate(.9) contrast(.95);
+}
+.portal-bg-audio-toggle {
+  position: fixed; right: 16px; bottom: 16px; z-index: 120;
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border: 1px solid var(--ds-border); border-radius: 50%;
+  background: color-mix(in srgb, var(--ds-surface) 92%, transparent);
+  color: var(--ds-text); box-shadow: var(--ds-shadow-2); cursor: pointer;
+}
+.portal-bg-audio-toggle[aria-pressed="true"] { background: var(--ds-primary); color: var(--ds-on-primary); border-color: var(--ds-primary); }
+@media (prefers-reduced-motion: reduce) {
+  .portal-bg-video, .portal-bg-audio-toggle { display: none !important; }
+}
+@media (max-width: 600px) {
+  .portal-bg-video { opacity: .26; }
+  .portal-bg-audio-toggle { right: 12px; bottom: 12px; }
+}
 h1, h2, h3, p { overflow-wrap: anywhere; }
 
 /* ===== Screens & boot ===== */
-.screen { display: none; min-height: 100vh; min-height: 100dvh; }
+.screen { display: none; position: relative; z-index: 1; min-height: 100vh; min-height: 100dvh; }
 .screen.active { display: block; }
 .boot { min-height: 100dvh; display: grid; place-items: center; align-content: center; gap: 12px; color: var(--ds-muted); font-weight: 500; text-align: center; }
 .spinner { width: 32px; height: 32px; border: 3px solid var(--ds-border); border-top-color: var(--ds-primary); border-radius: 50%; animation: spin 0.7s linear infinite; margin: 0 auto; }
@@ -146,6 +173,127 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 .module-card.is-selected { border-color: var(--ds-accent); box-shadow: 0 0 0 3px var(--ds-accent-soft); }
 .module-card.is-not-selected { opacity: 0.5; }
 .module-card:disabled { cursor: wait; }
+
+/* ===== Identitas tematik kartu modul =====================================
+   Motif dekoratif sengaja dibatasi pada kartu portal. Konten tetap memakai
+   token bersama, kontras, focus ring, dan reduced-motion dari design system. */
+.module-card::before,
+.module-card::after { pointer-events: none; }
+.module-card > * { position: relative; z-index: 1; }
+
+/* SPT — batik pesisir: indigo, tanah liat, dan motif kawung geometris. */
+.module-card.ds-mod-spt {
+  --card-theme: #174b73;
+  --card-theme-soft: #e7f0f3;
+  --card-ink: #143247;
+  overflow: hidden;
+  background: var(--ds-surface);
+  border-top-color: var(--card-theme);
+}
+.module-card.ds-mod-spt::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 74px; opacity: .72;
+  background:
+    radial-gradient(circle at 14px 14px, transparent 0 7px, var(--card-theme) 7px 9px, transparent 9px 17px),
+    radial-gradient(circle at 32px 32px, transparent 0 7px, var(--ds-gold) 7px 9px, transparent 9px 17px);
+  background-size: 46px 46px; background-position: 0 0, 23px 23px;
+  mask-image: linear-gradient(to bottom, #000, transparent);
+}
+.module-card.ds-mod-spt .icon { background: var(--card-theme-soft); color: var(--card-theme); border-radius: 50% 50% 50% 8px; }
+.module-card.ds-mod-spt h3 { color: var(--card-ink); }
+.module-card.ds-mod-spt .cta { color: var(--card-theme); }
+
+/* Excel — lembar kerja: garis sel halus, hijau formula, tab sheet. */
+.module-card.ds-mod-excel {
+  --card-theme: #217346;
+  --card-theme-soft: #e5f2e9;
+  overflow: hidden;
+  border-top-color: var(--card-theme);
+  background-color: var(--ds-surface);
+  background-image: linear-gradient(var(--card-theme-soft) 1px, transparent 1px), linear-gradient(90deg, var(--card-theme-soft) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 0 38px;
+}
+.module-card.ds-mod-excel::before {
+  content: "fx"; position: absolute; top: 0; right: 0; padding: 7px 12px;
+  color: var(--card-theme); background: var(--card-theme-soft); font: 700 .72rem var(--ds-font-mono); letter-spacing: .08em;
+  border-left: 1px solid color-mix(in srgb, var(--card-theme) 22%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--card-theme) 22%, transparent);
+}
+.module-card.ds-mod-excel .icon { background: var(--card-theme); color: #fff; border-radius: 4px; }
+.module-card.ds-mod-excel .tag { background: color-mix(in srgb, var(--ds-surface) 82%, var(--card-theme-soft)); }
+.module-card.ds-mod-excel .cta { color: var(--card-theme); }
+
+/* Accounting — halaman buku besar: kertas hangat, garis jurnal, penanda merah. */
+.module-card.ds-mod-accounting {
+  --card-theme: #8a5a2b;
+  --card-theme-soft: #f4eadb;
+  overflow: hidden;
+  border-top-color: var(--card-theme);
+  background-color: var(--ds-surface);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, color-mix(in srgb, var(--card-theme) 12%, transparent) 31px 32px);
+}
+.module-card.ds-mod-accounting::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 18px; width: 1px;
+  background: color-mix(in srgb, #b34a45 35%, transparent);
+}
+.module-card.ds-mod-accounting::after {
+  content: "LEDGER"; position: absolute; right: 12px; bottom: 10px; transform: rotate(-8deg);
+  color: color-mix(in srgb, var(--card-theme) 42%, transparent); font: 700 .64rem var(--ds-font-mono); letter-spacing: .16em;
+}
+.module-card.ds-mod-accounting .icon { background: var(--card-theme-soft); color: var(--card-theme); border-radius: 3px; }
+.module-card.ds-mod-accounting h3 { font-family: Georgia, 'Times New Roman', serif; }
+.module-card.ds-mod-accounting .cta { color: var(--card-theme); }
+
+/* SQL-PQ — observatorium data: midnight canvas, stars, orbit, cyan signal. */
+.module-card.ds-mod-sqlpq {
+  --card-theme: #55c8d6;
+  --card-theme-soft: #dff5f6;
+  --card-ink: #eafcff;
+  overflow: hidden;
+  color: var(--card-ink);
+  border-color: #263c66;
+  border-top-color: var(--card-theme);
+  background: #0b1733;
+  background-image: radial-gradient(circle at 82% 18%, rgba(255,255,255,.9) 0 1px, transparent 1.5px), radial-gradient(circle at 20% 68%, rgba(85,200,214,.7) 0 1px, transparent 1.5px), radial-gradient(circle at 58% 82%, rgba(255,255,255,.65) 0 1px, transparent 1.5px);
+  background-size: 71px 59px, 97px 83px, 113px 101px;
+}
+.module-card.ds-mod-sqlpq::before {
+  content: ""; position: absolute; width: 190px; height: 74px; right: -54px; top: 28px;
+  border: 1px solid color-mix(in srgb, var(--card-theme) 62%, transparent); border-radius: 50%; transform: rotate(-24deg);
+}
+.module-card.ds-mod-sqlpq::after {
+  content: ""; position: absolute; width: 7px; height: 7px; right: 54px; top: 36px; border-radius: 50%; background: var(--card-theme); box-shadow: 0 0 14px var(--card-theme);
+}
+.module-card.ds-mod-sqlpq h3 { color: var(--card-ink); }
+.module-card.ds-mod-sqlpq p, .module-card.ds-mod-sqlpq .module-card__status { color: #b8c9e7; }
+.module-card.ds-mod-sqlpq .icon { background: #18345d; color: var(--card-theme); border: 1px solid #37628c; }
+.module-card.ds-mod-sqlpq .tag { background: #14284c; border-color: #31517b; color: #c8d8f0; }
+.module-card.ds-mod-sqlpq .cta { color: var(--card-theme); }
+
+:root[data-theme="dark"] .module-card.ds-mod-spt,
+:root[data-theme="dark"] .module-card.ds-mod-excel,
+:root[data-theme="dark"] .module-card.ds-mod-accounting { background-color: var(--ds-surface); }
+:root[data-theme="dark"] .module-card.ds-mod-spt { --card-theme-soft: #193047; --card-ink: #e9f5fb; }
+:root[data-theme="dark"] .module-card.ds-mod-excel { --card-theme-soft: #143722; }
+:root[data-theme="dark"] .module-card.ds-mod-accounting { --card-theme-soft: #382816; }
+
+/* ===== Card apps: same visual language as each app ===== */
+.module-card.ds-mod-spt,
+.module-card.ds-mod-accounting,
+.module-card.ds-mod-excel,
+.module-card.ds-mod-sqlpq {
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.module-card.ds-mod-spt { background-image: linear-gradient(rgba(253,252,249,.72), rgba(253,252,249,.72)), url('../apps/spt/assets/bg-spt.avif'); }
+.module-card.ds-mod-accounting { background-image: linear-gradient(rgba(253,252,249,.70), rgba(253,252,249,.70)), url('../apps/accounting/assets/bg-accounting.avif'); }
+.module-card.ds-mod-excel { background-image: linear-gradient(rgba(253,252,249,.70), rgba(253,252,249,.70)), url('../apps/excel/assets/bg-excel.jpg'); }
+.module-card.ds-mod-sqlpq { background-image: linear-gradient(rgba(11,23,51,.56), rgba(11,23,51,.56)), url('../apps/sql-pq/assets/bg-sql.jpg'); }
+:root[data-theme="dark"] .module-card.ds-mod-spt { background-image: linear-gradient(rgba(13,23,55,.58), rgba(13,23,55,.58)), url('../apps/spt/assets/bg-spt.avif'); }
+:root[data-theme="dark"] .module-card.ds-mod-accounting { background-image: linear-gradient(rgba(13,23,55,.58), rgba(13,23,55,.58)), url('../apps/accounting/assets/bg-accounting.avif'); }
+:root[data-theme="dark"] .module-card.ds-mod-excel { background-image: linear-gradient(rgba(13,23,55,.58), rgba(13,23,55,.58)), url('../apps/excel/assets/bg-excel.jpg'); }
+:root[data-theme="dark"] .module-card.ds-mod-sqlpq { background-image: linear-gradient(rgba(6,12,31,.58), rgba(6,12,31,.58)), url('../apps/sql-pq/assets/bg-sql.jpg'); }
+.module-card.ds-mod-sqlpq h3 { color: #eafcff; }
 
 /* ===== Dua kolom: aktivitas & pencapaian ===== */
 .hub-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-sp-4); }

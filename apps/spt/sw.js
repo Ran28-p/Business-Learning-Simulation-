@@ -17,7 +17,7 @@
 //   v11 — tambah semua halaman entri sub-modul ke precache install supaya app benar-benar
 //         bisa dibuka offline sejak pertama kali install, bukan baru ter-cache setelah
 //         user pernah online membuka modul tersebut satu kali
-const CACHE_NAME = 'sim-spt-shell-v35-ui-r151'; // bumped: refresh cached shared app resources
+const CACHE_NAME = 'sim-spt-shell-v38-gamelan'; // bumped: shared Gamelan background music
 
 // File dari domain sendiri — wajib berhasil di-cache saat install.
 const APP_SHELL_LOCAL = [
@@ -67,7 +67,10 @@ const APP_SHELL_LOCAL = [
     './js/knowledge-init.js',
     './js/action-dispatcher.js',
     '../../js/shared/bls-dialog.js',
-    '../../js/shared/a11y-tables.js'
+    '../../js/shared/a11y-tables.js',
+    './assets/bg-spt.avif',
+    '../../assets/audio/backsound-gamelan.mp3',
+    '../../js/shared/bg-music.js'
 ];
 
 self.addEventListener('install', (event) => {

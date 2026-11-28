@@ -18,6 +18,10 @@
   <script src="./js/shared/theme.js"></script>
 </head>
 <body>
+  <video class="portal-bg-video" id="portalBgVideo" autoplay loop muted playsinline aria-hidden="true">
+    <source src="./assets/video/portal-bg.mp4" type="video/mp4">
+  </video>
+  <button type="button" class="portal-bg-audio-toggle" id="portalBgAudioToggle" aria-label="Aktifkan suara latar" aria-pressed="false" hidden>🔇</button>
   <a class="ds-skip-link" href="#hub-content">Lewati ke konten utama</a>
   <!-- Boot -->
   <section id="screen-boot" class="screen active">
@@ -298,7 +302,7 @@
   <script src="./js/portal-progress.js"></script>
   <script src="./js/portal-analytics.js"></script>
   <script src="./js/shared/cloud-sync.js"></script>
-
+  <script src="./js/shared/bg-music.js"></script>
   <script src="./js/shared/sw-register.js"></script>
 </body>
 </html>

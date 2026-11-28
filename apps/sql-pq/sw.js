@@ -4,7 +4,7 @@
 // ikut tercache otomatis begitu dipakai pertama kali, jadi kunjungan
 // berikutnya tidak perlu network untuk mengaktifkan SQL engine-nya.
 
-const CACHE_NAME = 'sim-sqlpq-shell-v20-ui-r151'; // bumped: update shared cloud-sync deletion flow
+const CACHE_NAME = 'sim-sqlpq-shell-v23-gamelan'; // bumped: shared Gamelan background music
 
 const APP_SHELL_LOCAL = [
     './',
@@ -38,7 +38,10 @@ const APP_SHELL_LOCAL = [
     './js/app-challenge.js',
     '../../js/shared/mobile-tabs.js',
     '../../js/shared/knowledge-button.js',
-    '../../js/shared/sw-register.js'
+    '../../js/shared/sw-register.js',
+    './assets/bg-sql.jpg',
+    '../../assets/audio/backsound-gamelan.mp3',
+    '../../js/shared/bg-music.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -63,6 +66,29 @@ self.addEventListener('fetch', (event) => {
 
     const isOwnOrigin = url.origin === self.location.origin;
     if (event.request.method !== 'GET' || !isOwnOrigin) {
+        return;
+    }
+
+    const isScriptOrStyle =
+        url.pathname.endsWith('.js') ||
+        url.pathname.endsWith('.css') ||
+        url.pathname.includes('/js/') ||
+        url.pathname.includes('/css/') ||
+        event.request.mode === 'navigate' ||
+        event.request.headers.get('accept')?.includes('text/html');
+
+    if (isScriptOrStyle) {
+        event.respondWith(
+            fetch(event.request)
+                .then((networkResponse) => {
+                    if (networkResponse && networkResponse.status === 200) {
+                        const clone = networkResponse.clone();
+                        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+                    }
+                    return networkResponse;
+                })
+                .catch(() => caches.match(event.request))
+        );
         return;
     }
 

@@ -2,7 +2,7 @@
 // Sama seperti apps/accounting/sw.js: precache halaman utama, lalu
 // cache-as-you-go untuk file lokal (js/css/data/vendor — same-origin jadi otomatis tercakup).
 
-const CACHE_NAME = 'sim-excel-shell-v32-vba-r153'; // bumped: kursus VBA interaktif memakai simulator (4 skrip baru)
+const CACHE_NAME = 'sim-excel-shell-v35-gamelan'; // bumped: shared Gamelan background music
 
 const APP_SHELL_LOCAL = [
     './',
@@ -44,7 +44,10 @@ const APP_SHELL_LOCAL = [
     './interactive/js/app.js',
     './interactive/js/app-debug.js',
     './interactive/js/app-extras.js',
-    './interactive/css/style.css'
+    './interactive/css/style.css',
+    './assets/bg-excel.jpg',
+    '../../assets/audio/backsound-gamelan.mp3',
+    '../../js/shared/bg-music.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -69,6 +72,29 @@ self.addEventListener('fetch', (event) => {
 
     const isOwnOrigin = url.origin === self.location.origin;
     if (event.request.method !== 'GET' || !isOwnOrigin) {
+        return;
+    }
+
+    const isScriptOrStyle =
+        url.pathname.endsWith('.js') ||
+        url.pathname.endsWith('.css') ||
+        url.pathname.includes('/js/') ||
+        url.pathname.includes('/css/') ||
+        event.request.mode === 'navigate' ||
+        event.request.headers.get('accept')?.includes('text/html');
+
+    if (isScriptOrStyle) {
+        event.respondWith(
+            fetch(event.request)
+                .then((networkResponse) => {
+                    if (networkResponse && networkResponse.status === 200) {
+                        const clone = networkResponse.clone();
+                        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+                    }
+                    return networkResponse;
+                })
+                .catch(() => caches.match(event.request))
+        );
         return;
     }
 
