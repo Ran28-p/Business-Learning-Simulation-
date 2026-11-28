@@ -381,7 +381,8 @@ html.ds-theme-anim, html.ds-theme-anim * { transition: background-color var(--ds
 /* ── Shared background music toggle (js/shared/bg-music.js) ── */
 .bls-bg-music-toggle {
   position: fixed; right: 16px; bottom: 16px; z-index: 120;
-  width: 44px; height: 44px; display: grid; place-items: center;
+  box-sizing: border-box; width: 44px; height: 44px; display: grid; place-items: center;
+  max-width: calc(100vw - 32px);
   border: 1px solid var(--ds-border-strong); border-radius: 50%;
   background: var(--ds-surface); color: var(--ds-text);
   box-shadow: var(--ds-shadow-2); cursor: pointer;
@@ -391,11 +392,16 @@ html.ds-theme-anim, html.ds-theme-anim * { transition: background-color var(--ds
 /* ── Sinkron cloud: bilah pemberitahuan di modul & lencana di chip profil (js/shared/cloud-sync.js) ── */
 .ds-cloud-notice {
   position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 90;
-  display: flex; align-items: center; gap: var(--ds-sp-3); max-width: calc(100vw - 24px);
+  display: flex; align-items: center; flex-wrap: wrap; gap: var(--ds-sp-3); width: calc(100vw - 24px); max-width: calc(100vw - 24px); box-sizing: border-box;
   padding: 10px 14px; border-radius: var(--ds-r-lg); background: var(--ds-navy-900); color: #fff; border: 1px solid var(--ds-navy-700);
   box-shadow: var(--ds-shadow-3); font: 600 var(--ds-fs-sm)/1.4 var(--ds-font);
 }
+.ds-cloud-notice span { min-width: 0; flex: 1 1 220px; overflow-wrap: anywhere; }
 .ds-cloud-notice button { min-height: 36px; padding: 0 12px; border-radius: var(--ds-r-md); border: 1px solid #fff; background: #fff; color: var(--ds-navy-900); font: 700 var(--ds-fs-sm)/1 var(--ds-font); cursor: pointer; }
 .ds-cloud-notice .ds-cloud-notice__close { background: transparent; color: #fff; border-color: transparent; font-size: 1.2rem; min-width: 36px; padding: 0; }
 @media (pointer: coarse) { .ds-cloud-notice button { min-height: var(--ds-touch); } }
+@media (max-width: 600px) {
+  .bls-bg-music-toggle { right: 12px; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+  .ds-cloud-notice { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+}
 .ds-profile-chip__sync { margin-left: 4px; font-size: var(--ds-fs-xs); }
