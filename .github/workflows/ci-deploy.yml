@@ -151,8 +151,6 @@ jobs:
 
   e2e:
     name: E2E (browser - layout, tema, profil, data nyata)
-    # Dikunci ke 24.04: Playwright 1.55 tidak punya unduhan browser untuk Ubuntu 26.04 (target baru ubuntu-latest),
-    # dan baseline visual (visual-baseline.yml) dibuat di 24.04. Hapus kunci ini setelah Playwright naik ke >= 1.61.
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -184,6 +182,7 @@ jobs:
 
   lint:
     name: Lint (semua apps)
+    
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -244,9 +243,6 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      # Hanya yang dipakai browser yang dipublikasikan: tanpa kode uji (tests/, e2e/), skrip CI (scripts/),
-      # naskah sumber internal (docs/), dan HyperFormula (2,1 MB; hanya dipakai tests/test-payroll-ter.mjs).
-      # Memakai daftar KECUALI (bukan daftar putih) supaya berkas baru tetap ikut terbit tanpa mengubah workflow ini.
       - name: Susun folder situs (_site)
         run: |
           mkdir _site

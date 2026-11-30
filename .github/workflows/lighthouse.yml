@@ -1,14 +1,5 @@
 # Lighthouse CI — aksesibilitas, praktik terbaik, SEO, performa untuk portal dan modul utama.
-#
-# Sengaja TERPISAH dari ci-deploy.yml dan BELUM menjadi syarat deploy: hasil lokal Windows sudah ada,
-# tetapi baseline CI Ubuntu belum tersedia dan masih ada audit yang gagal. Setelah skor stabil, jadikan job ini "required check" di
-# Settings → Branches (atau tambahkan ke `needs:` pada job deploy).
-#
-# Yang menggagalkan job (assertion "error" di lighthouserc.json): skor aksesibilitas < 0.9 dan pelanggaran
-# kontras warna, label formulir, nama tombol/tautan, alt gambar, judul dokumen, lang, viewport.
-# Yang hanya memberi peringatan: best-practices, SEO, performa, ukuran total, dan target-size.
-# Catatan: performa di runner CI berfluktuasi ±10 poin; jangan jadikan error tanpa beberapa minggu data.
-# Font Google tidak bisa dimuat bila runner membatasi jaringan; skor performa lokal bisa berbeda.
+
 name: Lighthouse
 
 on:

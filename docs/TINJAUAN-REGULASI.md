@@ -72,12 +72,6 @@ _Dibuat otomatis oleh `node scripts/regulasi-review-pack.mjs` pada 2026-11-26. J
   - dipakai di: form-pembahasan.js, kasus-spt.js, knowledge-spt.js, questions-pembahasan.js, questions.json
   - sumber: [database peraturan BPK (cari nomornya)](https://peraturan.bpk.go.id/)
 
-- [ ] **UU 7/1983** — Pajak Penghasilan (PPh), sebagaimana diubah terakhir dengan UU 7/2021
-  - status: diubah · verifikasi: **sumber-sekunder** · terakhir dicek 2026-10 (1 bln lalu; siklus 12 bln) · modul: SPT, Accounting
-  - dipakai di: knowledge-accounting.js, knowledge-spt.js, questions-pembahasan.js, questions.json
-  - catatan di daftar: Pasal 4, 6, 7, 9, 11, 14, 17, 18, 21, 23, 24, 25, 26, 31E dirujuk; nomor pasal tertentu dari pengetahuan umum.
-  - sumber: [database peraturan BPK (cari nomornya)](https://peraturan.bpk.go.id/)
-
 - [ ] **PMK 02/PMK.03/2010** — Biaya entertainment, representasi, jamuan tamu (daftar nominatif)
   - status: berlaku · verifikasi: **pengetahuan-umum** · terakhir dicek 2026-10 (1 bln lalu; siklus 3 bln) · modul: SPT
   - dipakai di: questions-pembahasan.js
