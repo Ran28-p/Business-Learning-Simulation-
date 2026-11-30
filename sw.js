@@ -8,7 +8,7 @@
 // 2. Apapun di bawah ./apps/ → tiap modul punya service worker sendiri
 //    dengan scope masing-masing; root SW ini hanya menjaga shell hub.
 
-const CACHE_NAME = 'portal-shell-v29-gamelan'; // bumped: shared Gamelan background music
+const CACHE_NAME = 'portal-shell-v30-gamelan-range'; // bumped: shared Gamelan background music
 
 const APP_SHELL_LOCAL = [
     './',
@@ -69,6 +69,11 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+    // Safari needs to receive media Range requests from the network.
+    if (event.request.headers.has('range')) {
+        return;
+    }
+
     const url = new URL(event.request.url);
 
     // Host yang tidak boleh di-intercept sama sekali.

@@ -3,6 +3,7 @@
    dashboard ini sendiri (sidebar, radius, shadow, transition). Jangan tulis ulang nilai hex
    warna di sini — ubah di tokens.css supaya seluruh apps/spt ikut konsisten. */
 :root {
+    --spt-bg-veil: rgba(247, 244, 237, .48);
     --primary: var(--sp-primary);
     --primary-hover: var(--sp-primary-hover);
     --primary-soft: var(--sp-primary-soft);
@@ -44,7 +45,7 @@
 
 body {
     background-color: var(--bg-body);
-    background-image: linear-gradient(rgba(247, 244, 237, .48), rgba(247, 244, 237, .48)), url('../assets/bg-spt.avif');
+    background-image: linear-gradient(var(--spt-bg-veil), var(--spt-bg-veil)), url('../assets/bg-spt.avif');
     background-position: center;
     background-size: cover;
     background-attachment: fixed;

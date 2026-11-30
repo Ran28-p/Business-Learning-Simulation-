@@ -11,7 +11,10 @@
 <link rel="stylesheet" href="../../css/ds-modules.css">
 <link rel="stylesheet" href="./css/live.css">
 <link rel="stylesheet" href="./css/quiz-theme.css">
+<link rel="stylesheet" href="./css/theme-batik.css">
 <script src="../../js/shared/theme.js"></script>
+<script src="./js/theme-bootstrap.js"></script>
+<script src="./js/skin.js" defer></script>
 </head>
 <body>
   <a class="ds-skip-link" href="#lq-main">Lewati ke konten utama</a>
@@ -24,6 +27,11 @@
   </header>
 
   <main class="lq-main" id="lq-main" tabindex="-1">
+    <div class="gh-skins" role="radiogroup" aria-label="Tampilan Game Hub" data-skin-group>
+      <span class="gh-skins__label" aria-hidden="true">Tampilan</span>
+      <button type="button" class="gh-skin-btn" role="radio" aria-checked="true" data-skin-btn="space">🪐 Angkasa</button>
+      <button type="button" class="gh-skin-btn" role="radio" aria-checked="false" data-skin-btn="batik">🏵️ Batik</button>
+    </div>
     <p class="lq-banner" id="lq-banner" role="alert" hidden></p>
 
     <!-- 1. Pilih peran -->
@@ -36,6 +44,12 @@
       <p class="lq-resume" id="lq-resume" hidden><span>Ruang <b id="lq-resume-code"></b> masih tersimpan di perangkat ini.</span> <button type="button" class="lq-btn" id="btn-resume">Lanjutkan ruang</button> <button type="button" class="lq-btn lq-btn--ghost" id="btn-resume-drop">Buang</button></p>
       <label class="lq-mode"><input type="checkbox" id="chk-local"> Mode lokal (uji coba: guru &amp; siswa harus di browser/perangkat yang sama, tanpa internet)</label>
       <p class="gh-hint">Mode normal memakai Firebase gratis (login anonim, tanpa akun). Soal berasal dari bank materi Portal Belajar + generator soal berangka yang selalu dihitung ulang.</p>
+      <section class="gh-video" aria-labelledby="gh-video-title">
+        <h2 id="gh-video-title" class="lq-title">Video pendamping</h2>
+        <div class="gh-video__frame" id="gh-video-frame">
+          <button type="button" class="gh-video__play" id="gh-video-play"><span aria-hidden="true">▶</span><strong>Putar video</strong><small>Video lokal diputar setelah tombol ini ditekan.</small></button>
+        </div>
+      </section>
     </section>
 
     <!-- 2. Siswa: masuk -->
@@ -104,6 +118,7 @@
   <script src="./js/audio-feedback.js"></script>
   <script src="./js/question-renderer.js"></script>
   <script src="./js/live-app.js"></script>
+  <script src="./js/video-embed.js"></script>
   <script src="../../js/shared/app-shell.js"></script>
 </body>
 </html>

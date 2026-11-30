@@ -14,7 +14,7 @@ import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SKIP = new Set(['node_modules', '.git', 'vendor', 'e2e', 'tests', 'scripts', 'docs', 'redesign', 'playwright-report', 'test-results', '.lighthouseci']);
+const SKIP = new Set(['node_modules', '.git', 'vendor', 'e2e', 'tests', 'scripts', 'docs', 'history-dev', 'playwright-report', 'test-results', '.lighthouseci']);
 
 // Host sumber daya eksternal yang sengaja diizinkan. Selaras dengan scripts/check-csp.mjs.
 const IZIN = {

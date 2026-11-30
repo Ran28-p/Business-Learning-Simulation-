@@ -2,7 +2,7 @@
 /* check-colors.mjs — "ratchet" warna hardcoded di CSS.
  * Menghitung warna literal (#hex, rgb()/rgba()/hsl()) yang dipakai LANGSUNG di properti aturan CSS,
  * di luar deklarasi custom property (--x: ...) — deklarasi token memang tempat warna boleh ditulis.
- * Hasil dibandingkan dengan redesign/color-baseline.json: jumlah per file TIDAK boleh naik.
+ * Hasil dibandingkan dengan history-dev/color-baseline.json: jumlah per file TIDAK boleh naik.
  * Migrasi warna ke var(--ds-*) menurunkan angka; jalankan `node scripts/check-colors.mjs --update`
  * untuk mengunci angka baru. `--report` mencetak warna terbanyak per file + token yang cocok persis.
  * Tanpa dependensi; hanya membaca file. */
@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from '
 import { join, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const BASE = join(ROOT, 'redesign/color-baseline.json');
+const BASE = join(ROOT, 'history-dev/color-baseline.json');
 const SKIP = /(^|\/)(node_modules|vendor|e2e|\.git|test-results|playwright-report)(\/|$)/;
 const COLOR = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?)\([^)]*\)/g;
 

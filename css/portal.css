@@ -5,6 +5,13 @@
 
 /* Alias lama → token DS (dipertahankan untuk kompatibilitas) */
 :root {
+  --portal-header-muted: #b4bad4; --portal-header-border: #34457f; --portal-header-border-hover: #5b72b8;
+  --portal-spt-theme: #174b73; --portal-spt-soft: #e7f0f3; --portal-spt-ink: #143247;
+  --portal-excel-theme: #217346; --portal-excel-soft: #e5f2e9;
+  --portal-accounting-theme: #8a5a2b; --portal-accounting-soft: #f4eadb;
+  --portal-sql-theme: #55c8d6; --portal-sql-soft: #dff5f6; --portal-sql-ink: #eafcff;
+  --portal-sql-bg: #0b1733; --portal-sql-border: #263c66; --portal-sql-muted: #b8c9e7; --portal-sql-icon: #18345d; --portal-sql-icon-border: #37628c; --portal-sql-tag: #14284c; --portal-sql-tag-border: #31517b; --portal-sql-tag-text: #c8d8f0;
+  --portal-veil-light: rgba(253,252,249,.70); --portal-veil-light-soft: rgba(253,252,249,.72); --portal-veil-dark: rgba(13,23,55,.58); --portal-veil-sql: rgba(11,23,51,.56); --portal-veil-sql-dark: rgba(6,12,31,.58); --portal-ledger-mark: #b34a45;
   --primary: var(--ds-primary); --primary-dark: var(--ds-primary-hover);
   --primary-soft: var(--ds-primary-soft); --accent: var(--ds-accent-accounting);
   --bg: var(--ds-bg); --surface: var(--ds-surface); --border: var(--ds-border);
@@ -91,14 +98,14 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   display: grid; place-items: center; font-weight: 800; font-size: 15px; letter-spacing: -0.02em;
 }
 .hub-brand h1 { margin: 0; font-size: var(--ds-fs-lg); line-height: 1.2; }
-.hub-brand p { margin: 0; font-size: var(--ds-fs-xs); color: #b4bad4; }
+.hub-brand p { margin: 0; font-size: var(--ds-fs-xs); color: var(--portal-header-muted); }
 .hub-user { display: flex; align-items: center; gap: var(--ds-sp-3); min-width: 0; }
 .hub-user .meta { line-height: 1.25; min-width: 0; }
 .hub-user .name { font-weight: 600; font-size: var(--ds-fs-sm); max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hub-user .email { font-size: var(--ds-fs-xs); color: #b4bad4; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.avatar { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--ds-navy-700); color: var(--ds-white); display: grid; place-items: center; font-weight: 700; font-size: var(--ds-fs-xs); border: 1px solid #34457f; }
-.hub-header .ds-btn--secondary { background: transparent; color: var(--ds-white); border-color: #34457f; }
-@media (hover: hover) { .hub-header .ds-btn--secondary:hover { background: var(--ds-navy-700); color: var(--ds-white); border-color: #5b72b8; } }
+.hub-user .email { font-size: var(--ds-fs-xs); color: var(--portal-header-muted); max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.avatar { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--ds-navy-700); color: var(--ds-white); display: grid; place-items: center; font-weight: 700; font-size: var(--ds-fs-xs); border: 1px solid var(--portal-header-border); }
+.hub-header .ds-btn--secondary { background: transparent; color: var(--ds-white); border-color: var(--portal-header-border); }
+@media (hover: hover) { .hub-header .ds-btn--secondary:hover { background: var(--ds-navy-700); color: var(--ds-white); border-color: var(--portal-header-border-hover); } }
 .hub-header :focus-visible { outline-color: var(--ds-white); }
 .icon-btn {
   width: 40px; height: 40px; border-radius: var(--ds-r-md); border: 1px solid #34457f;
@@ -184,9 +191,9 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 
 /* SPT — batik pesisir: indigo, tanah liat, dan motif kawung geometris. */
 .module-card.ds-mod-spt {
-  --card-theme: #174b73;
-  --card-theme-soft: #e7f0f3;
-  --card-ink: #143247;
+  --card-theme: var(--portal-spt-theme);
+  --card-theme-soft: var(--portal-spt-soft);
+  --card-ink: var(--portal-spt-ink);
   overflow: hidden;
   background: var(--ds-surface);
   border-top-color: var(--card-theme);
@@ -205,8 +212,8 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 
 /* Excel — lembar kerja: garis sel halus, hijau formula, tab sheet. */
 .module-card.ds-mod-excel {
-  --card-theme: #217346;
-  --card-theme-soft: #e5f2e9;
+  --card-theme: var(--portal-excel-theme);
+  --card-theme-soft: var(--portal-excel-soft);
   overflow: hidden;
   border-top-color: var(--card-theme);
   background-color: var(--ds-surface);
@@ -219,14 +226,14 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   color: var(--card-theme); background: var(--card-theme-soft); font: 700 .72rem var(--ds-font-mono); letter-spacing: .08em;
   border-left: 1px solid color-mix(in srgb, var(--card-theme) 22%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--card-theme) 22%, transparent);
 }
-.module-card.ds-mod-excel .icon { background: var(--card-theme); color: #fff; border-radius: 4px; }
+.module-card.ds-mod-excel .icon { background: var(--card-theme); color: var(--ds-white); border-radius: 4px; }
 .module-card.ds-mod-excel .tag { background: color-mix(in srgb, var(--ds-surface) 82%, var(--card-theme-soft)); }
 .module-card.ds-mod-excel .cta { color: var(--card-theme); }
 
 /* Accounting — halaman buku besar: kertas hangat, garis jurnal, penanda merah. */
 .module-card.ds-mod-accounting {
-  --card-theme: #8a5a2b;
-  --card-theme-soft: #f4eadb;
+  --card-theme: var(--portal-accounting-theme);
+  --card-theme-soft: var(--portal-accounting-soft);
   overflow: hidden;
   border-top-color: var(--card-theme);
   background-color: var(--ds-surface);
@@ -234,7 +241,7 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 }
 .module-card.ds-mod-accounting::before {
   content: ""; position: absolute; top: 0; bottom: 0; left: 18px; width: 1px;
-  background: color-mix(in srgb, #b34a45 35%, transparent);
+  background: color-mix(in srgb, var(--portal-ledger-mark) 35%, transparent);
 }
 .module-card.ds-mod-accounting::after {
   content: "LEDGER"; position: absolute; right: 12px; bottom: 10px; transform: rotate(-8deg);
@@ -246,14 +253,14 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 
 /* SQL-PQ — observatorium data: midnight canvas, stars, orbit, cyan signal. */
 .module-card.ds-mod-sqlpq {
-  --card-theme: #55c8d6;
-  --card-theme-soft: #dff5f6;
-  --card-ink: #eafcff;
+  --card-theme: var(--portal-sql-theme);
+  --card-theme-soft: var(--portal-sql-soft);
+  --card-ink: var(--portal-sql-ink);
   overflow: hidden;
   color: var(--card-ink);
-  border-color: #263c66;
+  border-color: var(--portal-sql-border);
   border-top-color: var(--card-theme);
-  background: #0b1733;
+  background: var(--portal-sql-bg);
   background-image: radial-gradient(circle at 82% 18%, rgba(255,255,255,.9) 0 1px, transparent 1.5px), radial-gradient(circle at 20% 68%, rgba(85,200,214,.7) 0 1px, transparent 1.5px), radial-gradient(circle at 58% 82%, rgba(255,255,255,.65) 0 1px, transparent 1.5px);
   background-size: 71px 59px, 97px 83px, 113px 101px;
 }
@@ -265,9 +272,9 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   content: ""; position: absolute; width: 7px; height: 7px; right: 54px; top: 36px; border-radius: 50%; background: var(--card-theme); box-shadow: 0 0 14px var(--card-theme);
 }
 .module-card.ds-mod-sqlpq h3 { color: var(--card-ink); }
-.module-card.ds-mod-sqlpq p, .module-card.ds-mod-sqlpq .module-card__status { color: #b8c9e7; }
-.module-card.ds-mod-sqlpq .icon { background: #18345d; color: var(--card-theme); border: 1px solid #37628c; }
-.module-card.ds-mod-sqlpq .tag { background: #14284c; border-color: #31517b; color: #c8d8f0; }
+.module-card.ds-mod-sqlpq p, .module-card.ds-mod-sqlpq .module-card__status { color: var(--portal-sql-muted); }
+.module-card.ds-mod-sqlpq .icon { background: var(--portal-sql-icon); color: var(--card-theme); border: 1px solid var(--portal-sql-icon-border); }
+.module-card.ds-mod-sqlpq .tag { background: var(--portal-sql-tag); border-color: var(--portal-sql-tag-border); color: var(--portal-sql-tag-text); }
 .module-card.ds-mod-sqlpq .cta { color: var(--card-theme); }
 
 :root[data-theme="dark"] .module-card.ds-mod-spt,
@@ -286,15 +293,15 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   background-size: cover;
   background-repeat: no-repeat;
 }
-.module-card.ds-mod-spt { background-image: linear-gradient(rgba(253,252,249,.72), rgba(253,252,249,.72)), url('../apps/spt/assets/bg-spt.avif'); }
-.module-card.ds-mod-accounting { background-image: linear-gradient(rgba(253,252,249,.70), rgba(253,252,249,.70)), url('../apps/accounting/assets/bg-accounting.avif'); }
-.module-card.ds-mod-excel { background-image: linear-gradient(rgba(253,252,249,.70), rgba(253,252,249,.70)), url('../apps/excel/assets/bg-excel.jpg'); }
-.module-card.ds-mod-sqlpq { background-image: linear-gradient(rgba(11,23,51,.56), rgba(11,23,51,.56)), url('../apps/sql-pq/assets/bg-sql.jpg'); }
-:root[data-theme="dark"] .module-card.ds-mod-spt { background-image: linear-gradient(rgba(13,23,55,.58), rgba(13,23,55,.58)), url('../apps/spt/assets/bg-spt.avif'); }
-:root[data-theme="dark"] .module-card.ds-mod-accounting { background-image: linear-gradient(rgba(13,23,55,.58), rgba(13,23,55,.58)), url('../apps/accounting/assets/bg-accounting.avif'); }
-:root[data-theme="dark"] .module-card.ds-mod-excel { background-image: linear-gradient(rgba(13,23,55,.58), rgba(13,23,55,.58)), url('../apps/excel/assets/bg-excel.jpg'); }
-:root[data-theme="dark"] .module-card.ds-mod-sqlpq { background-image: linear-gradient(rgba(6,12,31,.58), rgba(6,12,31,.58)), url('../apps/sql-pq/assets/bg-sql.jpg'); }
-.module-card.ds-mod-sqlpq h3 { color: #eafcff; }
+.module-card.ds-mod-spt { background-image: linear-gradient(var(--portal-veil-light-soft), var(--portal-veil-light-soft)), url('../apps/spt/assets/bg-spt.avif'); }
+.module-card.ds-mod-accounting { background-image: linear-gradient(var(--portal-veil-light), var(--portal-veil-light)), url('../apps/accounting/assets/bg-accounting.avif'); }
+.module-card.ds-mod-excel { background-image: linear-gradient(var(--portal-veil-light), var(--portal-veil-light)), url('../apps/excel/assets/bg-excel.jpg'); }
+.module-card.ds-mod-sqlpq { background-image: linear-gradient(var(--portal-veil-sql), var(--portal-veil-sql)), url('../apps/sql-pq/assets/bg-sql.jpg'); }
+:root[data-theme="dark"] .module-card.ds-mod-spt { background-image: linear-gradient(var(--portal-veil-dark), var(--portal-veil-dark)), url('../apps/spt/assets/bg-spt.avif'); }
+:root[data-theme="dark"] .module-card.ds-mod-accounting { background-image: linear-gradient(var(--portal-veil-dark), var(--portal-veil-dark)), url('../apps/accounting/assets/bg-accounting.avif'); }
+:root[data-theme="dark"] .module-card.ds-mod-excel { background-image: linear-gradient(var(--portal-veil-dark), var(--portal-veil-dark)), url('../apps/excel/assets/bg-excel.jpg'); }
+:root[data-theme="dark"] .module-card.ds-mod-sqlpq { background-image: linear-gradient(var(--portal-veil-sql-dark), var(--portal-veil-sql-dark)), url('../apps/sql-pq/assets/bg-sql.jpg'); }
+.module-card.ds-mod-sqlpq h3 { color: var(--portal-sql-ink); }
 
 /* ===== Dua kolom: aktivitas & pencapaian ===== */
 .hub-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-sp-4); }

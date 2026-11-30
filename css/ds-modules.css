@@ -183,13 +183,14 @@
   --app-theme: #55c8d6; --app-theme-soft: #dff5f6; --app-theme-strong: #164d63;
 }
 [data-app="sqlpq"] .question-box {
-  border-color: #29456f;
+  --sqlpq-theme-border: #29456f; --sqlpq-theme-glow: rgba(85,200,214,.08); --sqlpq-theme-ink: #eafcff;
+  border-color: var(--sqlpq-theme-border);
   border-top: 3px solid var(--app-theme);
-  box-shadow: 0 0 0 1px rgba(85,200,214,.08), var(--ds-shadow-2);
+  box-shadow: 0 0 0 1px var(--sqlpq-theme-glow), var(--ds-shadow-2);
 }
 [data-app="sqlpq"] .app-header { border-top-color: var(--app-theme); }
 [data-app="sqlpq"] .btn-primary,
-[data-app="sqlpq"] .ds-btn--primary { background: var(--app-theme-strong); color: #eafcff; }
+[data-app="sqlpq"] .ds-btn--primary { background: var(--app-theme-strong); color: var(--sqlpq-theme-ink); }
 [data-app="sqlpq"] .badge-pill,
 [data-app="sqlpq"] .status-pill { border-color: var(--app-theme); color: var(--app-theme); }
 [data-app="sqlpq"] .sql-editor,

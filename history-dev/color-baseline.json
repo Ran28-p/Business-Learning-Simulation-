@@ -3,11 +3,11 @@
   "files": {
     "apps/accounting/css/styles.css": 77,
     "apps/excel/css/responsive.css": 0,
-    "apps/excel/css/style.css": 15,
+    "apps/excel/css/style.css": 14,
     "apps/excel/interactive/css/style.css": 1,
     "apps/game-hub/css/live.css": 12,
-    "apps/game-hub/css/quiz-theme.css": 20,
-    "apps/game-hub/css/style.css": 15,
+    "apps/game-hub/css/quiz-theme.css": 0,
+    "apps/game-hub/css/theme-batik.css": 0,
     "apps/pengajar/css/style.css": 4,
     "apps/spt/css/styles.css": 51,
     "apps/spt/css/tokens.css": 0,
@@ -19,7 +19,7 @@
     "css/design-system.css": 8,
     "css/ds-modules.css": 1,
     "css/knowledge-base.css": 17,
-    "css/portal.css": 7,
+    "css/portal.css": 6,
     "css/privacy.css": 0,
     "css/responsive-foundation.css": 8
   }

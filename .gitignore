@@ -1,4 +1,4 @@
-# Dependencies (reinstall via npm in apps/excel when needed for tests)
+# Dependencies
 node_modules/
 npm-debug.log*
 package-lock.json.bak
@@ -21,6 +21,8 @@ dist/
 # E2E (Playwright)
 e2e/test-results/
 e2e/playwright-report/
-
-# Hasil jalan Playwright di root (e2e/test-results/ sudah di atas)
 test-results/
+
+# DOCUMENTATION
+SECURITY.md
+README.md

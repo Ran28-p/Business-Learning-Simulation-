@@ -2,6 +2,7 @@
    1. CSS VARIABLES & THEME SETUP
    ========================================================================== */
 :root {
+    --accounting-bg-veil: rgba(247, 244, 237, .48);
     --bg-primary: #f7f4ed;
     --bg-secondary: #fdfcf9;
     --bg-sidebar: #0b1432;
@@ -50,7 +51,7 @@
 
 body {
     background-color: var(--bg-primary);
-    background-image: linear-gradient(rgba(247, 244, 237, .48), rgba(247, 244, 237, .48)), url('../assets/bg-accounting.avif');
+    background-image: linear-gradient(var(--accounting-bg-veil), var(--accounting-bg-veil)), url('../assets/bg-accounting.avif');
     background-position: center;
     background-size: cover;
     background-attachment: fixed;

@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const WRITE = process.argv.includes('--write');
 const INLINE_DEBT_MAX = 0;
-const SKIP_DIR = new Set(['node_modules', '.git', 'e2e', 'docs', 'redesign', 'scripts', 'vendor', 'playwright-report', 'test-results', 'tests', '.lighthouseci']);
+const SKIP_DIR = new Set(['node_modules', '.git', 'e2e', 'docs', 'history-dev', 'scripts', 'vendor', 'playwright-report', 'test-results', 'tests', '.lighthouseci']);
 
 // Halaman yang sengaja tidak diberi CSP (halaman uji internal, tidak dideploy sebagai materi).
 const KECUALI = new Set(['apps/excel/tests/test-engine.html']);

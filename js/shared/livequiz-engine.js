@@ -19,7 +19,17 @@
   function pick(r, arr) { return arr[Math.floor(r() * arr.length)]; }
   function int(r, lo, hi) { return lo + Math.floor(r() * (hi - lo + 1)); }
   function shuffle(r, arr) { var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function makeCode(r) { r = r || Math.random; var s = ''; for (var i = 0; i < 6; i++) s += ALPHABET.charAt(Math.floor(r() * ALPHABET.length)); return s; }
+  function makeCode(r) {
+    if (r) {
+      var seeded = ''; for (var i = 0; i < 6; i++) seeded += ALPHABET.charAt(Math.floor(r() * ALPHABET.length));
+      return seeded;
+    }
+    var values = new Uint32Array(6), secure = root.crypto && typeof root.crypto.getRandomValues === 'function';
+    if (!secure) throw new Error('Secure random generator unavailable');
+    root.crypto.getRandomValues(values);
+    var s = ''; for (var j = 0; j < values.length; j++) s += ALPHABET.charAt(values[j] % ALPHABET.length);
+    return s;
+  }
   function normCode(s) { return String(s == null ? '' : s).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); }
   function validCode(s) { return /^[A-HJ-NP-Z2-9]{6}$/.test(String(s)); }
   function clampTimer(n) { n = Math.round(Number(n)); if (!isFinite(n)) n = 20; return Math.max(LIM.minTimer, Math.min(LIM.maxTimer, n)); }

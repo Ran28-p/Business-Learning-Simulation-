@@ -254,7 +254,7 @@ jobs:
             --exclude='/_site/' --exclude='/.git/' --exclude='.github/' --exclude='node_modules/' \
             --exclude='tests/' --exclude='/e2e/' --exclude='/scripts/' --exclude='/docs/' \
             --exclude='test-results/' --exclude='/vendor/hyperformula/' \
-            --exclude='/redesign/' --exclude='/*.md' --exclude='package*.json' --exclude='/apps/*/docs/' \
+            --exclude='/history-dev/' --exclude='/Documentation/' --exclude='/*.md' --exclude='package*.json' --exclude='/apps/*/docs/' \
             --exclude='_audit-verify.mjs' --exclude='/firebase.json' --exclude='/lighthouserc.json' --exclude='/database.rules.json' \
             ./ _site/
           echo "Ukuran situs:"; du -sh _site

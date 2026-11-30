@@ -25,7 +25,9 @@ const rpNum = (s) => Number(String(s).replace(/[^\d]/g, ''));
 /* ============ A ============ */
 section('A. Kode & util');
 {
-  for (let i = 0; i < 500; i++) { const c = LQ.makeCode(); check(/^[A-HJ-NP-Z2-9]{6}$/.test(c) && LQ.validCode(c), 'kode valid & tanpa 0/O/1/I: ' + c); }
+  const generatedCodes = new Set();
+  for (let i = 0; i < 1000; i++) { const c = LQ.makeCode(); generatedCodes.add(c); check(/^[A-HJ-NP-Z2-9]{6}$/.test(c) && LQ.validCode(c), 'kode valid & tanpa 0/O/1/I: ' + c); }
+  check(generatedCodes.size === 1000, '1.000 kode kriptografis tidak berulang');
   eq(LQ.normCode(' ab-c2 d9x '), 'ABC2D9', 'normCode huruf besar, buang simbol, potong 6');
   check(!LQ.validCode('ABC10O') && !LQ.validCode('ABC'), 'kode ambigu/pendek ditolak');
   eq([LQ.clampTimer(1), LQ.clampTimer(9999), LQ.clampTimer('30'), LQ.clampTimer('x')], [5, 300, 30, 20], 'timer dibatasi 5–300 detik');

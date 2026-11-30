@@ -1,0 +1,60 @@
+/* Game Hub — Skin kedua "Batik" (sogan: krem, cokelat soga, biru nila).
+   Hanya menimpa token --gh-* dari quiz-theme.css, jadi semua komponen ikut berganti.
+   Aktif bila <html data-skin="batik">. Pola kawung dan tumpal berupa SVG data-URI (CSP img-src data: sudah mengizinkan).
+   Warna ada di custom property saja; tanpa animasi. */
+
+:root[data-app="gamehub"][data-skin="batik"] {
+  color-scheme: light;
+
+  --gh-void: #2f1a0a;
+  --gh-bg: #f3e3c1;
+  --gh-on-accent: #fff8e8;
+  --gh-deep: #fff8e8;
+  --gh-panel: #fbf0d6;
+  --gh-panel-2: #ecd6a6;
+  --gh-line: #c9a56a;
+  --gh-line-strong: #8a5a2b;
+  --gh-text: #2f1a0a;
+  --gh-muted: #5e4026;
+  --gh-violet: #234a82;
+  --gh-cyan: #8a4b17;
+  --gh-star: #8a5a00;
+  --gh-pink: #a3322a;
+  --gh-ok: #28602f;
+  --gh-ok-bg: #dcebd2;
+  --gh-bad: #a3281f;
+  --gh-bad-bg: #f7d9d2;
+
+  --gh-grad-primary: linear-gradient(135deg, #234a82, #7a3f12);
+  --gh-grad-bar: linear-gradient(90deg, #234a82, #8a4b17);
+  --gh-grad-card: linear-gradient(160deg, #fcf3da, #f6e6c0);
+  --gh-glow-cyan: 0 2px 10px rgba(74, 40, 10, 0.25);
+  --gh-glow-star: 0 0 14px rgba(200, 148, 46, 0.5);
+  --gh-shadow-card: 0 6px 18px rgba(74, 40, 10, 0.18);
+  --gh-fade-bottom: linear-gradient(180deg, rgba(243, 227, 193, 0), #f3e3c1 38%);
+
+  /* Latar: pita tumpal atas dan bawah + dasar krem */
+  --gh-nebula:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16' viewBox='0 0 48 16'%3E%3Cpath d='M0 0H48L24 16Z' fill='%238a4b17'/%3E%3Cpath d='M12 0H36L24 9Z' fill='%23f3e3c1'/%3E%3C/svg%3E") top left / 48px 16px repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16' viewBox='0 0 48 16'%3E%3Cpath d='M0 16H48L24 0Z' fill='%238a4b17'/%3E%3Cpath d='M12 16H36L24 7Z' fill='%23f3e3c1'/%3E%3C/svg%3E") bottom left / 48px 16px repeat-x,
+    radial-gradient(ellipse 70% 50% at 20% 0%, rgba(201, 165, 106, 0.35), transparent 70%),
+    linear-gradient(180deg, #f3e3c1, #efdcb5);
+
+  /* Pola kawung, diulang */
+  --gh-stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%238a5a2b' stroke-opacity='.17' stroke-width='1.4'%3E%3Cellipse cx='48' cy='24' rx='12' ry='24'/%3E%3Cellipse cx='48' cy='72' rx='12' ry='24'/%3E%3Cellipse cx='24' cy='48' rx='24' ry='12'/%3E%3Cellipse cx='72' cy='48' rx='24' ry='12'/%3E%3C/g%3E%3Cg fill='%238a5a2b' fill-opacity='.13'%3E%3Ccircle cx='48' cy='48' r='4'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='96' cy='0' r='3'/%3E%3Ccircle cx='0' cy='96' r='3'/%3E%3Ccircle cx='96' cy='96' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  --gh-stars-size: 96px 96px;
+
+  /* Medali bulat di pojok (pengganti planet) */
+  --gh-planet: repeating-radial-gradient(circle at 50% 50%, #e6cf9c 0 14px, #dcc088 14px 18px, #e6cf9c 18px 34px);
+  --gh-planet-shadow: 0 0 0 10px rgba(138, 90, 43, 0.14), 0 0 0 24px rgba(138, 90, 43, 0.07);
+}
+
+:root[data-app="gamehub"][data-skin="batik"] h1,
+:root[data-app="gamehub"][data-skin="batik"] h2,
+:root[data-app="gamehub"][data-skin="batik"] h3 {
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+:root[data-app="gamehub"][data-skin="batik"] .gh-brand__mark {
+  border: 2px solid var(--gh-line-strong);
+}

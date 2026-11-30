@@ -1,4 +1,4 @@
-# Pengingat tinjau materi (Fase 5).
+# Pengingat tinjau materi
 # Tiap tanggal 1 pukul 02:00 UTC menjalankan pemeriksa kedaluwarsa. Regulasi yang terakhir diverifikasi melewati
 # siklusnya (UU/PSAK 12 bln, PMK/PP/SE 3 bln, entri kritis 1 bln; lihat docs/PEMELIHARAAN-MATERI.md) atau subbab
 # yang `reviewed`-nya > 6 bulan membuat job:

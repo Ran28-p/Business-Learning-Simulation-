@@ -5,7 +5,7 @@
  *   C. Kode JS tidak boleh memakai behavior:'smooth' literal; pakai ekspresi yang memeriksa reduced-motion.
  *   B. Tiap halaman .html yang memuat CSS ber-animasi/transisi harus terlindung reduced-motion:
  *      salah satu CSS yang dimuat (mis. css/design-system.css) memuat @media (prefers-reduced-motion).
- * RATCHET (jumlah per file CSS tidak boleh naik; baseline: redesign/motion-baseline.json):
+ * RATCHET (jumlah per file CSS tidak boleh naik; baseline: history-dev/motion-baseline.json):
  *   layout  = transisi/keyframes pada properti layout (width/height/top/left/margin/padding/…)
  *   infinite= animation ... infinite (ambient motion; spinner/indikator status dihitung juga)
  *   hover   = aturan :hover di luar @media (hover: hover) (hover lengket di layar sentuh)
@@ -15,7 +15,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from '
 import { join, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const BASE = join(ROOT, 'redesign/motion-baseline.json');
+const BASE = join(ROOT, 'history-dev/motion-baseline.json');
 const SKIP = /(^|\/)(node_modules|vendor|e2e|\.git|test-results|playwright-report)(\/|$)/;
 const LAYOUT = /(?:^|[\s,])(?:width|height|top|left|right|bottom|margin(?:-[a-z]+)?|padding(?:-[a-z]+)?|max-height|min-height|flex(?:-[a-z]+)?|font-size|border-width)(?=[\s,;]|$)/i;
 const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');

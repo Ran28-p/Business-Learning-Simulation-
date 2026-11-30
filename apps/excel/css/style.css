@@ -6,6 +6,8 @@
    ============================================================================ */
 
 :root {
+  --efpg-bg-veil: rgba(247, 244, 237, .48);
+  --efpg-warning-border: #ecd9a0; --efpg-complete-bg: #fdf7e6;
   /* --- Warna --- */
   --efpg-green-900: #0a1330;
   --efpg-green-700: #172a66;
@@ -50,7 +52,7 @@
 html, body {
   margin: 0;
   padding: 0;
-  background: linear-gradient(rgba(247, 244, 237, .48), rgba(247, 244, 237, .48)), url('../assets/bg-excel.jpg') center / cover fixed;
+  background: linear-gradient(var(--efpg-bg-veil), var(--efpg-bg-veil)), url('../assets/bg-excel.jpg') center / cover fixed;
   color: var(--efpg-ink-900);
   font-family: var(--font-ui);
   font-size: 15px;
@@ -294,7 +296,7 @@ input, select { font-family: var(--font-ui); }
   display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border: 1px solid var(--efpg-line); border-radius: var(--radius-md); background: var(--efpg-paper); text-align: left;
 }
 .question-queue__item.is-active { border-color: var(--efpg-green-600); background: var(--efpg-green-50); }
-.question-queue__item.is-complete { border-color: var(--efpg-green-100); background: #fdf7e6; }
+.question-queue__item.is-complete { border-color: var(--efpg-green-100); background: var(--efpg-complete-bg); }
 .question-queue__number {
   width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; background: var(--efpg-green-100); color: var(--efpg-green-700); flex-shrink: 0;
 }
