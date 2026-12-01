@@ -249,11 +249,11 @@ function renderFakturHistory() {
 // (dimuat via <script src="../js/shared/tax-engine.js"> sebelum script.js ini).
 function hitungTER(bruto, ptkpStatus) {
   if (typeof TaxEngine === 'undefined') return { kategori: '-', tarif: 0, pph: 0 };
-  return TaxEngine.hitungTER(bruto, ptkpStatus);
+  return TaxEngine.hitungTER(bruto, ptkpStatus, 2026);
 }
 function hitungProgresif(pkp) {
   if (typeof TaxEngine === 'undefined') return 0;
-  return Math.round(TaxEngine.hitungTarifProgresif(pkp));
+  return Math.round(TaxEngine.hitungTarifProgresif(pkp, 2026));
 }
 
 const BUPOT_OBJECTS = {

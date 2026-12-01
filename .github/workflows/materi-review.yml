@@ -69,7 +69,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: rencana-kerja-ai
-          path: ${{ env.RENCANA }}
+          path: ${{ runner.temp }}/rencana-kerja-ai.md
           retention-days: 90
 
       - name: Buat atau perbarui Issue bulanan

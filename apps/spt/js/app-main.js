@@ -28,9 +28,9 @@
                 const ptkpStatus = this.randomItem(['TK/0', 'K/0', 'K/1']);
                 const bruto = this.roundRibuan(this.randomInt(20000000, 59000000));
 
-                const ptkpValue = TaxEngine.hitungPTKP(ptkpStatus);
+                const ptkpValue = TaxEngine.hitungPTKP(ptkpStatus, 2026);
                 const pkp = Math.max(0, bruto - ptkpValue); // tanpa biaya jabatan, sama seperti asumsi kasus tetap
-                const pphTerutang = TaxEngine.hitungTarifProgresif(pkp);
+                const pphTerutang = TaxEngine.hitungTarifProgresif(pkp, 2026);
 
                 const hartaJenis = this.randomItem(['motor senilai', 'tabungan sebesar', 'laptop kerja senilai']);
                 const harta = this.roundRibuan(this.randomInt(5000000, 30000000));
@@ -63,9 +63,9 @@
                 const ptkpStatus = this.randomItem(['TK/0', 'K/0', 'K/1', 'K/2', 'K/3']);
                 const bruto = this.roundRibuan(this.randomInt(61000000, 300000000));
 
-                const ptkpValue = TaxEngine.hitungPTKP(ptkpStatus);
+                const ptkpValue = TaxEngine.hitungPTKP(ptkpStatus, 2026);
                 const pkp = Math.max(0, bruto - ptkpValue); // asumsi tanpa biaya jabatan, sama seperti kasus tetap
-                const pphTerutang = TaxEngine.hitungTarifProgresif(pkp);
+                const pphTerutang = TaxEngine.hitungTarifProgresif(pkp, 2026);
 
                 // Variasi status pemotongan: ~60% pas (Nihil), ~20% kurang bayar, ~20% lebih bayar
                 const roll = Math.random();
@@ -107,9 +107,9 @@
                 if (isKaryawan) {
                     // PEGAWAI TETAP: PPh 21 = Bruto x Tarif TER Bulanan (PP 58/2023) — TER hanya berlaku untuk ini.
                     const ptkpStatus = this.randomItem(['TK/0', 'TK/1', 'K/0', 'TK/2', 'K/1', 'TK/3', 'K/2', 'K/3']);
-                    const ptkpValue = TaxEngine.hitungPTKP(ptkpStatus);
+                    const ptkpValue = TaxEngine.hitungPTKP(ptkpStatus, 2026);
                     const bruto = this.roundRibuan(this.randomInt(6000000, 60000000));
-                    const hasilTER = TaxEngine.hitungTER(bruto, ptkpStatus);
+                    const hasilTER = TaxEngine.hitungTER(bruto, ptkpStatus, 2026);
                     const jabatan = this.randomItem(['staf', 'admin', 'supervisor', 'manajer', 'customer service']);
 
                     return {
@@ -132,7 +132,7 @@
                 const jenisJasa = this.randomItem(['konsultan pajak', 'notaris', 'tenaga ahli IT', 'arsitek', 'pengacara', 'dokter praktik mandiri']);
                 const bruto = this.roundRibuan(this.randomInt(2000000, 150000000));
                 const dpp = Math.round(bruto * 0.5);
-                const pphTerutang = Math.round(TaxEngine.hitungTarifProgresif(dpp));
+                const pphTerutang = Math.round(TaxEngine.hitungTarifProgresif(dpp, 2026));
 
                 return {
                     id: 'gen-pph21np-' + Date.now(),
@@ -157,7 +157,7 @@
                 const perusahaan = this.randomItem(this.perusahaanPool);
                 const jabatan = this.randomItem(['staf administrasi', 'admin gudang', 'customer service', 'resepsionis']);
                 const ptkpStatus = this.randomItem(['TK/0', 'TK/1', 'K/0', 'K/1']);
-                const ptkpValue = TaxEngine.hitungPTKP(ptkpStatus);
+                const ptkpValue = TaxEngine.hitungPTKP(ptkpStatus, 2026);
                 // Batasi bruto agar penghasilan neto (setelah biaya jabatan) pasti < PTKP,
                 // supaya narasi "PPh 21 tidak dipotong karena di bawah PTKP" selalu benar.
                 const brutoMax = Math.min(ptkpValue - 1000000, 59000000);
@@ -185,9 +185,9 @@
                 const bruto = this.roundRibuan(this.randomInt(65000000, 250000000));
                 const biayaJabatan = Math.min(Math.round(bruto * 0.05), 6000000);
                 const netoPekerjaan = bruto - biayaJabatan;
-                const ptkpValue = TaxEngine.hitungPTKP(ptkpStatus);
+                const ptkpValue = TaxEngine.hitungPTKP(ptkpStatus, 2026);
                 const pkpKasar = Math.max(0, netoPekerjaan - ptkpValue);
-                const pphTerutangKasar = TaxEngine.hitungTarifProgresif(pkpKasar);
+                const pphTerutangKasar = TaxEngine.hitungTarifProgresif(pkpKasar, 2026);
                 const pph21Dipotong = Math.round(pphTerutangKasar / 12) * 12; // asumsi dipotong tepat sepanjang tahun
 
                 const adaDNLainnya = Math.random() < 0.5;

@@ -118,5 +118,15 @@ t(f5({ berkas: 'docs/sumber/x.pdf', hashDokumen: 'XYZ' }).some((m) => /sha256/.t
   t(idxLive.get('PMK 141/2015')?.id === 'PMK 141/PMK.03/2015' && idxLive.get('PMK 101/2016')?.id === 'PMK 101/PMK.010/2016', 'alias penulisan singkat PMK 141/2015 dan PMK 101/2016 terpetakan');
 }
 
+  // Traceability engine: rule set periode dan metadata dasar hukum
+  {
+    const engineSrc = readFileSync(join(ROOT, 'apps/spt/js/shared/tax-engine.js'), 'utf8');
+    t(/const TAX_RULESETS =/.test(engineSrc) && /calculateTax: function/.test(engineSrc), 'engine memiliki rule set periode dan API calculateTax');
+    t(/taxYear == null \? 2026/.test(engineSrc) && /Rule set untuk tahun pajak tersebut belum tersedia/.test(engineSrc), 'engine menolak konteks periode yang tidak didukung');
+    t(/ruleSet: ruleSet\.id/.test(engineSrc) && /legalBasis: ruleSet\.legalBasis/.test(engineSrc), 'hasil engine membawa rule set dan dasar hukum');
+    const swSrc = readFileSync(join(ROOT, 'apps/spt/sw.js'), 'utf8');
+    t(/sim-spt-shell-v39-period-rules/.test(swSrc), 'Service Worker SPT memakai cache baru untuk engine berbasis periode');
+  }
+
 console.log(`\ntest-regulasi: ${ok} lolos, ${bad} gagal`);
 process.exit(bad ? 1 : 0);

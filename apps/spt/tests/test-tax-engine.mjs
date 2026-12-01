@@ -53,6 +53,11 @@ check('PTKP K/3', TaxEngine.hitungPTKP('K/3'), 72000000);
 check('PTKP K/5 (tanggungan di-cap ke 3)', TaxEngine.hitungPTKP('K/5'), 72000000);
 check('PTKP status kosong -> fallback dasar', TaxEngine.hitungPTKP(''), 54000000);
 check('PTKP status tidak dikenal -> fallback dasar', TaxEngine.hitungPTKP('ACAK'), 54000000);
+check('PTKP status tanggungan non-numeric -> fallback dasar', TaxEngine.hitungPTKP('TK/ABC'), 54000000);
+check('PTKP status tanggungan negatif -> fallback dasar', TaxEngine.hitungPTKP('K/-1'), 54000000);
+check('PTKP status kode tidak dikenal -> fallback dasar', TaxEngine.hitungPTKP('XX/3'), 54000000);
+check('PTKP tahun pajak tidak didukung -> null', TaxEngine.hitungPTKP('K/3', 2022), null);
+check('PKP non-numeric -> PPh 0', TaxEngine.hitungTarifProgresif('abc'), 0);
 
 // --- hitungTarifProgresif (Pasal 17 UU HPP: 5/15/25/30/35%, lapisan 60jt/250jt/500jt/5M) ---
 check('PKP 0 -> PPh 0', TaxEngine.hitungTarifProgresif(0), 0);
@@ -116,6 +121,26 @@ check('Setoran PPh Final UMKM tidak mengurangi dasar angsuran PPh 25', TaxEngine
 // --- hitungPPhFinalUMKM (PP 55/2022 — 0,5% x peredaran bruto) ---
 near('PPh Final UMKM 0,5% dari peredaran bruto 500jt', TaxEngine.hitungPPhFinalUMKM(500000000), 2500000);
 check('PPh Final UMKM — peredaran 0 -> PPh 0', TaxEngine.hitungPPhFinalUMKM(0), 0);
+
+// --- Rule set berbasis periode ---
+check('Rule set PPh OP tersedia untuk 2026', TaxEngine.getRuleSet(2026).id, 'pph-op-ter-2026');
+check('Rule set PPh OP tidak tersedia untuk tahun belum didukung', TaxEngine.getRuleSet(2022), null);
+check('Tahun pajak 2023 tidak memiliki TER bulanan', TaxEngine.hitungTER(10000000, 'TK/0', 2023), null);
+
+const calculateTer = TaxEngine.calculateTax({
+  taxType: 'pph21-ter',
+  taxYear: 2026,
+  statusPtkp: 'TK/0',
+  income: 10000000
+});
+check('calculateTax PPh 21 TER mengembalikan tax', calculateTer.tax, 200000);
+check('calculateTax PPh 21 TER mengembalikan rule set', calculateTer.ruleSet, 'pph-op-ter-2026');
+check('calculateTax PPh 21 TER mengembalikan dasar hukum', calculateTer.legalBasis.includes('PP 58/2023'), true);
+
+const missingYear = TaxEngine.calculateTax({ taxType: 'pph21-progressive', income: 100000000 });
+check('calculateTax menolak konteks tanpa tahun pajak', missingYear.errors[0], 'Tahun pajak wajib diisi');
+const unsupportedYear = TaxEngine.calculateTax({ taxType: 'pph21-progressive', taxYear: 2022, income: 100000000 });
+check('calculateTax menolak tahun pajak tidak didukung', unsupportedYear.errors[0], 'Rule set untuk tahun pajak tersebut belum tersedia');
 
 console.log(`\n${pass} lulus, ${fail} gagal`);
 process.exit(fail > 0 ? 1 : 0);

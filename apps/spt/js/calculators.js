@@ -31,8 +31,8 @@
     var ptkp = document.getElementById('ter-ptkp').value;
     var b0 = Number(document.getElementById('ter-bruto0').value) || 0;
     var b1 = Number(document.getElementById('ter-bruto1').value) || 0;
-    var r0 = TaxEngine.hitungTER(b0, ptkp);
-    var r1 = TaxEngine.hitungTER(b1, ptkp);
+    var r0 = TaxEngine.hitungTER(b0, ptkp, 2026);
+    var r1 = TaxEngine.hitungTER(b1, ptkp, 2026);
     var dBruto = b1 - b0, dPph = r1.pph - r0.pph;
     var eff = dBruto !== 0 ? dPph / dBruto : 0;
     var th0 = b0 - r0.pph, th1 = b1 - r1.pph;
@@ -78,8 +78,8 @@
     var thr = Number(document.getElementById('thr-nominal').value) || 0;
     var lain = Number(document.getElementById('thr-lain').value) || 0;
     var brutoNormal = gaji, brutoThr = gaji + thr + lain;
-    var rN = TaxEngine.hitungTER(brutoNormal, ptkp);
-    var rT = TaxEngine.hitungTER(brutoThr, ptkp);
+    var rN = TaxEngine.hitungTER(brutoNormal, ptkp, 2026);
+    var rT = TaxEngine.hitungTER(brutoThr, ptkp, 2026);
     var jumped = rN.layerIndex !== rT.layerIndex;
     var pphAtasThr = rT.pph - rN.pph;
     var effThr = thr > 0 ? pphAtasThr / thr : 0;
@@ -126,12 +126,12 @@
     var ptkp = document.getElementById('bd-ptkp').value;
     var bruto = Number(document.getElementById('bd-bruto').value) || 0;
     var thr = Number(document.getElementById('bd-thr').value) || 0;
-    var rNormal = TaxEngine.hitungTER(bruto, ptkp);
-    var rThr = TaxEngine.hitungTER(bruto + thr, ptkp);
+    var rNormal = TaxEngine.hitungTER(bruto, ptkp, 2026);
+    var rThr = TaxEngine.hitungTER(bruto + thr, ptkp, 2026);
     var pphTerSetahun = rNormal.pph * 11 + rThr.pph;
     var brutoTahun = bruto * 12 + thr;
     var biayaJabatan = Math.min(brutoTahun * 0.05, 6000000);
-    var ptkpVal = TaxEngine.hitungPTKP(ptkp);
+    var ptkpVal = TaxEngine.hitungPTKP(ptkp, 2026);
     var pkp = Math.max(0, brutoTahun - biayaJabatan - ptkpVal);
     var prog = TaxEngine.breakdownProgresif(pkp);
     var selisih = prog.total - pphTerSetahun;

@@ -289,13 +289,13 @@
             document.getElementById('f1770-netoSetelahKompensasi').innerText = fmtRpForm1770(netoSetelahKompensasi);
 
             const ptkpStatus = document.getElementById('f1770-ptkpStatus').value;
-            const ptkpValue = ptkpStatus ? TaxEngine.hitungPTKP(ptkpStatus) : 0;
+            const ptkpValue = ptkpStatus ? TaxEngine.hitungPTKP(ptkpStatus, 2026) : 0;
             document.getElementById('f1770-ptkpValue').innerText = fmtRpForm1770(ptkpValue);
 
             const pkp = Math.max(0, Math.floor((netoSetelahKompensasi - ptkpValue) / 1000) * 1000);
             document.getElementById('f1770-pkp').innerText = fmtRpForm1770(pkp);
 
-            const pphTerutang = TaxEngine.hitungTarifProgresif(pkp);
+            const pphTerutang = TaxEngine.hitungTarifProgresif(pkp, 2026);
             document.getElementById('f1770-pphTerutang').innerText = fmtRpForm1770(pphTerutang);
 
             const angsuranSendiri = cleanNumber(document.getElementById('f1770-angsuranSendiri').value);
@@ -396,9 +396,9 @@
             const kreditPihakLainUser = totalPphPekerjaanUser + totalKreditUsahaUser;
             const jumlahNetoUser = totalNetoPekerjaanUser + netoUsahaUser + netoDNLainnyaUser - zakatUser;
             const netoSetelahKompensasiUser = jumlahNetoUser - kompensasiUser;
-            const ptkpValueUser = ptkpStatusUser ? TaxEngine.hitungPTKP(ptkpStatusUser) : 0;
+            const ptkpValueUser = ptkpStatusUser ? TaxEngine.hitungPTKP(ptkpStatusUser, 2026) : 0;
             const pkpUser = Math.max(0, Math.floor((netoSetelahKompensasiUser - ptkpValueUser) / 1000) * 1000);
-            const pphTerutangUser = TaxEngine.hitungTarifProgresif(pkpUser);
+            const pphTerutangUser = TaxEngine.hitungTarifProgresif(pkpUser, 2026);
             const jumlahKreditUser = kreditPihakLainUser + angsuranSendiriUser;
             const kblbUser = pphTerutangUser - jumlahKreditUser;
             const angsuranPPh25User = hitungAngsuranPPh25(pphTerutangUser, kreditPihakLainUser);
@@ -406,9 +406,9 @@
             const kreditPihakLainCorrect = totalPphPekerjaanCorrect + totalKreditUsahaCorrect;
             const jumlahNetoCorrect = totalNetoPekerjaanCorrect + netoUsahaCorrect + correct.netoDNLainnya - correct.zakat;
             const netoSetelahKompensasiCorrect = jumlahNetoCorrect - correct.kompensasiKerugian;
-            const ptkpValueCorrect = TaxEngine.hitungPTKP(correct.ptkpStatus);
+            const ptkpValueCorrect = TaxEngine.hitungPTKP(correct.ptkpStatus, kasus.taxYear || 2026);
             const pkpCorrect = Math.max(0, Math.floor((netoSetelahKompensasiCorrect - ptkpValueCorrect) / 1000) * 1000);
-            const pphTerutangCorrect = TaxEngine.hitungTarifProgresif(pkpCorrect);
+            const pphTerutangCorrect = TaxEngine.hitungTarifProgresif(pkpCorrect, kasus.taxYear || 2026);
             const jumlahKreditCorrect = kreditPihakLainCorrect + correct.angsuranSendiri;
             const kblbCorrect = pphTerutangCorrect - jumlahKreditCorrect;
             const angsuranPPh25Correct = hitungAngsuranPPh25(pphTerutangCorrect, kreditPihakLainCorrect);

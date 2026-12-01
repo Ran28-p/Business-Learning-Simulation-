@@ -46,13 +46,13 @@
             document.getElementById('f1770ss-neto').innerText = fmtRpForm1770(neto);
 
             const ptkpStatus = document.getElementById('f1770ss-ptkpStatus').value;
-            const ptkpValue = ptkpStatus ? TaxEngine.hitungPTKP(ptkpStatus) : 0;
+            const ptkpValue = ptkpStatus ? TaxEngine.hitungPTKP(ptkpStatus, 2026) : 0;
             document.getElementById('f1770ss-ptkpValue').innerText = fmtRpForm1770(ptkpValue);
 
             const pkp = Math.max(0, Math.floor((neto - ptkpValue) / 1000) * 1000);
             document.getElementById('f1770ss-pkp').innerText = fmtRpForm1770(pkp);
 
-            const pphTerutang = TaxEngine.hitungTarifProgresif(pkp);
+            const pphTerutang = TaxEngine.hitungTarifProgresif(pkp, 2026);
             document.getElementById('f1770ss-pphTerutang').innerText = fmtRpForm1770(pphTerutang);
 
             const pphDipotong = cleanNumber(document.getElementById('f1770ss-pphDipotong').value);
@@ -73,16 +73,16 @@
             const totalUtangUser = cleanNumber(document.getElementById('f1770ss-totalUtang').value);
 
             const netoUser = Math.max(0, brutoUser - biayaJabatanUser);
-            const ptkpValueUser = ptkpStatusUser ? TaxEngine.hitungPTKP(ptkpStatusUser) : 0;
+            const ptkpValueUser = ptkpStatusUser ? TaxEngine.hitungPTKP(ptkpStatusUser, 2026) : 0;
             const pkpUser = Math.max(0, Math.floor((netoUser - ptkpValueUser) / 1000) * 1000);
-            const pphTerutangUser = TaxEngine.hitungTarifProgresif(pkpUser);
+            const pphTerutangUser = TaxEngine.hitungTarifProgresif(pkpUser, 2026);
             const kblbUser = pphTerutangUser - pphDipotongUser;
 
             const correctBiayaJabatan = biayaJabatanOtomatis(correct.bruto);
             const netoCorrect = Math.max(0, correct.bruto - correctBiayaJabatan);
-            const ptkpValueCorrect = TaxEngine.hitungPTKP(correct.ptkpStatus);
+            const ptkpValueCorrect = TaxEngine.hitungPTKP(correct.ptkpStatus, kasus.taxYear || 2026);
             const pkpCorrect = Math.max(0, Math.floor((netoCorrect - ptkpValueCorrect) / 1000) * 1000);
-            const pphTerutangCorrect = TaxEngine.hitungTarifProgresif(pkpCorrect);
+            const pphTerutangCorrect = TaxEngine.hitungTarifProgresif(pkpCorrect, kasus.taxYear || 2026);
             const kblbCorrect = pphTerutangCorrect - correct.pphDipotong;
 
             const checks = [
@@ -359,13 +359,13 @@
             document.getElementById('f1770s-netoSetelahPengurang').innerText = fmtRpForm1770(netoSetelahPengurang);
 
             const ptkpStatus = document.getElementById('f1770s-ptkpStatus').value;
-            const ptkpValue = ptkpStatus ? TaxEngine.hitungPTKP(ptkpStatus) : 0;
+            const ptkpValue = ptkpStatus ? TaxEngine.hitungPTKP(ptkpStatus, 2026) : 0;
             document.getElementById('f1770s-ptkpValue').innerText = fmtRpForm1770(ptkpValue);
 
             const pkp = Math.max(0, Math.floor((netoSetelahPengurang - ptkpValue) / 1000) * 1000);
             document.getElementById('f1770s-pkp').innerText = fmtRpForm1770(pkp);
 
-            const pphTerutang = TaxEngine.hitungTarifProgresif(pkp);
+            const pphTerutang = TaxEngine.hitungTarifProgresif(pkp, 2026);
             document.getElementById('f1770s-pphTerutang').innerText = fmtRpForm1770(pphTerutang);
 
             const kblb = pphTerutang - totalPphPekerjaan;
@@ -430,16 +430,16 @@
 
             const jumlahNetoUser = totalNetoPekerjaanUser + totalDNLainnyaUser + netoLNUser;
             const netoSetelahPengurangUser = jumlahNetoUser - zakatUser;
-            const ptkpValueUser = ptkpStatusUser ? TaxEngine.hitungPTKP(ptkpStatusUser) : 0;
+            const ptkpValueUser = ptkpStatusUser ? TaxEngine.hitungPTKP(ptkpStatusUser, 2026) : 0;
             const pkpUser = Math.max(0, Math.floor((netoSetelahPengurangUser - ptkpValueUser) / 1000) * 1000);
-            const pphTerutangUser = TaxEngine.hitungTarifProgresif(pkpUser);
+            const pphTerutangUser = TaxEngine.hitungTarifProgresif(pkpUser, 2026);
             const kblbUser = pphTerutangUser - totalPphPekerjaanUser;
 
             const jumlahNetoCorrect = totalNetoPekerjaanCorrect + totalDNLainnyaCorrect + correct.netoLN;
             const netoSetelahPengurangCorrect = jumlahNetoCorrect - correct.zakat;
-            const ptkpValueCorrect = TaxEngine.hitungPTKP(correct.ptkpStatus);
+            const ptkpValueCorrect = TaxEngine.hitungPTKP(correct.ptkpStatus, kasus.taxYear || 2026);
             const pkpCorrect = Math.max(0, Math.floor((netoSetelahPengurangCorrect - ptkpValueCorrect) / 1000) * 1000);
-            const pphTerutangCorrect = TaxEngine.hitungTarifProgresif(pkpCorrect);
+            const pphTerutangCorrect = TaxEngine.hitungTarifProgresif(pkpCorrect, kasus.taxYear || 2026);
             const kblbCorrect = pphTerutangCorrect - totalPphPekerjaanCorrect;
 
             const checks = [

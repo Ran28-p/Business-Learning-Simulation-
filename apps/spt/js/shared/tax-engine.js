@@ -14,25 +14,82 @@
         // ==========================================
         // ENGINE: TAX CALCULATOR (UU HPP / KUP)
         // ==========================================
+        function normalizeAmount(value) {
+            const amount = Number(value);
+            return Number.isFinite(amount) ? Math.max(0, amount) : 0;
+        }
+
+        const TAX_RULESETS = {
+            2023: {
+                id: 'pph-op-2023',
+                effectiveFrom: '2023-01-01',
+                taxPeriodFrom: 2023,
+                taxPeriodTo: 2023,
+                legalBasis: ['UU 7/2021', 'PMK 101/PMK.010/2016'],
+                verification: 'sumber-sekunder',
+                ptkp: { base: 54000000, married: 4500000, dependent: 4500000 }
+            },
+            2024: {
+                id: 'pph-op-ter-2024',
+                effectiveFrom: '2024-01-01',
+                taxPeriodFrom: 2024,
+                taxPeriodTo: null,
+                legalBasis: ['UU 7/2021', 'PP 58/2023', 'PMK 168/2023', 'SE-02/PJ/2024', 'PMK 101/PMK.010/2016'],
+                verification: 'sumber-sekunder',
+                ptkp: { base: 54000000, married: 4500000, dependent: 4500000 }
+            },
+            2025: {
+                id: 'pph-op-ter-2025',
+                effectiveFrom: '2024-01-01',
+                taxPeriodFrom: 2024,
+                taxPeriodTo: null,
+                legalBasis: ['UU 7/2021', 'PP 58/2023', 'PMK 168/2023', 'SE-02/PJ/2024', 'PMK 101/PMK.010/2016'],
+                verification: 'sumber-sekunder',
+                ptkp: { base: 54000000, married: 4500000, dependent: 4500000 }
+            },
+            2026: {
+                id: 'pph-op-ter-2026',
+                effectiveFrom: '2024-01-01',
+                taxPeriodFrom: 2024,
+                taxPeriodTo: null,
+                legalBasis: ['UU 7/2021', 'PP 58/2023', 'PMK 168/2023', 'SE-02/PJ/2024', 'PMK 101/PMK.010/2016'],
+                verification: 'sumber-sekunder',
+                ptkp: { base: 54000000, married: 4500000, dependent: 4500000 }
+            }
+        };
+
         const TaxEngine = {
-            hitungPTKP: function(status) {
-                const base = 54000000;
-                const tanggungan_rate = 4500000;
+            TAX_RULESETS: TAX_RULESETS,
+
+            getRuleSet: function(taxYear) {
+                const year = Number(taxYear);
+                return TAX_RULESETS[year] || null;
+            },
+
+            hitungPTKP: function(status, taxYear) {
+                const ruleSet = this.getRuleSet(taxYear == null ? 2026 : taxYear);
+                if (!ruleSet) return null;
+                const base = ruleSet ? ruleSet.ptkp.base : 54000000;
+                const tanggungan_rate = ruleSet ? ruleSet.ptkp.dependent : 4500000;
                 if (!status) return base; // FIX: jaga-jaga status kosong/null sekarang engine ini benar-benar dipanggil
-                const parts = status.toUpperCase().split('/'); 
-                if(parts.length !== 2) return base;
+                const parts = String(status).toUpperCase().split('/');
+                if (parts.length !== 2 || !['TK', 'K'].includes(parts[0]) || !/^\d+$/.test(parts[1])) return base;
                 
                 let total = base;
-                if(parts[0] === 'K') total += 4500000; 
+                if(parts[0] === 'K') total += (ruleSet ? ruleSet.ptkp.married : 4500000);
                 
-                let tanggungan = parseInt(parts[1]);
-                if(tanggungan > 3) tanggungan = 3; 
-                total += (tanggungan * tanggungan_rate);
+                let tanggungan = Number(parts[1]);
+                if (!Number.isInteger(tanggungan) || tanggungan < 0) tanggungan = 0;
+                if (tanggungan > 3) tanggungan = 3;
+                total += tanggungan * tanggungan_rate;
                 
                 return total;
             },
 
-            hitungTarifProgresif: function(pkp) {
+            hitungTarifProgresif: function(pkp, taxYear) {
+                const ruleSet = this.getRuleSet(taxYear == null ? 2026 : taxYear);
+                if (!ruleSet) return 0;
+                pkp = normalizeAmount(pkp);
                 if (pkp <= 0) return 0;
                 let pajak = 0;
                 
@@ -207,8 +264,12 @@
 
             // Hitung PPh 21 bulanan (Masa Jan-Nov) pakai skema TER — PP 58/2023 & PMK 168/2023.
             // Bukan untuk Masa Pajak Terakhir (Desember), yang tetap pakai tarif progresif Pasal 17.
-            hitungTER: function(brutoBulanan, ptkpStatus) {
-                const ptkpValue = this.hitungPTKP(ptkpStatus);
+            hitungTER: function(brutoBulanan, ptkpStatus, taxYear) {
+                const year = taxYear == null ? 2026 : Number(taxYear);
+                const ruleSet = this.getRuleSet(year);
+                if (!ruleSet || year < 2024) return null;
+                brutoBulanan = normalizeAmount(brutoBulanan);
+                const ptkpValue = this.hitungPTKP(ptkpStatus, year);
                 const kategori = this.hitungKategoriTER(ptkpValue);
                 const table = this.TER_TABLE[kategori];
                 let prevMax = 0;
@@ -221,7 +282,10 @@
                             layerIndex: i,
                             layerMin: prevMax + (i === 0 ? 0 : 1),
                             layerMax: row.max === Infinity ? null : row.max,
-                            ptkpValue: ptkpValue
+                            ptkpValue: ptkpValue,
+                            ruleSet: ruleSet.id,
+                            effectiveFrom: ruleSet.effectiveFrom,
+                            legalBasis: ruleSet.legalBasis
                         };
                     }
                     prevMax = row.max;
@@ -230,7 +294,10 @@
                 return {
                     kategori: kategori, tarif: last.rate,
                     pph: Math.round(brutoBulanan * last.rate),
-                    layerIndex: table.length - 1, layerMin: prevMax, layerMax: null, ptkpValue: ptkpValue
+                    layerIndex: table.length - 1, layerMin: prevMax, layerMax: null, ptkpValue: ptkpValue,
+                    ruleSet: ruleSet.id,
+                    effectiveFrom: ruleSet.effectiveFrom,
+                    legalBasis: ruleSet.legalBasis
                 };
             },
             fmt: function(n) {
@@ -261,7 +328,7 @@
                 return { rows: rows, total: total };
             },
             tetanggaLapisanTER: function(ptkpStatus, bruto, radius) {
-                const ptkpValue = this.hitungPTKP(ptkpStatus);
+                const ptkpValue = this.hitungPTKP(ptkpStatus, 2026);
                 const kategori = this.hitungKategoriTER(ptkpValue);
                 const table = this.TER_TABLE[kategori];
                 let idx = table.length - 1;
@@ -285,14 +352,28 @@
             // dengan peredaran bruto setahun <= Rp50 miliar. Tarif normal 2026 = 22% (UU HPP,
             // tidak berubah dari 2022). Fasilitas: diskon 50% dari tarif normal untuk bagian PKP
             // yang proporsional terhadap Rp4,8 miliar pertama dari peredaran bruto.
-            hitungPPhBadan: function(peredaranBruto, pkp) {
+            hitungPPhBadan: function(peredaranBruto, pkp, taxYear) {
+                const year = taxYear == null ? 2026 : Number(taxYear);
+                const ruleSet = this.getRuleSet(year);
+                if (!ruleSet) return null;
+                peredaranBruto = normalizeAmount(peredaranBruto);
+                pkp = normalizeAmount(pkp);
                 const TARIF_NORMAL = 0.22;
                 const BATAS_FASILITAS = 4800000000;
                 const BATAS_MAX_31E = 50000000000;
                 let pkpFasilitas, pkpNonFasilitas, dapatFasilitas;
 
                 if (pkp <= 0) {
-                    return { pkpFasilitas: 0, pkpNonFasilitas: 0, pphTerutang: 0, dapatFasilitas: peredaranBruto <= BATAS_MAX_31E, fasilitasPenuh: true };
+                    return {
+                        pkpFasilitas: 0,
+                        pkpNonFasilitas: 0,
+                        pphTerutang: 0,
+                        dapatFasilitas: peredaranBruto <= BATAS_MAX_31E,
+                        fasilitasPenuh: true,
+                        ruleSet: 'pph-badan-' + year,
+                        effectiveFrom: '2022-01-01',
+                        legalBasis: ['UU 7/2021']
+                    };
                 }
 
                 if (peredaranBruto <= BATAS_FASILITAS) {
@@ -315,7 +396,10 @@
                     pkpNonFasilitas: pkpNonFasilitas,
                     pphTerutang: pphTerutang,
                     dapatFasilitas: dapatFasilitas,
-                    fasilitasPenuh: dapatFasilitas && pkpNonFasilitas === 0
+                    fasilitasPenuh: dapatFasilitas && pkpNonFasilitas === 0,
+                    ruleSet: 'pph-badan-' + year,
+                    effectiveFrom: '2022-01-01',
+                    legalBasis: ['UU 7/2021']
                 };
             },
 
@@ -336,8 +420,45 @@
             // lewat ketentuan peralihan s.d. akhir Tahun Pajak 2026. Fungsi ini hanya menghitung
             // 0,5% x peredaran; pengurang Rp500 juta (khusus WP OP) dan kelayakan subjek
             // ditangani pemanggil.
-            hitungPPhFinalUMKM: function(peredaranBruto) {
-                return peredaranBruto * 0.005;
+            hitungPPhFinalUMKM: function(peredaranBruto, taxYear) {
+                const year = taxYear == null ? 2026 : Number(taxYear);
+                if (!this.getRuleSet(year)) return 0;
+                return normalizeAmount(peredaranBruto) * 0.005;
+            },
+
+            calculateTax: function(context) {
+                context = context || {};
+                if (!context.taxType) return { tax: null, errors: ['Jenis pajak wajib diisi'] };
+                if (context.taxYear == null) return { tax: null, errors: ['Tahun pajak wajib diisi'] };
+
+                const year = Number(context.taxYear);
+                const ruleSet = this.getRuleSet(year);
+                if (!ruleSet) return { tax: null, errors: ['Rule set untuk tahun pajak tersebut belum tersedia'] };
+
+                if (context.taxType === 'pph21-ter') {
+                    if (year < 2024) return { tax: null, errors: ['Rule set PPh 21 TER belum tersedia untuk tahun pajak tersebut'] };
+                    const result = this.hitungTER(Number(context.income) || 0, context.statusPtkp, year);
+                    return { tax: result ? result.pph : null, ruleSet: ruleSet.id, legalBasis: ruleSet.legalBasis, effectiveFrom: ruleSet.effectiveFrom, warnings: [] };
+                }
+                if (context.taxType === 'pph21-progressive') {
+                    const tax = this.hitungTarifProgresif(Number(context.income) || 0, year);
+                    return { tax: tax, ruleSet: ruleSet.id, legalBasis: ruleSet.legalBasis, effectiveFrom: ruleSet.effectiveFrom, warnings: [] };
+                }
+                if (context.taxType === 'pph-badan') {
+                    const result = this.hitungPPhBadan(Number(context.revenue) || 0, Number(context.income) || 0, year);
+                    return { tax: result ? result.pphTerutang : null, ruleSet: result ? result.ruleSet : null, legalBasis: result ? result.legalBasis : [], effectiveFrom: result ? result.effectiveFrom : null, warnings: [] };
+                }
+                if (context.taxType === 'pph-final-umkm') {
+                    const tax = this.hitungPPhFinalUMKM(Number(context.revenue) || 0, year);
+                    return {
+                        tax: tax,
+                        ruleSet: year >= 2026 ? 'pph-final-umkm-2026' : 'pph-final-umkm-2022',
+                        legalBasis: year >= 2026 ? ['PP 55/2022', 'PP 20/2026'] : ['PP 55/2022'],
+                        effectiveFrom: year >= 2026 ? '2026-04-22' : '2022-01-01',
+                        warnings: []
+                    };
+                }
+                return { tax: null, errors: ['Jenis pajak tidak didukung'] };
             }
         };
         // Expose for calculators.js and other modules

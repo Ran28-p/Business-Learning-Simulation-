@@ -22,6 +22,11 @@
         const Form1770Cases = [
             {
                 id: 'f1770-1',
+                taxYear: 2026,
+                periodPajak: '2026',
+                ruleSet: 'pph-op-ter-2026',
+                legalBasis: ['UU 7/2021', 'PP 58/2023', 'PMK 168/2023'],
+                status: 'needs-review',
                 title: 'Herman Wijaya — Toko Bangunan "Sumber Rejeki"',
                 difficulty: 'Sedang',
                 narrative: `Herman Wijaya (status PTKP TK/0, belum menikah, tidak ada tanggungan) adalah pemilik Toko Bangunan "Sumber Rejeki" di Surabaya, yang menyelenggarakan pembukuan. Selama tahun pajak berjalan:
@@ -316,6 +321,11 @@ HARTA & UTANG (Lampiran IV):
         const Form1770SSCases = [
             {
                 id: 'f1770ss-1',
+                taxYear: 2026,
+                periodPajak: '2026',
+                ruleSet: 'pph-op-ter-2026',
+                legalBasis: ['UU 7/2021', 'PP 58/2023', 'PMK 168/2023'],
+                status: 'needs-review',
                 title: 'Budi — Karyawan Single (TK/0)',
                 difficulty: 'Mudah',
                 narrative: 'Budi bekerja sebagai staf di PT Nusantara. Selama tahun pajak berjalan, total penghasilan bruto Budi (sesuai Bukti Potong 1721-A1) adalah Rp 50.000.000. Budi belum menikah (TK/0). Perusahaan tidak memotong PPh 21 karena penghasilan neto Budi masih di bawah PTKP. Budi memiliki sepeda motor senilai Rp 15.000.000 dan tidak memiliki utang.',
@@ -346,6 +356,11 @@ HARTA & UTANG (Lampiran IV):
         const Form1770SCases = [
             {
                 id: 'f1770s-1',
+                taxYear: 2026,
+                periodPajak: '2026',
+                ruleSet: 'pph-op-ter-2026',
+                legalBasis: ['UU 7/2021', 'PP 58/2023', 'PMK 168/2023'],
+                status: 'needs-review',
                 title: 'Andi — Manajer (K/1)',
                 difficulty: 'Sedang',
                 narrative: 'Andi adalah manajer di PT Abadi. Gaji bruto setahun Rp 120.000.000. Bukti Potong 1721-A1 menunjukkan penghasilan neto Rp 114.000.000 dengan PPh 21 telah dipotong perusahaan sebesar Rp 2.550.000. Andi sudah menikah dan memiliki 1 anak (K/1). Tidak ada penghasilan DN lainnya maupun penghasilan final. Andi memiliki tabungan Rp 30.000.000 dan tidak memiliki utang. Susunan keluarga: Andi, istri, dan 1 anak.',
@@ -414,6 +429,11 @@ HARTA & UTANG (Lampiran IV):
         const Form1771Cases = [
             {
                 id: 'f1771-1',
+                taxYear: 2026,
+                periodPajak: '2026',
+                ruleSet: 'pph-badan-2026',
+                legalBasis: ['UU 7/2021'],
+                status: 'needs-review',
                 title: 'PT Karya Abadi Sentosa — Percetakan',
                 narrative: `PT Karya Abadi Sentosa adalah perusahaan percetakan di Semarang yang menyelenggarakan pembukuan (skema normal, bukan UMKM Final). Selama tahun pajak berjalan:
 

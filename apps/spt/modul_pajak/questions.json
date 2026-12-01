@@ -3,6 +3,10 @@
     {
       "key": "pph",
       "title": "PPh (Pajak Penghasilan)",
+      "taxYear": 2026,
+      "ruleSet": "pph-op-ter-2026",
+      "legalBasis": ["UU 7/2021", "PP 58/2023", "PMK 168/2023"],
+      "status": "needs-review",
       "summary": "Pajak atas penghasilan orang pribadi dan badan; meliputi PPh Pasal 21, 23, 25, 29, serta tarif progresif untuk wajib pajak orang pribadi. Tarif PPh OP progresif 5 lapis sesuai UU HPP; tarif umum PPh Badan 22%. PPh Final UMKM 0,5% dari peredaran bruto hanya untuk subjek yang memenuhi syarat menurut PP 55/2022 sebagaimana diubah PP 20/2026; ketentuan subjek, masa penggunaan, dan batas Rp500 juta khusus OP berbeda.",
       "questions": [
         {

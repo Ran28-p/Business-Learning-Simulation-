@@ -284,7 +284,7 @@
             if (isUmkm) {
                 // ---- SKEMA UMKM FINAL (PP 55/2022) — tidak ada rekonsiliasi fiskal sama sekali ----
                 const peredaranUsahaUmkm = cleanNumber(document.getElementById('f1771-umkmPeredaranUsaha').value);
-                const pphFinalUmkm = TaxEngine.hitungPPhFinalUMKM(peredaranUsahaUmkm);
+                const pphFinalUmkm = TaxEngine.hitungPPhFinalUMKM(peredaranUsahaUmkm, 2026);
                 document.getElementById('f1771-umkmPphFinal').innerText = fmtRpForm1770(pphFinalUmkm);
                 document.getElementById('f1771-umkmPeredaranUsaha-2').innerText = fmtRpForm1770(peredaranUsahaUmkm);
                 document.getElementById('f1771-umkmPphFinal-2').innerText = fmtRpForm1770(pphFinalUmkm);
@@ -325,7 +325,7 @@
                 const pkp = Math.max(0, Math.floor((netoFiskal - kompensasiKerugian) / 1000) * 1000);
                 document.getElementById('f1771-pkp').innerText = fmtRpForm1770(pkp);
 
-                const hasilBadan = TaxEngine.hitungPPhBadan(peredaranUsaha, pkp);
+                const hasilBadan = TaxEngine.hitungPPhBadan(peredaranUsaha, pkp, 2026);
                 let statusTeks;
                 if (peredaranUsaha <= 0) {
                     statusTeks = 'Isi Peredaran Usaha dulu di Lampiran I.';
@@ -345,7 +345,7 @@
                 const dasarAngsuran = Math.max(0, netoFiskal - penghasilanTidakTeratur);
                 document.getElementById('f1771-angsuranDasar').innerText = fmtRpForm1770(dasarAngsuran);
 
-                const hasilAngsuran = TaxEngine.hitungPPhBadan(peredaranUsaha, Math.floor(dasarAngsuran / 1000) * 1000);
+                const hasilAngsuran = TaxEngine.hitungPPhBadan(peredaranUsaha, Math.floor(dasarAngsuran / 1000) * 1000, 2026);
                 document.getElementById('f1771-angsuranPPhDihitung').innerText = fmtRpForm1770(hasilAngsuran.pphTerutang);
 
                 // 14.e: kredit pajak selain PPh 25 dan setoran PPh Final UMKM.
@@ -413,10 +413,10 @@
 
             if (isUmkm) {
                 const userPeredaranUmkm = cleanNumber(document.getElementById('f1771-umkmPeredaranUsaha').value);
-                const pphFinalUmkmUser = TaxEngine.hitungPPhFinalUMKM(userPeredaranUmkm);
+                const pphFinalUmkmUser = TaxEngine.hitungPPhFinalUMKM(userPeredaranUmkm, 2026);
                 const kblbUser = pphFinalUmkmUser - totalKreditPajak;
 
-                const pphFinalUmkmCorrect = TaxEngine.hitungPPhFinalUMKM(correct.peredaranUsaha);
+                const pphFinalUmkmCorrect = TaxEngine.hitungPPhFinalUMKM(correct.peredaranUsaha, kasus.taxYear || 2026);
                 const kblbCorrect = pphFinalUmkmCorrect - correctTotalKreditPajak;
 
                 checks = [
@@ -460,20 +460,20 @@
                 const jumlahNetoKomersialUser = (userVals.peredaranUsaha - totalHppRincian - totalBiayaRincian) + netoLuarUsahaUser + userVals.penghasilanLN;
                 const netoFiskalUser = jumlahNetoKomersialUser + totalKoreksiPositif - totalKoreksiNegatif;
                 const pkpUser = Math.max(0, Math.floor((netoFiskalUser - userVals.kompensasiKerugian) / 1000) * 1000);
-                const hasilBadanUser = TaxEngine.hitungPPhBadan(userVals.peredaranUsaha, pkpUser);
+                const hasilBadanUser = TaxEngine.hitungPPhBadan(userVals.peredaranUsaha, pkpUser, 2026);
                 const kblbUser = hasilBadanUser.pphTerutang - totalKreditPajak;
                 const dasarAngsuranUser = Math.max(0, netoFiskalUser - userVals.penghasilanTidakTeratur);
-                const hasilAngsuranUser = TaxEngine.hitungPPhBadan(userVals.peredaranUsaha, Math.floor(dasarAngsuranUser / 1000) * 1000);
+                const hasilAngsuranUser = TaxEngine.hitungPPhBadan(userVals.peredaranUsaha, Math.floor(dasarAngsuranUser / 1000) * 1000, 2026);
                 const angsuranBulananUser = Math.floor(Math.max(0, hasilAngsuranUser.pphTerutang - userKreditDalamNegeri) / 12 / 1000) * 1000;
 
                 const netoLuarUsahaCorrect = (correct.luarUsahaBruto || 0) - (correct.biayaLuarUsaha || 0);
                 const jumlahNetoKomersialCorrect = (correct.peredaranUsaha - correct.hpp - correct.biayaUsaha) + netoLuarUsahaCorrect + (correct.penghasilanNetoLuarNegeri || 0);
                 const netoFiskalCorrect = jumlahNetoKomersialCorrect + correctTotalKoreksiPositif - correctTotalKoreksiNegatif;
                 const pkpCorrect = Math.max(0, Math.floor((netoFiskalCorrect - correct.kompensasiKerugian) / 1000) * 1000);
-                const hasilBadanCorrect = TaxEngine.hitungPPhBadan(correct.peredaranUsaha, pkpCorrect);
+                const hasilBadanCorrect = TaxEngine.hitungPPhBadan(correct.peredaranUsaha, pkpCorrect, kasus.taxYear || 2026);
                 const kblbCorrect = hasilBadanCorrect.pphTerutang - correctTotalKreditPajak;
                 const dasarAngsuranCorrect = Math.max(0, netoFiskalCorrect - (correct.penghasilanTidakTeratur || 0));
-                const hasilAngsuranCorrect = TaxEngine.hitungPPhBadan(correct.peredaranUsaha, Math.floor(dasarAngsuranCorrect / 1000) * 1000);
+                const hasilAngsuranCorrect = TaxEngine.hitungPPhBadan(correct.peredaranUsaha, Math.floor(dasarAngsuranCorrect / 1000) * 1000, kasus.taxYear || 2026);
                 const angsuranBulananCorrect = Math.floor(Math.max(0, hasilAngsuranCorrect.pphTerutang - correctKreditDalamNegeri) / 12 / 1000) * 1000;
 
                 checks = [

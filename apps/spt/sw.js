@@ -17,7 +17,7 @@
 //   v11 — tambah semua halaman entri sub-modul ke precache install supaya app benar-benar
 //         bisa dibuka offline sejak pertama kali install, bukan baru ter-cache setelah
 //         user pernah online membuka modul tersebut satu kali
-const CACHE_NAME = 'sim-spt-shell-v38-gamelan'; // bumped: shared Gamelan background music
+const CACHE_NAME = 'sim-spt-shell-v39-period-rules'; // bumped: period-aware tax rules
 
 // File dari domain sendiri — wajib berhasil di-cache saat install.
 const APP_SHELL_LOCAL = [
