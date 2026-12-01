@@ -1,7 +1,7 @@
 {
   "ci": {
     "collect": {
-      "startServerCommand": "E2E_PORT=4180 node e2e/serve.mjs",
+      "startServerCommand": "node e2e/lighthouse-server.mjs",
       "startServerReadyPattern": "E2E server",
       "startServerReadyTimeout": 20000,
       "url": [
