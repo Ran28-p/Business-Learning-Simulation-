@@ -3,7 +3,7 @@
  * Connects DOM events to business / accounting logic.
  */
 
-import { showPage, renderTransactionList, renderCurrentTransactionList, renderAdjustmentData, renderCurrentAdjustmentData, renderLedgersPage, renderEvaluasiPage, reinitEngineForLevel } from './pages.js';
+import { showPage, deferInactivePages, renderTransactionList, renderCurrentTransactionList, renderAdjustmentData, renderCurrentAdjustmentData, renderLedgersPage, renderEvaluasiPage, reinitEngineForLevel } from './pages.js';
 import {
   addJournalRow,
   resetJournal,
@@ -422,9 +422,34 @@ function makeOnboardingAccessible() {
   }
 }
 
-function runOnboarding() {
+async function ensureIntroJs() {
+  if (typeof introJs !== 'undefined') return true;
+  if (!document.querySelector('link[data-lazy-introjs]')) {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = '../../vendor/introjs/introjs.min.css';
+    css.dataset.lazyIntrojs = 'true';
+    document.head.appendChild(css);
+  }
+  await new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = '../../vendor/introjs/intro.min.js';
+    script.onload = resolve;
+    script.onerror = () => reject(new Error('Gagal memuat panduan onboarding.'));
+    document.head.appendChild(script);
+  });
+  return typeof introJs !== 'undefined';
+}
+
+async function runOnboarding() {
   if (hasCompletedOnboarding()) return;
-  if (typeof introJs === 'undefined') return;
+  let ready = false;
+  try {
+    ready = await ensureIntroJs();
+  } catch {
+    return;
+  }
+  if (!ready) return;
 
   setTimeout(() => {
     introJs()
@@ -796,7 +821,12 @@ export function initUI(opts = {}) {
 
   bindUIEvents();
   _bindAutosaveListeners();
-  runOnboarding();
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(() => runOnboarding(), { timeout: 3000 });
+  } else {
+    window.setTimeout(runOnboarding, 3000);
+  }
+  deferInactivePages();
 
   // Always leave a fresh snapshot behind so a reload right after boot
   // (before the student does anything) still has something sane to load.

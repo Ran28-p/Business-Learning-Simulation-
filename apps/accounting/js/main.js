@@ -26,8 +26,16 @@ function bootstrap() {
   initTaxModule();
 }
 
+function scheduleBootstrap() {
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(bootstrap, { timeout: 1200 });
+  } else {
+    window.setTimeout(bootstrap, 300);
+  }
+}
+
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', bootstrap);
+  document.addEventListener('DOMContentLoaded', scheduleBootstrap, { once: true });
 } else {
-  bootstrap();
+  scheduleBootstrap();
 }

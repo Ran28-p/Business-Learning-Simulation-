@@ -4,7 +4,7 @@
 // lain yang diminta (css/js/data) — jadi tidak perlu daftar file manual yang
 // gampang basi tiap kali ada file baru ditambahkan.
 
-const CACHE_NAME = 'sim-accounting-shell-v26-gamelan'; // bumped: shared Gamelan background music
+const CACHE_NAME = 'sim-accounting-shell-v27-lazy-intro'; // bumped: lazy-load onboarding assets
 
 const APP_SHELL_LOCAL = [
     './',
@@ -15,8 +15,6 @@ const APP_SHELL_LOCAL = [
     '../../vendor/fonts/inter-latin.woff2',
     '../../vendor/fonts/jetbrains-mono-latin-ext.woff2',
     '../../vendor/fonts/jetbrains-mono-latin.woff2',
-    '../../vendor/introjs/intro.min.js',
-    '../../vendor/introjs/introjs.min.css',
     './js/main.js',
     './data/knowledge-accounting.js',
     '../../js/shared/bls-dialog.js',

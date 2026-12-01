@@ -12,17 +12,14 @@
 
     <!-- Styles -->
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="../../css/knowledge-base.css">
     <link rel="stylesheet" href="../../css/responsive-foundation.css">
 
     <!-- Locally vendored library for the optional onboarding tour. canvas-confetti
          sebelumnya dimuat di sini juga tapi TIDAK PERNAH dipanggil di manapun di kodebase
          (grep -r "confetti" js/ nihil) — dihapus, bukan sekadar dioptimalkan, karena itu
          request jaringan + parse JS yang murni sia-sia di setiap load halaman. -->
-    <link rel="stylesheet" href="../../vendor/introjs/introjs.min.css">
     <link rel="stylesheet" href="../../css/design-system.css">
     <link rel="stylesheet" href="../../css/ds-modules.css">
-    <script src="../../vendor/introjs/intro.min.js" defer></script>
 
     <!-- PDF engine: loads html2pdf from local vendor first (offline-safe),
          falls back to CDN only if the local file is missing. See js/shared/pdf-export.js -->

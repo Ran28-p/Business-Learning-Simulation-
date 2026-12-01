@@ -27,11 +27,26 @@ const BELUM_JURNAL_MSG =
   'Belum ada data untuk ditampilkan. Kerjakan <b>Jurnal Umum</b> lalu klik <b>Check & Submit Jurnal</b> terlebih dahulu ' +
   '— atau gunakan <b>⚡ Auto-Post</b> di halaman Buku Besar untuk melihat contoh jawaban.';
 
+const inactivePageCache = new Map();
+
+export function deferInactivePages() {
+  document.querySelectorAll('.page-view').forEach((page) => {
+    if (page.classList.contains('active') || inactivePageCache.has(page.id)) return;
+    inactivePageCache.set(page.id, page);
+    page.remove();
+  });
+}
+
 export function showPage(pageId) {
   document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
   document.querySelectorAll('.sidebar-menu a').forEach(el => el.classList.remove('active'));
 
-  const target = document.getElementById(pageId);
+  let target = document.getElementById(pageId);
+  if (!target && inactivePageCache.has(pageId)) {
+    target = inactivePageCache.get(pageId);
+    document.querySelector('.content-body')?.appendChild(target);
+    inactivePageCache.delete(pageId);
+  }
   if (target) target.classList.add('active');
 
   const activeNav = Array.from(document.querySelectorAll('.sidebar-menu a')).find(
