@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { extractRefs, normalize, validateRegistry, buildIndex, ageMonths, ymToMonths, siklusBulan, jenisRegulasi, tautanSumber, buatLaporanMarkdown } from '../scripts/lib/regulasi.mjs';
+import { extractRefs, normalize, validateRegistry, buildIndex, ageMonths, ymToMonths, siklusBulan, jenisRegulasi, tautanSumber, buatLaporanMarkdown, judulIssueBulanan } from '../scripts/lib/regulasi.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 let ok = 0, bad = 0; const t = (c, l) => { if (c) ok++; else { bad++; console.log('  ✗ GAGAL: ' + l); } };
@@ -75,9 +75,12 @@ t(lnk('PP 58/2023').includes('https://peraturan.bpk.go.id/'), 'PP/UU diarahkan k
 const dueContoh = [{ e: { id: 'PMK 168/2023', judul: 'Pelaksanaan PP 58/2023', status: 'berlaku', verifikasi: 'sumber-sekunder', terakhirDicek: '2026-10', topik: ['SPT', 'Excel'], catatan: 'cek TER' }, umur: 2, siklus: 1 }];
 const md = buatLaporanMarkdown(dueContoh, ['KNOWLEDGE_CONTENT_SPT: 2 subbab (a, b)'], NOW_DAFTAR);
 t(/^# Tinjau materi — 1 regulasi jatuh tempo \(2026-11\)/.test(md) && md.includes('- [ ] **PMK 168/2023**') && md.includes('siklus 1 bulan') && md.includes('KNOWLEDGE_CONTENT_SPT') && md.includes('## Cara menutup') && md.includes('/evaluasi)'), 'laporan Markdown: judul, daftar centang, tautan, subbab, cara menutup');
+t(!md.includes('ditutup otomatis saat') && md.includes('TIDAK ditutup otomatis'), 'laporan: Issue tidak ditutup otomatis');
+t(judulIssueBulanan(new Date(Date.UTC(2026, 11, 2))) === 'Pembaruan Regulasi Pajak — 2026-12', 'judul Issue bulanan konsisten');
+t(buatLaporanMarkdown([], [], NOW_DAFTAR).includes('Tidak ada regulasi jatuh tempo bulan ini'), 'laporan tetap dibuat saat tidak ada yang jatuh tempo');
 const dir = mkdtempSync(join(tmpdir(), 'lap-')), f1 = join(dir, 'a.md'), f2 = join(dir, 'b.md');
 const rm1 = run('--now', '2027-01', '--fail-on-stale', '--markdown', f1); t(rm1.status === 1 && existsSync(f1) && /PP 20\/2026/.test(readFileSync(f1, 'utf8')), '--markdown menulis berkas saat ada yang jatuh tempo');
-const rm2 = run('--now', '2026-11', '--fail-on-stale', '--markdown', f2); t(rm2.status === 0 && !existsSync(f2), '--markdown tidak menulis berkas bila tidak ada yang jatuh tempo (job tak membuat Issue)');
+const rm2 = run('--now', '2026-11', '--fail-on-stale', '--markdown', f2); t(rm2.status === 0 && existsSync(f2) && /Tidak ada regulasi jatuh tempo bulan ini/.test(readFileSync(f2, 'utf8')), '--markdown tetap menulis berkas saat tidak ada yang jatuh tempo (Issue bulanan selalu dibuat)');
 
 // dipantau: entri sengaja tanpa rujukan tidak memicu peringatan; tipe harus boolean
 const dp = base(); dp[0].dipantau = true;
@@ -94,6 +97,26 @@ t(pack.status === 0 && /Dokumen ini bukan hasil verifikasi/.test(pack.stdout), '
 t(/## Prioritas 1/.test(pack.stdout) && /- \[ \] \*\*PMK 168\/2023\*\*/.test(pack.stdout) && /https:\/\/jdih\.kemenkeu\.go\.id\/dok\/pmk-168-tahun-2023\/evaluasi/.test(pack.stdout), 'paket tinjauan: daftar centang + tautan JDIH');
 t(readFileSync(join(ROOT, 'scripts/regulasi-terpantau.json'), 'utf8') === before, 'paket tinjauan tidak mengubah regulasi-terpantau.json');
 t(!/\*\*PMK 51\/2025\*\*[\s\S]*?## Dipantau/.test(pack.stdout.split('## Dipantau')[0]), 'paket tinjauan: entri dipantau hanya di bagian Dipantau');
+
+// Fase 5: field opsional skema (berlaku, periode pajak, tinjauan, naskah+hash)
+const f5 = (m) => { const r = base(); Object.assign(r[0], m); return validateRegistry(r, NOW).errors; };
+const H = 'a'.repeat(64);
+t(f5({ berlakuMulai: '2024-01-01', berlakuSampai: '2025-12-31', periodePajak: '2024-', statusTinjauan: 'selesai', berkas: 'docs/sumber/x.pdf', hashDokumen: H }).length === 0, 'field Fase 5 yang benar diterima');
+t(f5({ periodePajak: '2022-2023' }).length === 0, 'periodePajak rentang diterima');
+t(f5({ berlakuMulai: '2024-02-30' }).some((m) => /berlakuMulai/.test(m)), 'tanggal mustahil ditolak');
+t(f5({ berlakuMulai: '2025-01-01', berlakuSampai: '2024-01-01' }).some((m) => /lebih awal/.test(m)), 'berlakuSampai < berlakuMulai ditolak');
+t(f5({ periodePajak: '24-' }).some((m) => /periodePajak/.test(m)) && f5({ periodePajak: '2025-2024' }).some((m) => /sebelum mulai/.test(m)), 'periodePajak salah format/terbalik ditolak');
+t(f5({ statusTinjauan: 'ok' }).some((m) => /statusTinjauan/.test(m)), 'statusTinjauan di luar daftar ditolak');
+t(f5({ berkas: 'docs/sumber/x.pdf' }).some((m) => /berpasangan/.test(m)) && f5({ hashDokumen: H }).some((m) => /berpasangan/.test(m)), 'berkas dan hashDokumen harus berpasangan');
+t(f5({ berkas: 'docs/sumber/x.pdf', hashDokumen: 'XYZ' }).some((m) => /sha256/.test(m)) && f5({ berkas: '../x.pdf', hashDokumen: H }).some((m) => /berkas harus/.test(m)) && f5({ berkas: 'docs/sumber/a/b.pdf', hashDokumen: H }).some((m) => /berkas harus/.test(m)), 'hash dan path berkas divalidasi (tanpa traversal)');
+// naskah tertaut: setiap entri dengan berkas harus cocok sha256-nya (check-staleness juga memeriksa ini)
+{
+  const { createHash } = await import('node:crypto');
+  const live = JSON.parse(readFileSync(join(ROOT, 'scripts/regulasi-terpantau.json'), 'utf8')).regulasi.filter((e) => e.berkas);
+  t(live.length >= 10 && live.every((e) => createHash('sha256').update(readFileSync(join(ROOT, e.berkas))).digest('hex') === e.hashDokumen), 'registry nyata: tiap berkas+hashDokumen cocok dengan isi berkas');
+  const idxLive = buildIndex(JSON.parse(readFileSync(join(ROOT, 'scripts/regulasi-terpantau.json'), 'utf8')).regulasi);
+  t(idxLive.get('PMK 141/2015')?.id === 'PMK 141/PMK.03/2015' && idxLive.get('PMK 101/2016')?.id === 'PMK 101/PMK.010/2016', 'alias penulisan singkat PMK 141/2015 dan PMK 101/2016 terpetakan');
+}
 
 console.log(`\ntest-regulasi: ${ok} lolos, ${bad} gagal`);
 process.exit(bad ? 1 : 0);

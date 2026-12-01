@@ -1,5 +1,5 @@
 {
-  "_petunjuk": "Daftar regulasi yang dirujuk materi. Tambahkan entri SEBELUM memakai regulasi baru di materi; perbarui terakhirDicek setelah memverifikasi ulang. Lihat docs/PEMELIHARAAN-MATERI.md.",
+  "_petunjuk": "Daftar regulasi yang dirujuk materi. Tambahkan entri SEBELUM memakai regulasi baru di materi; perbarui terakhirDicek setelah memverifikasi ulang. Lihat docs/PEMELIHARAAN-MATERI.md. Field opsional (jangan diisi tanpa membaca naskah): berlakuMulai/berlakuSampai (YYYY-MM-DD), periodePajak (\"2024-\" atau \"2022-2023\"), statusTinjauan (belum-ditinjau/dalam-tinjauan/selesai/perlu-tindak-lanjut), berkas+hashDokumen (naskah PDF di docs/sumber; hash hanya membuktikan keutuhan berkas, BUKAN bahwa isinya sudah diverifikasi). status=hukum, verifikasi=kedekatan ke naskah, statusTinjauan=pekerjaan tinjau: tiga hal terpisah.",
   "regulasi": [
     {
       "id": "UU 7/1983",
@@ -45,7 +45,9 @@
         "SPT",
         "Accounting"
       ],
-      "catatan": "Mengubah UU PPh, KUP, PPN; tarif PPh OP 5% s.d. Rp60 juta, PPh Badan 22%, PPN 11%→12%."
+      "catatan": "Mengubah UU PPh, KUP, PPN; tarif PPh OP 5% s.d. Rp60 juta, PPh Badan 22%, PPN 11%→12%.",
+      "berkas": "docs/sumber/7TAHUN2021UU.pdf",
+      "hashDokumen": "4e4be3e276bf327e6e9e8a4a031838f572feb4014c2476f6cea0d9a54dd38d5b"
     },
     {
       "id": "UU 1/2022",
@@ -145,7 +147,9 @@
         "SPT"
       ],
       "catatan": "Ditetapkan 22 April 2026, berlaku sejak itu. Dikonfirmasi lewat pajak.go.id, opini.kemenkeu.go.id, IKPI (Nov 2026): tarif 0,5% tetap; Pasal 59 PP 55/2022 dihapus (batas waktu OP & PT Perorangan hilang); subjek OP, PT Perorangan, Koperasi; peredaran maks Rp4,8 miliar; Rp500 juta bebas khusus OP. Teks resmi belum dibuka (PDF menolak akses otomatis): cocokkan Pasal II peralihan dan jangka waktu koperasi dengan teks resmi.",
-      "url": "https://peraturan.bpk.go.id/Details/349415/pp-no-20-tahun-2026"
+      "url": "https://peraturan.bpk.go.id/Details/349415/pp-no-20-tahun-2026",
+      "berkas": "docs/sumber/2026pp020.pdf",
+      "hashDokumen": "3aadd85768e7dc3dd5f8431178ee0dd1d03d631835a493288563692de7cf8520"
     },
     {
       "id": "PP 55/2022",
@@ -190,7 +194,9 @@
       "terakhirDicek": "2026-11",
       "topik": [
         "SPT"
-      ]
+      ],
+      "berkas": "docs/sumber/34TAHUN2017PP.pdf",
+      "hashDokumen": "2f5af8d0c92628fa4f1a0607b41bc20a25cc76b74878dc678b2a24f0f29ddad6"
     },
     {
       "id": "PP 58/2023",
@@ -202,7 +208,9 @@
       "topik": [
         "SPT",
         "Excel"
-      ]
+      ],
+      "berkas": "docs/sumber/2023pp058.pdf",
+      "hashDokumen": "69b2e76e54fceba8a49afe73fd5385e9d343c27012f6bda49f657f7fb722cf5f"
     },
     {
       "id": "PP 60/2010",
@@ -271,7 +279,9 @@
         "SPT"
       ],
       "catatan": "Dibaca dari naskah resmi (docs/sumber/pmk131-2024.pdf, 6 pasal, ditetapkan 31 Des 2024, berlaku 1 Jan 2025). Dicocokkan: Pasal 2(2)-(3) barang mewah = 12% x harga jual/nilai impor; Pasal 3(2)-(3) selain mewah = 12% x 11/12; Pasal 4 pengecualian bila sudah ada nilai lain/besaran tertentu di aturan lain; Pasal 5 transisi 1-31 Jan 2025 hanya untuk pembeli konsumen akhir; Pasal 6 berlaku 1 Jan 2025. Judul resmi: Perlakuan PPN atas Impor BKP, Penyerahan BKP/JKP, Pemanfaatan BKP Tidak Berwujud dan JKP dari Luar Daerah Pabean. Contoh hitung (Rp10 jt -> PPN Rp1,1 jt; jasa Rp12 jt -> DPP Rp11 jt, PPN Rp1,32 jt) cocok. PMK ini TIDAK mengatur PPh (11/12 hanya untuk PPN).",
-      "url": "https://jdih.kemenkeu.go.id/api/download/ad276b82-94bd-4197-b409-af33e2842cd6/2024pmkeuangan131.pdf"
+      "url": "https://jdih.kemenkeu.go.id/api/download/ad276b82-94bd-4197-b409-af33e2842cd6/2024pmkeuangan131.pdf",
+      "berkas": "docs/sumber/pmk131-2024.pdf",
+      "hashDokumen": "bd2b45907407c6640a6313500adb87c5a95854d79df3b53c1f5064ace71305cd"
     },
     {
       "id": "PMK 168/2023",
@@ -284,7 +294,9 @@
         "SPT",
         "Excel"
       ],
-      "catatan": "Tabel TER A/B/C (44/40/41 lapisan), tarif Pasal 17, biaya jabatan, dan contoh hitung dicocokkan baris demi baris dengan slide resmi DJP \"PMK 168 Tahun 2023 tentang PPh Pasal 21 TER\" (pajak.go.id) pada 12 Okt 2026 — bukan dengan naskah PMK; tests/test-payroll-ter.mjs menjaga kecocokan. Latihan Penggajian di generator Excel bergantung pada ini."
+      "catatan": "Tabel TER A/B/C (44/40/41 lapisan), tarif Pasal 17, biaya jabatan, dan contoh hitung dicocokkan baris demi baris dengan slide resmi DJP \"PMK 168 Tahun 2023 tentang PPh Pasal 21 TER\" (pajak.go.id) pada 12 Okt 2026 — bukan dengan naskah PMK; tests/test-payroll-ter.mjs menjaga kecocokan. Latihan Penggajian di generator Excel bergantung pada ini.",
+      "berkas": "docs/sumber/2023pmkeuangan168.pdf",
+      "hashDokumen": "6b06a241f9cd6fc64eacf3ee6b5cc6a8d78571a699d3cb7e039d6e5a56c30858"
     },
     {
       "id": "PMK 111/2025",
@@ -296,7 +308,9 @@
       "topik": [
         "SPT"
       ],
-      "catatan": "Ditetapkan 30 Des 2025, berlaku 1 Jan 2026 (abstrak JDIH). Tanggapan SP2DK 14 hari, dapat diperpanjang 7 hari dengan pemberitahuan tertulis (Pajakku/DDTC/Ortax); belum dicocokkan ke pasal di naskah resmi."
+      "catatan": "Ditetapkan 30 Des 2025, berlaku 1 Jan 2026 (abstrak JDIH). Tanggapan SP2DK 14 hari, dapat diperpanjang 7 hari dengan pemberitahuan tertulis (Pajakku/DDTC/Ortax); belum dicocokkan ke pasal di naskah resmi.",
+      "berkas": "docs/sumber/2025pmkeuangan111.pdf",
+      "hashDokumen": "83364084797118e51dfe3fd156d69dd521d3e071c8c41c5c22d641c8d146a4c9"
     },
     {
       "id": "PMK 81/2024",
@@ -308,7 +322,9 @@
       "topik": [
         "SPT"
       ],
-      "catatan": "Pasal 179, 373, 375–376 dirujuk dari artikel."
+      "catatan": "Pasal 179, 373, 375–376 dirujuk dari artikel.",
+      "berkas": "docs/sumber/2024pmkeuangan081.pdf",
+      "hashDokumen": "b8f385dee2a8684c24f718c5b2413910760d7273236f9d0d27d2da4cf2892574"
     },
     {
       "id": "PMK 1/2026",
@@ -321,7 +337,9 @@
         "SPT"
       ],
       "catatan": "Ditetapkan 22 Januari 2026, berlaku sejak itu; fokus: nilai buku pada restrukturisasi dan syarat kepatuhan. Dicek lewat JDIH/BPK dan ulasan (Nov 2026). PMK 81/2024 sebelumnya diubah PMK 54/2025 (perubahan ketiga). Aturan turunan DJP terkait Coretax terus terbit (mis. PER-8/PJ/2026 soal pembayaran/penyetoran, PER-12/PJ/2026 soal pembetulan SPT Masa PPh 21/26 berlaku 1 Okt 2026) — cek bila materi menyebut tata cara teknis.",
-      "url": "https://peraturan.bpk.go.id/Details/342160/pmk-no-1-tahun-2026"
+      "url": "https://peraturan.bpk.go.id/Details/342160/pmk-no-1-tahun-2026",
+      "berkas": "docs/sumber/2026pmkeuangan001.pdf",
+      "hashDokumen": "d2a1ffe926a020c178e88348e974a9199e6fc746ef7884bb72e12a5cbc29a2af"
     },
     {
       "id": "PMK 18/PMK.03/2021",
@@ -347,7 +365,10 @@
         "SPT",
         "Excel"
       ],
-      "catatan": "WASPADA: per 11 Okt 2026 pemerintah menyatakan akan menyesuaikan PTKP (rencana 2027; besaran dan tanggal berlaku BELUM ditetapkan; belum ada PMK pengganti). Saat aturan baru terbit: ubah PTKP di apps/spt/js/shared/tax-engine.js, jalankan scripts/gen-excel-payroll-data.mjs, perbarui bab 11.6 Modul Pengetahuan Excel dan contoh bernilai PTKP di materi lain. Nov 2026: PTKP belum berubah (TK/0 Rp54 juta, +Rp4,5 juta kawin/tanggungan maks 3)."
+      "catatan": "WASPADA: per 11 Okt 2026 pemerintah menyatakan akan menyesuaikan PTKP (rencana 2027; besaran dan tanggal berlaku BELUM ditetapkan; belum ada PMK pengganti). Saat aturan baru terbit: ubah PTKP di apps/spt/js/shared/tax-engine.js, jalankan scripts/gen-excel-payroll-data.mjs, perbarui bab 11.6 Modul Pengetahuan Excel dan contoh bernilai PTKP di materi lain. Nov 2026: PTKP belum berubah (TK/0 Rp54 juta, +Rp4,5 juta kawin/tanggungan maks 3).",
+      "alias": [
+        "PMK 101/2016"
+      ]
     },
     {
       "id": "PMK 141/PMK.03/2015",
@@ -357,6 +378,9 @@
       "terakhirDicek": "2026-10",
       "topik": [
         "SPT"
+      ],
+      "alias": [
+        "PMK 141/2015"
       ]
     },
     {
@@ -390,7 +414,9 @@
       "topik": [
         "SPT"
       ],
-      "catatan": "Belum diverifikasi sesi ini."
+      "catatan": "Belum diverifikasi sesi ini.",
+      "berkas": "docs/sumber/2023pmkeuangan072.pdf",
+      "hashDokumen": "c9e1a980591136bf2bbdfa94cba0804cdc89c9aeeb1469cec53ce38b9067b9e3"
     },
     {
       "id": "PMK 242/PMK.03/2014",

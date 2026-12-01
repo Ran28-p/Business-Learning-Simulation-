@@ -6,13 +6,14 @@
 //                tanpa entri = GAGAL, sehingga tidak ada rujukan "liar".
 //  3. UMUR     — entri daftar dan tanggal `reviewed` materi yang lebih tua dari batas (siklus per jenis regulasi, lihat scripts/lib/regulasi.mjs; subbab: bawaan 6 bulan)
 //                dilaporkan sebagai KEDALUWARSA. Gagal hanya dengan --fail-on-stale
-//                (dipakai workflow terjadwal bulanan .github/workflows/materi-review.yml).
-//     Opsi --markdown <berkas>: bila ada yang jatuh tempo, tulis badan Issue GitHub (daftar + tautan sumber resmi).
+//                (opsional; workflow bulanan tidak memakainya agar Issue tetap dibuat).
+//     Opsi --markdown <berkas>: selalu tulis badan Issue bulanan GitHub (daftar jatuh tempo, bila ada, + tautan sumber resmi).
 //  4. LAPORAN  — ringkasan: berapa regulasi yang baru diverifikasi lewat sumber sekunder atau
 //                pengetahuan umum (belum dari teks resmi), dan modul mana yang paling banyak bergantung padanya.
 //
 // Opsi: --max-age-months N  (bawaan 6)   --fail-on-stale   --now YYYY-MM  (untuk uji)
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
@@ -35,6 +36,22 @@ const reg = JSON.parse(readFileSync(join(ROOT, 'scripts/regulasi-terpantau.json'
 const v = validateRegistry(reg, NOW);
 v.errors.forEach(fail); v.warnings.forEach(warn);
 const idx = buildIndex(reg);
+
+// ── integritas naskah di docs/sumber: berkas ada, sha256 cocok; PDF tanpa entri registry dilaporkan
+console.log('== Naskah resmi di docs/sumber ==');
+let adaBerkas = 0;
+for (const e of reg) {
+  if (!e.berkas) continue;
+  adaBerkas++;
+  const p = join(ROOT, e.berkas);
+  if (!existsSync(p)) { fail(`${e.id}: berkas ${e.berkas} tidak ada`); continue; }
+  if (createHash('sha256').update(readFileSync(p)).digest('hex') !== e.hashDokumen) fail(`${e.id}: sha256 ${e.berkas} tidak cocok dengan hashDokumen — berkas berubah; perbarui hashDokumen hanya setelah memastikan ini naskah yang benar`);
+}
+const dirSumber = join(ROOT, 'docs/sumber');
+const terhubung = new Set(reg.map((e) => e.berkas && e.berkas.split('/').pop()).filter(Boolean));
+const yatim = existsSync(dirSumber) ? readdirSync(dirSumber).filter((n) => /\.pdf$/i.test(n) && !terhubung.has(n)) : [];
+console.log(`  ${adaBerkas} entri tertaut ke naskah lokal dengan hash cocok`);
+if (yatim.length) warn(`${yatim.length} naskah di docs/sumber belum tertaut ke entri registry: ${yatim.join(', ')} — daftarkan entrinya (isi berkas+hashDokumen) setelah membaca naskahnya`);
 
 // ── kumpulkan teks sumber
 const SOURCES = SUMBER_RUJUKAN;
@@ -67,7 +84,7 @@ for (const [f, g] of [['apps/spt/data/knowledge-spt.js', 'KNOWLEDGE_CONTENT_SPT'
   if (old.length) { stale += old.length; subbabLama.push(`${g}: ${old.length} subbab (${old.slice(0, 6).join(', ')}${old.length > 6 ? ', …' : ''})`); (flag('--fail-on-stale') ? fail : warn)(`${g}: ${old.length} subbab ditinjau > ${MAX} bulan lalu (${old.slice(0, 4).join(', ')}${old.length > 4 ? ', …' : ''})`); }
 }
 console.log(stale ? `  ${stale} item kedaluwarsa` : '  semua masih dalam batas');
-if (opt('--markdown') && stale) { writeFileSync(opt('--markdown'), buatLaporanMarkdown(due, subbabLama, NOW)); console.log(`  laporan Issue ditulis ke ${opt('--markdown')}`); }
+if (opt('--markdown')) { writeFileSync(opt('--markdown'), buatLaporanMarkdown(due, subbabLama, NOW)); console.log(`  laporan Issue ditulis ke ${opt('--markdown')}`); }
 
 // ── laporan
 console.log('\n== Tingkat verifikasi regulasi yang dirujuk ==');

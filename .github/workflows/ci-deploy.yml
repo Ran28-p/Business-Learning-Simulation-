@@ -224,7 +224,7 @@ jobs:
         run: node tests/test-pembahasan-angka.mjs
 
       - name: Daftar regulasi terpantau & rujukan materi (Fase 5)
-        run: node tests/test-regulasi.mjs && node scripts/check-staleness.mjs
+        run: node tests/test-regulasi.mjs && node tests/test-discovery.mjs && node tests/test-rencana-ai.mjs && node scripts/check-staleness.mjs
 
       - name: Cek kualitas materi (skema, ratchet cakupan sumber, laporan pembahasan)
         run: node scripts/check-knowledge.mjs

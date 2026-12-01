@@ -18,7 +18,7 @@ const GUARDS = [
   'scripts/check-vba-lessons.mjs',
 ];
 const TESTS_TANPA_DEP = [
-  'tests/test-regulasi.mjs', 'tests/test-csp-privacy-guards.mjs', 'tests/test-knowledge-schema.mjs', 'tests/test-modul-pajak.mjs', 'tests/test-tax-career-pembahasan.mjs',
+  'tests/test-regulasi.mjs', 'tests/test-discovery.mjs', 'tests/test-rencana-ai.mjs', 'tests/test-csp-privacy-guards.mjs', 'tests/test-knowledge-schema.mjs', 'tests/test-modul-pajak.mjs', 'tests/test-tax-career-pembahasan.mjs',
   'tests/test-form-pembahasan.mjs', 'tests/test-pembahasan-angka.mjs', 'tests/test-portal-progress.mjs', 'tests/test-livequiz.mjs',
   'tests/test-gamehub-audio.mjs', 'tests/test-cloudsync.mjs', 'tests/test-cloudsync-queue.mjs', 'tests/test-analytics.mjs', 'tests/test-portal-privacy.mjs', 'tests/test-payroll-ter.mjs',
   'apps/excel/tests/test-vba-engine.mjs', 'apps/excel/tests/test-vba-course.mjs', 'apps/excel/tests/test-vba-modules.mjs', 'apps/excel/tests/test-vba-conformance.mjs',

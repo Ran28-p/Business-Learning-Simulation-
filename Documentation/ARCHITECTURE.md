@@ -116,6 +116,10 @@ Selain itu ada workflow terpisah: `lighthouse.yml` (aksesibilitas/performa, belu
 Semua pemeriksaan yang tidak butuh peramban bisa dijalankan lokal dengan `node scripts/check-all.mjs`. Apa yang dibuktikan dan
 tidak dibuktikan tiap pemeriksaan: `docs/CI-DAN-KUALITAS.md`.
 
+**Pembaruan regulasi bulanan.** `materi-review.yml` (tanggal 2, 02:17 UTC) membuat satu Issue per bulan berisi umur verifikasi
+regulasi dan hasil pemeriksaan sumber resmi (`scripts/regulasi-discover.mjs`, adapter di `scripts/lib/discovery/`). Detail alur,
+pemulihan jadwal, dan batasnya: `docs/architecture/regulatory-update-workflow.md`. Biaya: `docs/architecture/zero-cost-policy.md`.
+
 ## Keamanan dan privasi di sisi klien
 
 - Tiap halaman membawa `<meta http-equiv="Content-Security-Policy">` yang **dihitung** dari isinya oleh `scripts/check-csp.mjs`

@@ -8,10 +8,20 @@ export const SUMBER_RUJUKAN = [
   'apps/spt/modul_pajak/questions.json', 'apps/spt/tax_career/data/questions.js', 'apps/spt/tax_career/data/questions-pembahasan.js',
   'apps/spt/js/data/form-pembahasan.js', 'apps/spt/js/data/kasus-spt.js',
   'apps/accounting/js/business/aiTutor.js', 'apps/accounting/js/accounting/validationEngine.js',
+  // Fase 5: semua berkas apps/spt lain yang menyebut nomor regulasi (rujukan wajib terdaftar)
+  'apps/spt/faktur_bupot/index.html', 'apps/spt/faktur_bupot/script.js', 'apps/spt/index.html', 'apps/spt/js/app-form1771.js', 'apps/spt/js/app-main.js', 'apps/spt/js/knowledge-spt.js', 'apps/spt/js/shared/npwp-utils.js', 'apps/spt/js/shared/tax-engine.js', 'apps/spt/modul_pajak/index.html', 'apps/spt/tax_career/data/tracks.js',
 ];
 
 export const STATUS = ['berlaku', 'diubah', 'historis', 'dicabut'];
 export const VERIFIKASI = ['teks-resmi', 'sumber-sekunder', 'pengetahuan-umum'];
+/** Status tinjauan: dimensi TERPISAH dari `status` (hukum) dan `verifikasi` (seberapa dekat ke naskah). Tanpa field = belum-ditinjau. */
+export const STATUS_TINJAUAN = ['belum-ditinjau', 'dalam-tinjauan', 'selesai', 'perlu-tindak-lanjut'];
+const TGL = /^(\d{4})-(\d{2})-(\d{2})$/;
+export function tanggalValid(s) {
+  const m = TGL.exec(String(s)); if (!m) return false;
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3];
+}
 
 // Siklus tinjau (bulan) menurut jenis regulasi. Batas satu angka untuk semua regulasi tidak masuk akal:
 // UU dan PSAK jarang berubah, sedangkan PMK/PP/SE/PER turunan bisa berubah beberapa kali sebulan.
@@ -86,6 +96,19 @@ export function validateRegistry(registry, now = new Date()) {
     if (e.siklusCekBulan !== undefined && !(Number.isInteger(e.siklusCekBulan) && e.siklusCekBulan >= 1 && e.siklusCekBulan <= 24)) errors.push(`${w}: siklusCekBulan harus bilangan bulat 1–24`);
     if (e.alias !== undefined && !Array.isArray(e.alias)) errors.push(`${w}: alias harus array`);
     if (e.dipantau !== undefined && typeof e.dipantau !== 'boolean') errors.push(`${w}: dipantau harus true/false`);
+    // Field opsional Fase 5 (semua boleh kosong; jangan diisi tanpa membaca naskah).
+    if (e.berlakuMulai !== undefined && !tanggalValid(e.berlakuMulai)) errors.push(`${w}: berlakuMulai harus tanggal YYYY-MM-DD`);
+    if (e.berlakuSampai !== undefined && !tanggalValid(e.berlakuSampai)) errors.push(`${w}: berlakuSampai harus tanggal YYYY-MM-DD`);
+    else if (e.berlakuMulai !== undefined && e.berlakuSampai !== undefined && tanggalValid(e.berlakuMulai) && e.berlakuSampai < e.berlakuMulai) errors.push(`${w}: berlakuSampai lebih awal dari berlakuMulai`);
+    if (e.periodePajak !== undefined) {
+      const m = /^(\d{4})-(\d{4})?$/.exec(String(e.periodePajak));
+      if (!m) errors.push(`${w}: periodePajak harus "YYYY-" (sejak tahun pajak itu) atau "YYYY-YYYY"`);
+      else if (m[2] && +m[2] < +m[1]) errors.push(`${w}: periodePajak berakhir sebelum mulai`);
+    }
+    if ((e.hashDokumen === undefined) !== (e.berkas === undefined)) errors.push(`${w}: berkas dan hashDokumen harus diisi berpasangan`);
+    if (e.hashDokumen !== undefined && !/^[0-9a-f]{64}$/.test(String(e.hashDokumen))) errors.push(`${w}: hashDokumen harus sha256 heksadesimal huruf kecil (64 karakter)`);
+    if (e.berkas !== undefined && !/^docs\/sumber\/[^\s\\/]+\.pdf$/i.test(String(e.berkas))) errors.push(`${w}: berkas harus docs/sumber/<nama>.pdf`);
+    if (e.statusTinjauan !== undefined && !STATUS_TINJAUAN.includes(e.statusTinjauan)) errors.push(`${w}: statusTinjauan harus salah satu ${STATUS_TINJAUAN.join('/')}`);
   }
   for (const e of registry) if (e.digantiOleh && !ids.has(normalize(e.digantiOleh))) errors.push(`regulasi "${e.id}": digantiOleh "${e.digantiOleh}" tidak ada di daftar`);
   return { errors, warnings };
@@ -108,13 +131,18 @@ export function tautanSumber(e) {
   return out;
 }
 
-/** Badan Issue GitHub berisi daftar regulasi jatuh tempo (due: [{e, umur, siklus}]) dan subbab materi lama. */
+/** Judul Issue bulanan yang tetap (dipakai workflow untuk mencegah duplikat): `Pembaruan Regulasi Pajak — YYYY-MM` (bulan UTC). */
+export function judulIssueBulanan(now = new Date()) {
+  return `Pembaruan Regulasi Pajak — ${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}`;
+}
+
+/** Badan Issue GitHub berisi daftar regulasi jatuh tempo (due: [{e, umur, siklus}]) dan subbab materi lama. Selalu dibuat, juga saat tidak ada yang jatuh tempo. */
 export function buatLaporanMarkdown(due, subbabLama, now = new Date()) {
   const ym = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}`;
   const L = [`# Tinjau materi — ${due.length} regulasi jatuh tempo (${ym})`, '',
-    'Dibuat otomatis oleh `.github/workflows/materi-review.yml`. Issue ini ditutup otomatis saat pemeriksaan bulanan lolos.', '',
+    'Dibuat otomatis oleh `.github/workflows/materi-review.yml`. Issue ini TIDAK ditutup otomatis: tutup setelah pekerjaan tinjauan bulan ini selesai.', '',
     '## Regulasi yang perlu diverifikasi ulang', ''];
-  if (!due.length) L.push('_Tidak ada._', '');
+  if (!due.length) L.push('_Tidak ada regulasi jatuh tempo bulan ini. Pemeriksaan bulanan tetap dicatat sebagai pengingat._', '');
   for (const { e, umur, siklus } of due) {
     L.push(`- [ ] **${e.id}** — ${e.judul}`);
     L.push(`  - terakhir dicek ${e.terakhirDicek} (${umur} bulan lalu; siklus ${siklus} bulan) · status \`${e.status}\` · verifikasi \`${e.verifikasi}\` · topik ${e.topik.join(', ')}`);

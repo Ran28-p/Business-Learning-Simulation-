@@ -10,7 +10,7 @@ Materi pajak paling cepat usang, jadi proses ini sengaja dibuat ringan dan otoma
 | `scripts/check-knowledge.mjs` | Skema materi, ratchet cakupan sumber, kelengkapan pembahasan soal | CI tiap push |
 | `scripts/check-staleness.mjs` | Daftar regulasi valid, setiap regulasi yang dirujuk **terdaftar**, laporan umur verifikasi | CI tiap push (tanpa gagal karena umur) dan bulanan (gagal bila kedaluwarsa) |
 | `tests/test-pembahasan-angka.mjs` | Contoh hitung di materi dicocokkan dengan mesin pajak | CI tiap push |
-| `.github/workflows/materi-review.yml` | Pengingat terjadwal tanggal 1 tiap bulan | GitHub Actions |
+| `.github/workflows/materi-review.yml` | Callout regulasi terjadwal tanggal 2 tiap bulan | GitHub Actions |
 
 ## Daftar regulasi (`scripts/regulasi-terpantau.json`)
 
@@ -37,7 +37,7 @@ jadi siklusnya per jenis (`scripts/lib/regulasi.mjs`):
 | `PMK`, `PP`, `SE-`, `PER-`, dll. | 3 bulan | bawaan peraturan turunan |
 | Entri dengan `siklusCekBulan: 1` | 1 bulan | angka/tarif dipakai langsung mesin hitung atau soal: PMK 131/2024, PMK 168/2023, PMK 81/2024, PMK 1/2026, PMK 111/2025, PP 20/2026, PP 58/2023 |
 
-Entri kedaluwarsa bila umurnya **lebih dari** siklus. Pemeriksaan jalan tiap tanggal 1, jadi siklus 1 berarti jeda
+Entri kedaluwarsa bila umurnya **lebih dari** siklus. Pemeriksaan jalan tiap tanggal 2, jadi siklus 1 berarti jeda
 maksimal sekitar 2 bulan. `--max-age-months` (bawaan 6) kini hanya berlaku untuk tanggal `reviewed` per subbab materi.
 Entri berstatus `historis`/`dicabut` tidak dihitung kedaluwarsa. Bila materi masih merujuk regulasi `dicabut`, skrip memberi peringatan.
 
@@ -45,13 +45,33 @@ Entri berstatus `historis`/`dicabut` tidak dihitung kedaluwarsa. Bila materi mas
 harus ditemukan manusia (pajak.go.id/peraturan, jdih.kemenkeu.go.id, peraturan.bpk.go.id). Tambahkan `siklusCekBulan`
 pada entri yang kamu tahu sering berubah. Contoh nyata: PMK 242/2014 baru ketahuan dicabut PMK 81/2024 saat diperiksa.
 
+## Skema registry (Fase 5)
+
+Tiga hal yang **terpisah** pada tiap entri: `status` (hukum: berlaku/diubah/historis/dicabut), `verifikasi` (seberapa dekat ke naskah:
+teks-resmi/sumber-sekunder/pengetahuan-umum), dan `statusTinjauan` (pekerjaan tinjau: belum-ditinjau/dalam-tinjauan/selesai/perlu-tindak-lanjut; tanpa
+field = belum-ditinjau). Field opsional baru, semua boleh kosong dan **tidak boleh diisi tanpa membaca naskah**:
+
+| Field | Isi |
+|---|---|
+| `berlakuMulai`, `berlakuSampai` | tanggal `YYYY-MM-DD` dari naskah |
+| `periodePajak` | `"2024-"` (sejak tahun pajak itu) atau `"2022-2023"` |
+| `statusTinjauan` | lihat di atas |
+| `berkas` + `hashDokumen` | PDF di `docs/sumber/` dan sha256-nya (harus berpasangan). Hash hanya membuktikan keutuhan berkas, **bukan** bahwa isinya sudah diverifikasi |
+
+Sudah ada sebelumnya: `url` (sumber resmi), `terakhirDicek`, `digantiOleh`, `alias`, `siklusCekBulan`, `dipantau`. `check-staleness` memeriksa berkas ada dan
+sha256 cocok (gagal bila berbeda), serta memberi peringatan untuk PDF di `docs/sumber/` yang belum tertaut ke entri. Regulasi lama tidak dihapus:
+ubah `status` dan `digantiOleh`. Menambah naskah: simpan PDF, `sha256sum`, isi `berkas`+`hashDokumen`. Rujukan nomor regulasi di semua berkas `apps/spt`
+yang menyebutnya wajib terdaftar (`SUMBER_RUJUKAN` di `scripts/lib/regulasi.mjs`); penulisan singkat didaftarkan sebagai `alias`.
+
 ## Issue otomatis tiap bulan
 
-`.github/workflows/materi-review.yml` (tanggal 1, 02:00 UTC) menjalankan `check-staleness.mjs --fail-on-stale --markdown`.
-Bila ada yang jatuh tempo, workflow membuka SATU Issue berlabel `tinjau-materi` (bulan berikutnya Issue yang sama diperbarui,
-bukan dibuat ganda) berisi daftar centang per regulasi + tautan: naskah di daftar, halaman "diubah/dicabut oleh" JDIH Kemenkeu
-(PMK), dan database BPK. Job tetap gagal agar ada notifikasi email. Bila pemeriksaan lolos, Issue itu ditutup otomatis.
-Pola tautan JDIH mengikuti tautan yang sudah ada; bila 404, cari nomor peraturannya manual. Bisa dijalankan manual dari tab Actions.
+`.github/workflows/materi-review.yml` (tanggal 2, 02:17 UTC = 09:17 WIB) menjalankan `check-staleness.mjs --markdown` dan
+`regulasi-discover.mjs --markdown`, lalu membuat SATU Issue per bulan berjudul `Pembaruan Regulasi Pajak — YYYY-MM`
+(label `tinjau-materi`, assignee pemilik repo agar GitHub mengirim notifikasi). Issue dibuat tiap bulan, juga saat tidak ada
+yang kedaluwarsa, dan **tidak ditutup otomatis**: tutup manual setelah pekerjaan bulan itu selesai. Menjalankan ulang di bulan
+yang sama menambah komentar, bukan Issue ganda. Job hanya gagal bila ada galat nyata (mis. rujukan belum terdaftar).
+Tautan sumber di Issue mengikuti pola JDIH yang ada; bila 404, cari nomor peraturannya manual. Bisa dijalankan manual dari tab Actions.
+Cara memeriksa dan memulihkan jadwal: `docs/architecture/regulatory-update-workflow.md`.
 
 ## Alur tinjau berkala (tiap bulan untuk entri kritis; selebihnya menurut siklus di atas, dan saat ada PMK/PP baru)
 

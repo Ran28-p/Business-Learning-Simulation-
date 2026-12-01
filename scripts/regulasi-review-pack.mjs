@@ -4,20 +4,37 @@
 //   node scripts/regulasi-review-pack.mjs                 → tulis docs/TINJAUAN-REGULASI.md
 //   node scripts/regulasi-review-pack.mjs --out berkas.md → tulis ke berkas lain
 //   node scripts/regulasi-review-pack.mjs --stdout        → cetak ke layar
+//   node scripts/regulasi-review-pack.mjs --rencana-ai [--discovery d.json] [--out berkas.md] [--ringkas berkas.md] [--stdout]
+//        → Paket Rencana Kerja AI (bagian A–F, scripts/lib/rencana-ai.mjs); bawaan docs/RENCANA-KERJA-AI.md (diabaikan git)
 //
 // Skrip ini TIDAK memverifikasi apa pun dan TIDAK mengubah `scripts/regulasi-terpantau.json`.
 // Ia hanya menyusun daftar kerja berurutan prioritas dari data yang sudah ada: regulasi mana yang paling banyak
 // dipakai materi, seberapa lemah verifikasinya, dan tautan sumber resmi untuk dibuka ahli. Status "teks-resmi"
 // hanya boleh diisi manusia setelah membaca naskah aslinya.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buatRencanaAI } from './lib/rencana-ai.mjs';
 import { buildIndex, extractRefs, normalize, ageMonths, siklusBulan, tautanSumber, SUMBER_RUJUKAN } from './lib/regulasi.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
 const opt = (n, d) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : d; };
 const NOW = new Date();
+
+if (argv.includes('--rencana-ai')) {
+  const dFile = opt('--discovery');
+  const discovery = dFile ? JSON.parse(readFileSync(dFile, 'utf8')) : null;
+  const r = buatRencanaAI({ root: ROOT, now: NOW, discovery });
+  if (opt('--ringkas')) writeFileSync(opt('--ringkas'), r.ringkas, 'utf8');
+  if (argv.includes('--stdout')) process.stdout.write(r.penuh);
+  else {
+    const dest = resolve(ROOT, opt('--out', 'docs/RENCANA-KERJA-AI.md'));
+    writeFileSync(dest, r.penuh, 'utf8');
+    console.log(`rencana-kerja-ai: ${r.fokus.length} regulasi di daftar kerja, ${r.kandidat} kandidat, ${r.jatuhTempo} jatuh tempo → ${dest.replace(ROOT + '/', '')}`);
+  }
+  process.exit(0);
+}
 
 const reg = JSON.parse(readFileSync(join(ROOT, 'scripts/regulasi-terpantau.json'), 'utf8')).regulasi;
 const idx = buildIndex(reg);
