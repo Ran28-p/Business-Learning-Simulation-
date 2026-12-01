@@ -84,7 +84,7 @@ out.push('# Paket tinjauan regulasi untuk ahli');
 out.push('');
 out.push(`_Dibuat otomatis oleh \`node scripts/regulasi-review-pack.mjs\` pada ${NOW.toISOString().slice(0, 10)}. Jangan disunting tangan; jalankan ulang skripnya._`);
 out.push('');
-out.push('> **Dokumen ini bukan hasil verifikasi.** Ia hanya mengurutkan pekerjaan. Tidak ada entri di `scripts/regulasi-terpantau.json` yang diubah oleh skripnya. Status `teks-resmi` hanya boleh diisi setelah ahli membaca naskah aslinya (JDIH Kemenkeu, peraturan.bpk.go.id, atau pajak.go.id).');
+out.push('> **Dokumen ini bukan hasil verifikasi dampak materi.** Ia hanya mengurutkan pekerjaan berdasarkan registry dan dependensi proyek. JDIH Kemenkeu, JDIHN, dan Database Peraturan BPK adalah sumber primer resmi pemerintah; hasil pembacaan otomatis dari portal tersebut tetap tidak mengubah registry, status hukum, atau materi. Status `teks-resmi` hanya boleh diisi setelah ahli membaca naskah asli dan mencatat dasar pemeriksaannya.');
 out.push('');
 out.push('## Ringkasan');
 out.push('');
