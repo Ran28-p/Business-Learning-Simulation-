@@ -82,7 +82,7 @@ t(tri.find((d) => d.identitas === 'PMK 80/2026').status === 'ditriase', 'kandida
 
 // laporan
 const md = buatLaporanSumber(k, dok);
-t(/## Pemeriksaan sumber resmi/.test(md) && /bukan hasil verifikasi hukum/.test(md), 'laporan: bukan verifikasi hukum');
+t(/## Pemeriksaan sumber resmi/.test(md) && /sumber primer resmi pemerintah/.test(md) && /verifikasi dampak ke materi/.test(md), 'laporan: sumber primer dan batas verifikasi dijelaskan');
 t(/2 sumber gagal diperiksa \(Database Peraturan BPK, JDIH Nasional\)/.test(md) && /tetap dibuat/.test(md), 'laporan: kegagalan sumber dilaporkan jujur');
 t(md.indexOf('PMK 71/2026') < md.indexOf('PMK 80/2026') && /TERDAFTAR di registry — prioritas/.test(md), 'laporan: dugaan atas regulasi terdaftar diprioritaskan');
 t(!/status hukum: /i.test(md) && !/\*\*berlaku\*\*/.test(md), 'laporan tidak menetapkan status hukum');

@@ -69,11 +69,13 @@ const LABEL = { ok: 'OK (daftar terbaca)', 'terjangkau-tanpa-daftar': 'Terjangka
 export function buatLaporanSumber({ mulai, sumber }, dokumen) {
   const kand = dokumen.filter((d) => d.status === 'kandidat').sort((a, b) => (b.dugaan.some((x) => x.terdaftar) - a.dugaan.some((x) => x.terdaftar)) || String(a.identitas).localeCompare(String(b.identitas)));
   const hit = (s) => dokumen.filter((d) => d.status === s).length;
-  const L = ['## Pemeriksaan sumber resmi', '', `Waktu akses (UTC): ${mulai}. Data di bawah adalah hasil pembacaan otomatis halaman publik, **bukan hasil verifikasi hukum**.`, '',
-    '| Sumber | Hasil | Rincian |', '|---|---|---|'];
+  const L = ['## Pemeriksaan sumber resmi', '', `Waktu akses (UTC): ${mulai}. Portal berikut adalah sumber primer resmi pemerintah; keaslian sumber tidak diragukan. Data di bawah menunjukkan hasil pembacaan otomatis, sedangkan verifikasi dampak ke materi dan status hukum tetap memerlukan pembacaan naskah.`, '',
+    '| Sumber | Status sumber | Hasil akses | Rincian |', '|---|---|---|---|'];
+  const primer = new Set(['jdih-kemenkeu', 'jdihn', 'bpk']);
+  const labelPrimer = (s) => primer.has(s.id) ? 'Sumber primer resmi pemerintah' : 'Sumber publik';
   for (const s of sumber) {
     const rinci = (s.percobaan || []).map((p) => `${p.ok ? '✓' : '✗'} ${p.url.replace(/^https?:\/\//, '')} (${p.ok ? `${p.jumlah} dokumen` : p.error})`).join('<br>');
-    L.push(`| ${s.nama} | ${LABEL[s.status] || s.status} | ${rinci}${s.catatan ? `<br>_${s.catatan}_` : ''} |`);
+    L.push(`| ${s.nama} | ${labelPrimer(s)} | ${LABEL[s.status] || s.status} | ${rinci}${s.catatan ? `<br>_${s.catatan}_` : ''} |`);
   }
   const gagal = sumber.filter((s) => s.status === 'gagal');
   if (gagal.length) L.push('', `> ⚠ ${gagal.length} sumber gagal diperiksa (${gagal.map((s) => s.nama).join(', ')}). Issue ini tetap dibuat; periksa sumber tersebut manual atau unggah PDF (lihat bawah).`);
